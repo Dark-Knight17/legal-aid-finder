@@ -8,19 +8,27 @@
 @font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("fonts/andika-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A6; }
 @font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("fonts/andika-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A6; }
 
+/* Each colour has one job, and the strong ones only mark what can be clicked, called or must be
+   seen. Every site uses the same lightness for the same job. */
 :root {
-  --ink: #10233a;
-  --muted: #475a6e;
-  --line: #bccbd9;
-  --soft: #e4eef7;
-  --sky: #d5e6f4;
-  --call: #0a6e39;
-  --call-dark: #075029;
-  --danger: #8f1d14;
-  --action: #17508a;
-  --action-dark: #0f3a66;
-  --notice: #fff3cf;
-  --notice-line: #c98a00;
+  color-scheme: light;
+  accent-color: var(--action);
+  --ink: #102238; /* text */
+  --muted: #48586b; /* quieter text */
+  --edge: #667990; /* the outline of panels and fields */
+  --line: #c7d2e0; /* dividers */
+  --soft: #ecf3fb; /* a hover, or the site's own words */
+  --ground: #d8e8fb; /* the page behind the panels */
+  --you: #c1dcfc; /* the visitor's own words */
+  --action: #095397; /* anything to click */
+  --action-dark: #01396d; /* the same, chosen or under the pointer */
+  --danger: #b91c1e; /* danger */
+  --danger-soft: #ffebea; /* danger, said a second time */
+  --notice: #ffedd6; /* something to know before relying on it */
+  --notice-line: #a7610c; /* its edge */
+  --call: #025c3f; /* a phone call */
+  --call-dark: #01432d; /* the same, under the pointer */
+  --call-soft: #e3f6ea; /* the same, outlined */
   --sans: "Andika", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -32,7 +40,7 @@ h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
 h2 { font-size: 1.75rem; }
 a { color: var(--action); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--notice-line); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .wrap { display: block; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--muted); font-size: 0.95rem; }
 .skip { position: absolute; left: -9999px; }
@@ -40,6 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Red means danger, and appears nowhere else. */
 .danger { background: var(--danger); color: #fff; padding: 8px 0; }
+.danger a:focus-visible { outline-color: #fff; }
 .danger a { display: inline-block; color: #fff; font-weight: 700; padding: 9px 6px; }
 
 .site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-top: 10px; padding-bottom: 10px; }
@@ -48,21 +57,22 @@ a:hover { text-decoration-thickness: 2px; }
 .site-head nav a { padding: 10px 0; }
 
 /* The finder: questions on the left, and the answer beside them. */
-#finder { background: var(--sky); }
+#finder { background: var(--ground); }
 .finder { display: grid; gap: 28px; padding-top: 26px; padding-bottom: 32px; }
 .finder > * { min-width: 0; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
 .question { border: 0; padding: 0; margin-top: 20px; min-width: 0; }
 .question > label, legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 1.15rem; }
-select { display: block; width: 100%; min-height: 52px; padding: 8px 40px 8px 14px; appearance: none; font: inherit; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2310233a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 14px; border: 2px solid var(--ink); border-radius: 6px; }
-.choices { display: grid; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+select { display: block; width: 100%; min-height: 52px; padding: 8px 40px 8px 14px; appearance: none; font: inherit; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23102238' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 14px; border: 2px solid var(--edge); border-radius: 6px; }
+.choices { display: grid; background: #fff; border: 2px solid var(--edge); border-radius: 6px; overflow: hidden; }
 .choices label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 7px 12px; cursor: pointer; }
 .choices label + label { border-top: 1px solid var(--line); }
 .choices label:hover { background: var(--soft); }
 .choices input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
 .choices label:has(input:checked) { background: var(--action); color: #fff; }
 .choices label:has(input:checked) input { accent-color: #fff; }
-.choices label:has(input:focus-visible) { outline: 3px solid var(--notice-line); outline-offset: -3px; }
+.choices label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+.choices label:has(input:checked:focus-visible) { outline-color: #fff; outline-offset: -5px; }
 .choices input:focus-visible { outline: 0; }
 .show-results { width: 100%; margin-top: 18px; }
 button { min-height: 48px; padding: 8px 20px; font: 700 1.0625rem/1.3 var(--sans); color: #fff; background: var(--action); border: 2px solid var(--action); border-radius: 6px; cursor: pointer; }
@@ -94,7 +104,7 @@ select[aria-invalid="true"] { border-color: var(--danger); }
 .call svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .call span { white-space: nowrap; }
 .call small { font-size: 1rem; font-weight: 400; }
-.call:hover { background: #e3f2e9; }
+.call:hover { background: var(--call-soft); }
 .first .call { display: flex; justify-content: center; background: var(--call); color: #fff; min-height: 60px; font-size: 1.35rem; }
 .first .call:hover { background: var(--call-dark); }
 .phone { color: var(--call); font-weight: 700; white-space: nowrap; }
@@ -102,11 +112,12 @@ select[aria-invalid="true"] { border-color: var(--danger); }
 summary { cursor: pointer; padding: 10px 0; --arrow-top: 10px; color: var(--action); }
 summary:hover { text-decoration: underline; }
 .helper details p { margin-top: 6px; overflow-wrap: break-word; }
-.offices { list-style: none; margin: 12px 0; padding: 0 0 0 14px; border-left: 3px solid var(--sky); }
+.offices { list-style: none; margin: 12px 0; padding: 0 0 0 14px; border-left: 3px solid var(--ground); }
 .offices li + li { margin-top: 14px; }
 .helper .offices p { margin-top: 0; }
-.danger-note { margin-top: 12px; background: var(--danger); color: #fff; border-radius: 6px; padding: 10px 14px; }
-.danger-note a { color: #fff; font-weight: 700; }
+/* The red bar at the top says it first. This one repeats it quietly, so it does not outshout the call. */
+.danger-note { margin-top: 12px; background: var(--danger-soft); border-left: 4px solid var(--danger); padding: 10px 14px; }
+.danger-note a { color: var(--danger); font-weight: 700; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--line); }
 
 main > .wrap { margin-top: 56px; }
@@ -125,7 +136,6 @@ main > .wrap { margin-top: 56px; }
 .footer p + p { margin-top: 10px; }
 
 #agent-app .trouble strong { display: block; margin-top: 10px; }
-#agent-app .directory-answer { background: var(--notice); white-space: normal; }
 #agent-app .directory-answer p + p, #agent-app .directory-answer strong + p { margin-top: 8px; }
 #agent-app .directory-answer strong { display: block; margin-top: 10px; }
 
@@ -150,7 +160,11 @@ main > .wrap { margin-top: 56px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .changed h2, .check-answer:not(:empty) { animation: changed 700ms ease-out; }
-  @keyframes changed { from { background: var(--notice); } }
+  @keyframes changed { from { background: var(--ground); } }
+}
+/* When Windows sets its own colours, a chosen answer still has to look chosen. */
+@media (forced-colors: active) {
+  .choices label:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 /* On paper: the answer, without the questions and the chat. */
 @media print {
@@ -172,6 +186,8 @@ main > .wrap { margin-top: 56px; }
   --ns-fg: var(--ink);
   --ns-primary: var(--action);
   --ns-accent: var(--action-dark);
+  --ns-user-bg: var(--you);
+  --ns-user-fg: var(--ink);
   --ns-border: var(--line);
   --ns-panelbg: #fff;
   --ns-msgbg: var(--soft);
@@ -192,19 +208,26 @@ main > .wrap { margin-top: 56px; }
 #agent-app .ns-agents h3 { font: 700 0.9rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 #agent-app[data-dev="true"] [data-ns-slot="agents"] { max-height: 640px; overflow: auto; }
 
-#agent-app .ns-chat { background: #fff; border: 2px solid var(--ink); border-radius: 8px; }
+#agent-app .ns-chat { background: #fff; border: 2px solid var(--edge); border-radius: 8px; }
 #agent-app .ns-msg { font-size: 1rem; line-height: 1.55; overflow-wrap: break-word; border-radius: 8px; max-width: min(92%, 62ch); }
-#agent-app .ns-msg.user { background: var(--action); color: #fff; }
+/* The visitor's words are tinted, not filled, because a filled box means a button. */
+#agent-app .ns-msg.user { background: var(--you); color: var(--ink); }
 #agent-app .ns-turn-status-text { font-size: 1rem; white-space: normal; }
 #agent-app .ns-msg table { font-size: 1rem; }
 #agent-app .slow-note { margin: 0; padding: 0 2px; color: var(--muted); }
-#agent-app .ns-msg.trouble { background: var(--notice); white-space: normal; }
+/* Only the notice is in the notice colour. What follows it is the site's own answer. */
+#agent-app :is(.trouble, .directory-answer) { white-space: normal; }
+#agent-app :is(.trouble, .directory-answer) > p:first-child { margin: 0 0 4px; padding: 8px 12px; background: var(--notice); border-left: 4px solid var(--notice-line); }
 #agent-app .ns-msg.trouble p + :is(p, ul, button) { margin-top: 10px; }
 #agent-app .ns-msg.trouble ul { margin-bottom: 0; padding-left: 1.2em; }
 #agent-app .ns-msg.trouble li { margin-top: 6px; }
 #agent-app .ns-msg.trouble button { min-height: 44px; margin-top: 12px; background: #fff; color: var(--action); border: 2px solid var(--action); border-radius: 6px; font: 700 1rem/1.3 var(--sans); }
-#agent-app .ns-inputbar { flex-wrap: nowrap; border-top: 2px solid var(--ink); padding: 10px; gap: 8px; }
-#agent-app .ns-input { font: 1rem/1.4 var(--sans); min-height: 48px; border: 1px solid var(--muted); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+#agent-app .ns-inputbar { flex-wrap: nowrap; border-top: 2px solid var(--edge); padding: 10px; gap: 8px; }
+#agent-app .ns-input { font: 1rem/1.4 var(--sans); min-height: 48px; border: 1px solid var(--edge); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+::placeholder { color: var(--muted); opacity: 1; }
+::selection { background: var(--action-dark); color: #fff; }
+#agent-app .ns-aicon { display: none; }
+#agent-app .ns-anode.done .ns-adot { background: var(--action); }
 #agent-app .ns-inputbar button { font: 700 1rem/1.2 var(--sans); min-height: 48px; border-radius: 6px; padding: 8px 16px; white-space: nowrap; }
 /* New chat has nothing to clear until a question has been asked. Then it sits above the
    conversation, away from Send, so nobody clears an answer by slipping. */
