@@ -1,0 +1,88 @@
+// Run with: node --test "tests/*.test.mjs"
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { Directory } from "../js/directory.js";
+import { SiteActions, PROBLEMS, PROVIDERS } from "../site-actions.js";
+import { PhoneLinks } from "../js/phone-links.js";
+import { AnswerNotice } from "../site.js";
+
+const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
+const directory = new Directory(read("data/directory.json"), read("data/providers.json"));
+
+test("every state has a Legal Aid Council and a Human Rights Commission office", () => {
+  assert.equal(directory.states.length, 37);
+  for (const { name } of directory.states) {
+    const ids = directory.findHelp(name).helpers.map((h) => h.provider_id);
+    assert.ok(ids.includes("legal_aid_council") && ids.includes("human_rights_commission"), name);
+    assert.equal(ids.includes("lagos_public_defender"), name === "Lagos");
+  }
+});
+
+test("every problem finds help everywhere, always with a number to call", () => {
+  for (const { name } of directory.states) {
+    for (const problem of PROBLEMS) {
+      const found = directory.findHelp(name, problem);
+      assert.ok(found.ok && found.helpers.length, `${name} ${problem}`);
+      for (const helper of found.helpers) {
+        assert.ok(helper.why && helper.national_lines[0].phones.length, `${name} ${problem} ${helper.provider}`);
+        for (const office of helper.offices) {
+          assert.ok(office.phones.length || office.no_number);
+        }
+      }
+    }
+  }
+});
+
+test("a town finds its state, and its own office first", () => {
+  assert.equal(directory.resolvePlace("I live in Warri"), "Delta");
+  assert.equal(directory.resolvePlace("Port Harcourt"), "Rivers");
+  assert.equal(directory.resolvePlace("Abuja"), "FCT");
+  assert.equal(directory.resolvePlace("Nasarawa State"), "Nasarawa");
+  assert.equal(directory.findHelp("Warri, Delta", "arrest").helpers[0].offices[0].town, "Warri");
+});
+
+test("a name in two states is asked about, not guessed", () => {
+  const found = directory.findHelp("Surulere");
+  assert.equal(found.ok, false);
+  assert.deepEqual(found.states, ["Lagos", "Oyo"]);
+  assert.equal(directory.resolvePlace("Surulere, Lagos"), "Lagos");
+  assert.equal(directory.findHelp("Atlantis").ok, false);
+});
+
+test("the Commission is not offered as a defence lawyer", () => {
+  assert.ok(!directory.findHelp("Kano", "criminal_charge").helpers.some((h) => h.provider_id === "human_rights_commission"));
+  assert.equal(directory.findHelp("Kano", "rights_violation").helpers[0].provider_id, "human_rights_commission");
+});
+
+test("income is compared with the Act's limits, without deciding the case", () => {
+  assert.match(directory.whoQualifies(70000).income_reading, /within the usual income limit/);
+  assert.match(directory.whoQualifies(70001).income_reading, /exceptional circumstances/);
+  assert.match(directory.whoQualifies(700001).income_reading, /contributes/);
+  assert.equal(directory.whoQualifies().income_reading, null);
+});
+
+test("every number is a whole Nigerian number", () => {
+  for (const number of directory.numbers) {
+    assert.match(number, /^(0[789]\d{9}|6472|112)$/);
+  }
+});
+
+test("a number the assistant writes is linked only if the directory has it", () => {
+  const parts = PhoneLinks.parts("Call 0805 989 0539, +234 805 989 0539, 6472 or 0805 989 0538. You earn ₦60,000; Section 112.", directory.numbers).filter((p) => p.number);
+  assert.deepEqual(parts.map((p) => [p.number, p.known]), [["08059890539", true], ["08059890539", true], ["6472", true], ["08059890538", false]]);
+  const text = "Lines: 0800 006 7352 / 0800 002 7352.";
+  assert.equal(PhoneLinks.parts(text, directory.numbers).map((p) => p.text).join(""), text);
+});
+
+test("an answer that stopped early is noticed", () => {
+  assert.equal(AnswerNotice.isCut("length", "Call"), true);
+  assert.equal(AnswerNotice.isCut("stop", "Call first."), false);
+});
+
+test("the actions, the manifest and the data agree", () => {
+  assert.deepEqual(SiteActions.all().map((a) => a.name), read("agent-manifest.json").actions.agentTools);
+  assert.deepEqual(PROBLEMS, directory.problems.map((p) => p.id));
+  assert.deepEqual(PROVIDERS, directory.providers.map((p) => p.id));
+  assert.ok(SiteActions.all().every((a) => a.effect === "read"));
+});
