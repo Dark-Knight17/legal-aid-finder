@@ -25,6 +25,29 @@
 
 /data/*
   Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
 
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# Other sites load this page before they ask our assistant. Naming its files here lets the
+# browser fetch them together, not one after another.
+/bridge/action-bridge.html
+  Link: </runtime/action-bridge.js>; rel=modulepreload
+  Link: </runtime/action-transport.js>; rel=modulepreload
+  Link: </runtime/actions.js>; rel=modulepreload
+  Link: </runtime/form-actions.js>; rel=modulepreload
+  Link: </runtime/trusted-types.js>; rel=modulepreload
+  Link: </runtime/discovered-actions.js>; rel=modulepreload
+  Link: </runtime/web-crypto.js>; rel=modulepreload
+  Link: </bridge/bridge-actions.js>; rel=modulepreload
+  Link: </site-actions.js>; rel=modulepreload
+  Link: </js/directory.js>; rel=modulepreload
+  Link: </data/directory.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/providers.json>; rel=preload; as=fetch; crossorigin
+
+/runtime/*
+  Cache-Control: public, max-age=3600
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
