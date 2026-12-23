@@ -28,8 +28,11 @@ export class AnswerCheck {
    *
    * :param engine: The runtime's engine, whose trace reports each tool result.
    * :param directory: The loaded Directory.
+   * :param isCut: Tells from a finish reason and a text whether an answer broke off.
    */
-  constructor(engine, directory) {
+  constructor(engine, directory, isCut) {
+    this.isCut = isCut;
+    this.finishReason = "stop";
     this.engine = engine;
     this.directory = directory;
     this.lookedUp = false;
@@ -37,6 +40,9 @@ export class AnswerCheck {
     engine.trace?.addEventListener?.("event", ({ detail }) => {
       if (detail.kind === "tool_result" && detail.tool === "website_find_legal_help") {
         this.lookedUp = true;
+      }
+      if (detail.kind === "model_call" && detail.phase === "end" && detail.status !== "error") {
+        this.finishReason = detail.finishReason;
       }
     });
     this.messages = document.querySelector("#ns-msgs");
@@ -94,13 +100,19 @@ export class AnswerCheck {
       node = node.previousElementSibling;
     }
     // With no message from the visitor above it, this is only the greeting.
-    if (!node || !answer.length || !this.isUnsafe(answer.map((x) => x.innerText).join("\n"), this.lookedUp)) {
+    const text = answer.map((x) => x.innerText).join("\n");
+    // The runtime's own error messages start with a warning sign. They hold no directory facts.
+    if (!node || !answer.length || text.startsWith("⚠️") || !(this.isCut(this.finishReason, text) || this.isUnsafe(text, this.lookedUp))) {
       return;
     }
     const asked = [...this.messages.querySelectorAll(".ns-msg.user")].map((x) => x.textContent).reverse();
     const replacement = this.directoryAnswer(asked);
     answer[0].before(replacement);
     answer.forEach((x) => x.remove());
+    // A note under the removed answer has nothing left to explain.
+    while (replacement.nextElementSibling?.matches(".cut-notice")) {
+      replacement.nextElementSibling.remove();
+    }
     // The agents must not build their next answer on the one we removed.
     const last = this.engine.history?.at(-1);
     if (last?.role === "assistant") {
@@ -136,7 +148,7 @@ export class AnswerCheck {
     box.className = "ns-msg bot directory-answer";
     const add = (tag, text) => box.append(Object.assign(document.createElement(tag), { textContent: text }));
     const state = this.stateOf(asked);
-    add("p", "The AI's answer had details that are not in this directory, so we removed it. This comes straight from the directory instead.");
+    add("p", "The AI's answer was cut short or had details we do not hold, so we removed it. This comes straight from the directory instead.");
     add("p", this.directory.emergency.text);
     if (state) {
       const found = this.directory.findHelp(state);

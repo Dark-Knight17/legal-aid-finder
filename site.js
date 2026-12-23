@@ -60,7 +60,7 @@ export class AssistantMount {
       AssistantMount.renameUnsaved();
       AssistantMount.labelInput();
       const directory = await Directory.load();
-      AssistantMount.check = new AnswerCheck(booted.engine, directory);
+      AssistantMount.check = new AnswerCheck(booted.engine, directory, AnswerNotice.isCut);
       PhoneLinks.watch(document.querySelector("#agent-app"), directory.numbers);
       return booted.engine;
     } catch (error) {
@@ -414,7 +414,7 @@ export class AnswerNotice {
     new MutationObserver(() => {
       const answer = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].pop();
       if (bar.dataset.turnActive === "false" && last && answer) {
-        if (last.status !== "error" && AnswerNotice.isCut(last.finishReason, answer.textContent)) {
+        if (last.status !== "error" && !answer.classList.contains("directory-answer") && AnswerNotice.isCut(last.finishReason, answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.TEXT);
         }
         last = undefined;
@@ -423,7 +423,7 @@ export class AnswerNotice {
   }
 
   /**
-   * Tell whether an answer stopped early: the model said so, or the text ends inside a quote.
+   * Tell whether an answer stopped early: the model said so, or the text ends inside a quote or a sentence.
    *
    * :param finishReason: The finish reason of the last model reply.
    * :param text: The answer's text.
@@ -431,7 +431,9 @@ export class AnswerNotice {
    */
   static isCut(finishReason, text) {
     const quotes = (text.match(/["“”]/g) || []).length;
-    return !AnswerNotice.COMPLETE.has(finishReason) || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text));
+    return !AnswerNotice.COMPLETE.has(finishReason)
+      || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text))
+      || /(?:[,;:]|\s(?:or|and|the|an?|to|of|on|at|in|for|with|by|call))\s*$/i.test(text);
   }
 
   /**
