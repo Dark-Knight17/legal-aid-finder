@@ -14,7 +14,9 @@ agents, after the visitor agrees, to say who can help.
   assistant's actions and the bridge all use it.
 - `site-actions.js`: the four read-only actions the agents call as `website_*` tools.
 - `site.js`: boots the assistant.
-- `js/phone-links.js`: links the phone numbers in answers, and marks any that is not in the directory.
+- `js/answer-check.js`: checks each answer before it is drawn, and replaces one that names a number,
+  street address or office the directory does not have with the directory's own.
+- `js/phone-links.js`: links the phone numbers in answers, and removes any not in the directory.
 - `legal_aid_finder.hocon`: the agent network (source). `legal_aid_finder.network.json` is built from it.
 - `bridge/bridge-actions.js`: shares the four reads with every site.
 - `data/providers.json`: the providers, their national lines, and the Legal Aid Act's rules. Edited by hand.
