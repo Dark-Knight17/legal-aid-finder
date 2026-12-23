@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "legal_aid_finder",
+      "front_man": "legal_aid_guide",
+      "aliases": [
+        "legal_aid_finder",
+        "legal_aid_guide"
+      ],
+      "url": "legal_aid_finder"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "legal_aid_finder"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
