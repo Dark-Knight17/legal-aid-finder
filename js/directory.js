@@ -4,12 +4,14 @@
 // (bridge/bridge-actions.js) all use this one module and give the same answers.
 
 /**
- * Which provider to list first for each kind of problem. The Lagos Public Defender appears
+ * Which provider to list first for each kind of problem. In Lagos the Public Defender comes
+ * first for an arrest: its line is free, it handles bail at the station, and it has no
+ * minimum-wage limit. The Lagos Public Defender appears
  * only for Lagos, and a provider that does not take the problem is left out.
  */
 const ORDER = {
-  arrest: ["legal_aid_council", "lagos_public_defender", "human_rights_commission"],
-  criminal_charge: ["legal_aid_council", "lagos_public_defender"],
+  arrest: ["lagos_public_defender", "legal_aid_council", "human_rights_commission"],
+  criminal_charge: ["lagos_public_defender", "legal_aid_council"],
   rights_violation: ["human_rights_commission", "legal_aid_council", "lagos_public_defender"],
   violence: ["lagos_public_defender", "human_rights_commission", "legal_aid_council"],
   family: ["lagos_public_defender", "legal_aid_council"],

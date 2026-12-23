@@ -5,16 +5,46 @@
   "source": "https://ncc.gov.ng/node/3132"
  },
  "problems": [
-  {"id": "arrest", "label": "Someone has been arrested or is being held"},
-  {"id": "criminal_charge", "label": "Someone is charged with a crime"},
-  {"id": "rights_violation", "label": "Police, an official or anyone else abused my rights"},
-  {"id": "violence", "label": "Domestic, sexual or child abuse"},
-  {"id": "family", "label": "Marriage, divorce or children"},
-  {"id": "work", "label": "Job, wages or an injury at work"},
-  {"id": "housing", "label": "Rent, eviction or a landlord"},
-  {"id": "accident", "label": "Injury in an accident"},
-  {"id": "money", "label": "A debt or money owed"},
-  {"id": "other", "label": "Something else, or not sure"}
+  {
+   "id": "arrest",
+   "label": "Arrested or held by police"
+  },
+  {
+   "id": "criminal_charge",
+   "label": "Charged with a crime"
+  },
+  {
+   "id": "rights_violation",
+   "label": "Abused by police or an official"
+  },
+  {
+   "id": "violence",
+   "label": "Domestic, sexual or child abuse"
+  },
+  {
+   "id": "family",
+   "label": "Marriage, divorce or children"
+  },
+  {
+   "id": "work",
+   "label": "Job, pay or injury at work"
+  },
+  {
+   "id": "housing",
+   "label": "Rent, eviction or a landlord"
+  },
+  {
+   "id": "accident",
+   "label": "Hurt in an accident"
+  },
+  {
+   "id": "money",
+   "label": "A debt or money owed"
+  },
+  {
+   "id": "other",
+   "label": "Something else, or not sure"
+  }
  ],
  "providers": [
   {
@@ -26,17 +56,42 @@
    "who": "Mainly people whose income is not above the national minimum wage. The Council can make an exception.",
    "cost": "Free if you qualify.",
    "lines": [
-    {"label": "Headquarters", "phones": ["09030436616"]},
-    {"label": "Call centre", "phones": ["07031915990", "07059056923", "09039506089", "08025743195"]}
+    {
+     "label": "Headquarters",
+     "phones": [
+      "09030436616"
+     ]
+    },
+    {
+     "label": "Call centre",
+     "phones": [
+      "07031915990",
+      "07059056923",
+      "09039506089",
+      "08025743195"
+     ]
+    }
    ],
    "email": "info@legalaidcouncil.gov.ng",
    "apply_online": "https://legalaidcouncil.gov.ng/probono/",
    "website": "https://legalaidcouncil.gov.ng/",
    "sources": [
-    {"label": "Council offices", "url": "https://legalaidcouncil.gov.ng/offices/"},
-    {"label": "Council contact page", "url": "https://legalaidcouncil.gov.ng/contact-us/"},
-    {"label": "How to apply", "url": "https://legalaidcouncil.gov.ng/get-legal-aid-how-to-apply/"},
-    {"label": "Legal Aid Act 2011", "url": "https://lawpadi.com/wp-content/uploads/2015/08/Legal-Aid-Act-2011.pdf"}
+    {
+     "label": "Council offices",
+     "url": "https://legalaidcouncil.gov.ng/offices/"
+    },
+    {
+     "label": "Council contact page",
+     "url": "https://legalaidcouncil.gov.ng/contact-us/"
+    },
+    {
+     "label": "How to apply",
+     "url": "https://legalaidcouncil.gov.ng/get-legal-aid-how-to-apply/"
+    },
+    {
+     "label": "Legal Aid Act 2011",
+     "url": "https://lawpadi.com/wp-content/uploads/2015/08/Legal-Aid-Act-2011.pdf"
+    }
    ],
    "helps_with": {
     "arrest": "The police must tell an arrested person about their right to a lawyer and, if they cannot afford one, notify the Council (Legal Aid Act 2011, section 19(2)). Its lawyers may visit people in police cells.",
@@ -60,15 +115,33 @@
    "who": "Anyone whose human rights have been violated. There is no income limit.",
    "cost": "Free.",
    "lines": [
-    {"label": "Toll-free short code", "phones": ["6472"], "hours": "Monday to Friday, 8 am to 4 pm"},
-    {"label": "Toll-free line", "phones": ["08006472428"], "hours": "Monday to Friday, 8 am to 4 pm"}
+    {
+     "label": "Toll-free short code",
+     "phones": [
+      "6472"
+     ],
+     "hours": "Monday to Friday, 8 am to 4 pm"
+    },
+    {
+     "label": "Toll-free line",
+     "phones": [
+      "08006472428"
+     ],
+     "hours": "Monday to Friday, 8 am to 4 pm"
+    }
    ],
    "email": "info@nhrc.gov.ng",
    "apply_online": "https://report.nhrc.gov.ng/home/",
    "website": "https://www.nhrc.gov.ng/",
    "sources": [
-    {"label": "Commission state offices", "url": "https://www.nhrc.gov.ng/index.php/regional-offices"},
-    {"label": "Commission mandate", "url": "https://nigeriarights.gov.ng/about/nhrc-mandate.html"}
+    {
+     "label": "Commission state offices",
+     "url": "https://www.nhrc.gov.ng/index.php/regional-offices"
+    },
+    {
+     "label": "Commission mandate",
+     "url": "https://nigeriarights.gov.ng/about/nhrc-mandate.html"
+    }
    ],
    "helps_with": {
     "arrest": "It takes complaints when someone is held unlawfully or mistreated. It investigates; it does not act as your defence lawyer.",
@@ -85,12 +158,21 @@
    "who": "Lagos residents who are poor, vulnerable or cannot afford a lawyer.",
    "cost": "Free.",
    "lines": [
-    {"label": "Toll-free call centre", "phones": ["08000067352", "08000027352"]}
+    {
+     "label": "Toll-free call centre",
+     "phones": [
+      "08000067352",
+      "08000027352"
+     ]
+    }
    ],
    "email": "info@opdlagosstate.org",
    "website": "https://opdlagosstate.org/",
    "sources": [
-    {"label": "Bureau questions and answers", "url": "https://opdlagosstate.org/faq.html"}
+    {
+     "label": "Bureau questions and answers",
+     "url": "https://opdlagosstate.org/faq.html"
+    }
    ],
    "helps_with": {
     "arrest": "It handles unlawful detention and bail at the police station.",
@@ -112,16 +194,52 @@
   "minimum_wage_source": "https://placng.org/i/wp-content/uploads/2024/07/National-Minimum-Wage-Amendment-Bill-2024.pdf",
   "act_source": "https://lawpadi.com/wp-content/uploads/2015/08/Legal-Aid-Act-2011.pdf",
   "rules": [
-   {"cite": "Legal Aid Act 2011, section 10(1)", "text": "The Council gives legal aid only to a person whose income is not above the national minimum wage."},
-   {"cite": "Legal Aid Act 2011, section 10(2)", "text": "Its Board may still help someone who earns more, in exceptional circumstances."},
-   {"cite": "Legal Aid Act 2011, section 10(3)", "text": "Its Board may help someone who earns more than ten times the minimum wage if they contribute to the cost."},
-   {"cite": "Legal Aid Act 2011, section 11", "text": "The Council looks at income and property, and takes off certain commitments."},
-   {"cite": "Legal Aid Act 2011, section 8(6)", "text": "You must also show reasonable grounds for your case."},
-   {"cite": "Legal Aid Act 2011, section 19(2)", "text": "From the moment of arrest, the police must tell a person they are entitled to a lawyer and, if they cannot afford one and want one, notify the Council."},
-   {"cite": "Legal Aid Act 2011, section 21", "text": "Give true information. Knowingly making a false statement to get legal aid is an offence."}
+   {
+    "cite": "Legal Aid Act 2011, section 10(1)",
+    "text": "The Council gives legal aid only to a person whose income is not above the national minimum wage."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 10(2)",
+    "text": "Its Board may still help someone who earns more, in exceptional circumstances."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 10(3)",
+    "text": "Its Board may help someone who earns more than ten times the minimum wage if they contribute to the cost."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 11",
+    "text": "The Council looks at income and property, and takes off certain commitments."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 8(6)",
+    "text": "You must also show reasonable grounds for your case."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 19(2)",
+    "text": "From the moment of arrest, the police must tell a person they are entitled to a lawyer and, if they cannot afford one and want one, notify the Council."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 21",
+    "text": "Give true information. Knowingly making a false statement to get legal aid is an offence."
+   }
   ],
-  "crimes": ["murder", "manslaughter", "grievous hurt or wounding", "assault causing bodily harm", "common assault", "affray", "stealing", "rape", "armed robbery", "helping, attempting or conspiring to commit any of these"],
-  "civil_claims": ["accident claims, including employees' compensation", "breach of the fundamental rights in Chapter IV of the Constitution", "claims arising from a crime against someone who qualifies for legal aid"],
+  "crimes": [
+   "murder",
+   "manslaughter",
+   "grievous hurt or wounding",
+   "assault causing bodily harm",
+   "common assault",
+   "affray",
+   "stealing",
+   "rape",
+   "armed robbery",
+   "helping, attempting or conspiring to commit any of these"
+  ],
+  "civil_claims": [
+   "accident claims, including employees' compensation",
+   "breach of the fundamental rights in Chapter IV of the Constitution",
+   "claims arising from a crime against someone who qualifies for legal aid"
+  ],
   "list_source": "Legal Aid Act 2011, Second Schedule"
  }
 }

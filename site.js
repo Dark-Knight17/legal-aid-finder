@@ -18,7 +18,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Tell me which state you are in and what happened, and I will tell you who gives free legal help there and what number to call. Please leave out names. I'm not a lawyer. If someone is in danger now, call 112.";
+  static GREETING = "Which state are you in, and what happened? I'll tell you who to call. I'm not a lawyer. If someone is in danger now, call 112 first.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -48,6 +48,7 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
+      status.classList.toggle("ready", !needsKey);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant ready.";
@@ -57,6 +58,7 @@ export class AssistantMount {
       }
       AnswerNotice.watch(booted.engine);
       AssistantMount.renameUnsaved();
+      AssistantMount.labelInput();
       const directory = await Directory.load();
       AssistantMount.check = new AnswerCheck(booted.engine, directory);
       PhoneLinks.watch(document.querySelector("#agent-app"), directory.numbers);
@@ -91,6 +93,23 @@ export class AssistantMount {
     if (first) {
       first.textContent = AssistantMount.GREETING;
     }
+  }
+
+  /**
+   * Name the message box and say what to type in it. The runtime puts its own general words
+   * back after each turn.
+   */
+  static labelInput() {
+    const input = document.querySelector("#ns-input");
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    input.setAttribute("aria-label", "Your question");
+    const label = () => {
+      if (bar.dataset.turnActive === "false") {
+        input.placeholder = "Type your question";
+      }
+    };
+    label();
+    new MutationObserver(label).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
   }
 
   /**
@@ -339,7 +358,8 @@ export class StarterQuestions {
     const group = document.createElement("div");
     group.className = "starters";
     group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Questions to start with");
+    group.setAttribute("aria-labelledby", "starters-label");
+    group.append(Object.assign(document.createElement("p"), { id: "starters-label", textContent: "Or try one of these" }));
     for (const question of questions.slice(0, StarterQuestions.COUNT)) {
       const button = document.createElement("button");
       button.type = "button";

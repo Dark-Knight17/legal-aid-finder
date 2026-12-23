@@ -3,55 +3,72 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Legal Aid Finder · Free legal help in every Nigerian state</title>
-    <meta name="description" content="Find who gives free legal help in your state: Legal Aid Council and Human Rights Commission offices across Nigeria, and the Lagos Public Defender, with numbers checked against official pages.">
+    <title>Legal Aid Finder: free legal help in every Nigerian state</title>
+    <meta name="description" content="Choose your state and see who to call for free legal help: the Legal Aid Council, the Human Rights Commission and the Lagos Public Defender, with numbers checked against official pages.">
+    <meta name="theme-color" content="#8f1d14">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
     <a class="skip" href="#finder">Skip to the finder</a>
-    <p class="danger"><span class="wrap">In danger right now? Call <a href="tel:112">112</a>, the free national emergency number.</span></p>
-    <header class="masthead wrap">
-      <p class="brand">Legal Aid Finder</p>
-      <h1>Free legal help, in every Nigerian state.</h1>
-      <p class="lede">Choose your state and what happened. You get who to call, where they are and whether they can help you.</p>
+    <aside class="danger" aria-label="Emergency"><p class="wrap">In danger now? <a href="tel:112">Call 112</a> It is free.</p></aside>
+    <header class="site-head wrap">
+      <a class="brand" href="./">Legal Aid Finder</a>
+      <nav aria-label="On this page">
+        <a href="#finder">Find help</a>
+        <a href="#assistant">Ask a question</a>
+        <a href="#who">Do I qualify?</a>
+      </nav>
     </header>
 
-    <main class="wrap">
+    <main>
       <section id="finder" aria-labelledby="finder-heading">
-        <h2 id="finder-heading" class="sr-only">Find help</h2>
-        <form id="find-form" class="finder">
-          <label>Your state
-            <select id="state" required><option value="">Choose a state</option></select>
-          </label>
-          <label>What do you need help with?
-            <select id="problem"><option value="">Any legal problem</option></select>
-          </label>
-        </form>
-        <p id="load-error" class="error" hidden>The directory could not load. Check your connection and reload the page. You can still call the Human Rights Commission free on <a href="tel:6472">6472</a>.</p>
-        <div id="results" class="results" tabindex="-1" aria-live="polite"></div>
+        <div class="wrap finder">
+          <form id="find-form" class="questions">
+            <h1 id="finder-heading">Find free legal help in Nigeria</h1>
+            <div class="question">
+              <label for="state">Which state are you in?</label>
+              <select id="state"><option value="">Choose your state</option></select>
+            </div>
+            <fieldset class="question">
+              <legend>What happened?</legend>
+              <div id="problems" class="choices"></div>
+            </fieldset>
+            <button type="submit" class="show-results">Show who to call</button>
+            <p id="missing" class="missing" role="alert" hidden>Choose your state first, so we can show offices near you.</p>
+          </form>
+          <div id="results" class="results" tabindex="-1" aria-live="polite" aria-label="Who to call">
+            <p id="load-error" class="error" hidden>The offices could not load. Check your connection and reload the page. The Human Rights Commission is free to call on <a href="tel:6472">6472</a>.</p>
+          </div>
+        </div>
       </section>
 
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Or ask in your own words</h2>
-        <p>Say which state you are in and what happened. English, Pidgin, Yoruba, Hausa and Igbo are all fine. Leave out names and case details: they are not needed to find an office.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still find every office above.</p>
+      <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask in your own words</h2>
+        <p class="intro">Say your state and what happened, in English, Pidgin, Yoruba, Hausa or Igbo. Leave out names.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use the finder above instead.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
             <div data-ns-slot="chat"></div>
             <div data-ns-slot="agents"></div>
           </div>
+          <details class="privacy">
+            <summary>Who sees my messages?</summary>
+            <p>They go to the AI provider in the settings below. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key, or use the finder above, which sends nothing.</p>
+            <p>Before you see an answer, this page checks it against the directory. If it names a number or street address we do not have, you get the directory's own details instead.</p>
+          </details>
           <div data-ns-slot="settings"></div>
         </div>
-        <p class="fine">Your messages go to the AI provider set in the settings. The free default is Google's Gemini free tier, so Google may use those chats to improve its products. To avoid that, add your own key in the settings, or use the finder above, which sends nothing. Every answer is checked against this directory, and replaced if it names a number or street address we do not have.</p>
       </section>
 
-      <section id="who" aria-labelledby="who-heading">
-        <h2 id="who-heading">Who qualifies?</h2>
+      <section id="who" class="wrap" aria-labelledby="who-heading">
+        <h2 id="who-heading">Do I qualify for a free lawyer?</h2>
         <div id="who-qualifies" class="who"></div>
       </section>
     </main>
@@ -59,9 +76,9 @@
     <footer class="footer">
       <div class="wrap">
         <p id="checked"></p>
-        <p>This is an independent directory. It is not run by the government or by any provider listed here, and it gives no legal advice.</p>
-        <p>Want to know what your rights are? <a href="https://civic-library.pages.dev/">Civic Library</a> has Nigeria's Constitution in full, searchable in plain words.</p>
-        <p><a href="?dev=1#assistant">See how the agents work</a></p>
+        <p>This is an independent directory. It is not run by the government or by anyone listed here, and it does not give legal advice.</p>
+        <p><a href="https://civic-library.pages.dev/">Read your rights in Nigeria's Constitution</a> on Civic Library, our sister site.</p>
+        <p><a href="?dev=1#assistant">See how the AI agents work</a></p>
       </div>
     </footer>
   </body>
