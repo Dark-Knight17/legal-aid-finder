@@ -1,0 +1,5 @@
+# Keep LF line endings on every platform, so Windows and Linux checkouts match.
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.woff2 binary

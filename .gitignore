@@ -1,0 +1,23 @@
+# JetBrains (WebStorm) settings
+.idea/
+
+# Local scratch and leftovers
+_to_delete/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+
+# Wrangler local state and secrets
+.dev.vars
+.wrangler/
+
+# Raw source documents stay out of the repo (the PLAC PDF is ~8 MB)
+*.pdf
+raw/
+
+# Saved pages name individual officers
+raw
