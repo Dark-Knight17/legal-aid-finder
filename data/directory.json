@@ -1,0 +1,2295 @@
+{
+ "checked_on": "2026-12-23",
+ "states": [
+  {
+   "name": "Abia",
+   "capital": "Umuahia",
+   "areas": [
+    "Aba North",
+    "Aba South",
+    "Arochukwu",
+    "Bende",
+    "Ikwuano",
+    "Isiala-Ngwa North",
+    "Isiala-Ngwa South",
+    "Isuikwuato",
+    "Obi Ngwa",
+    "Ohafia",
+    "Osisioma Ngwa",
+    "Ugwunagbo",
+    "Ukwa East",
+    "Ukwa West",
+    "Umuahia North",
+    "Umuahia South",
+    "UmuNneochi"
+   ]
+  },
+  {
+   "name": "Adamawa",
+   "capital": "Yola",
+   "areas": [
+    "Demsa",
+    "Fufore",
+    "Ganye",
+    "Girei",
+    "Gombi",
+    "Guyuk",
+    "Hong",
+    "Jada",
+    "Lamurde",
+    "Madagali",
+    "Maiha",
+    "Mayo-Belwa",
+    "Michika",
+    "Mubi North",
+    "Mubi South",
+    "Numan",
+    "Shelleng",
+    "Song",
+    "Toungo",
+    "Yola North",
+    "Yola South"
+   ]
+  },
+  {
+   "name": "Akwa Ibom",
+   "capital": "Uyo",
+   "areas": [
+    "Abak",
+    "Eastern Obolo",
+    "Eket",
+    "Esit Eket",
+    "Essien Udim",
+    "Etim Ekpo",
+    "Etinan",
+    "Ibeno",
+    "Ibesikpo Asutan",
+    "Ibiono Ibom",
+    "Ika",
+    "Ikono",
+    "Ikot Abasi",
+    "Ikot Ekpene",
+    "Ini",
+    "Itu",
+    "Mbo",
+    "Mkpat Enin",
+    "Nsit Atai",
+    "Nsit Ibom",
+    "Nsit Ubium",
+    "Obot Akara",
+    "Okobo",
+    "Onna",
+    "Oron",
+    "Oruk Anam",
+    "Udung Uko",
+    "Ukanafun",
+    "Uruan",
+    "Urue-Offong/Oruko",
+    "Uyo"
+   ]
+  },
+  {
+   "name": "Anambra",
+   "capital": "Awka",
+   "areas": [
+    "Aguata",
+    "Anambra East",
+    "Anambra West",
+    "Anaocha",
+    "Awka North",
+    "Awka South",
+    "Ayamelum",
+    "Dunukofia",
+    "Ekwusigo",
+    "Idemili North",
+    "Idemili South",
+    "Ihiala",
+    "Njikoka",
+    "Nnewi North",
+    "Nnewi South",
+    "Ogbaru",
+    "Onitsha North",
+    "Onitsha South",
+    "Orumba North",
+    "Orumba South",
+    "Oyi"
+   ]
+  },
+  {
+   "name": "Bauchi",
+   "capital": "Bauchi",
+   "areas": [
+    "Alkaleri",
+    "Bauchi",
+    "Bogoro",
+    "Damban",
+    "Darazo",
+    "Dass",
+    "Gamawa",
+    "Ganjuwa",
+    "Giade",
+    "Itas/Gadau",
+    "Jama’are",
+    "Katagum",
+    "Kirfi",
+    "Misau",
+    "Ningi",
+    "Shira",
+    "Tafawa-Balewa",
+    "Toro",
+    "Warji",
+    "Zaki"
+   ]
+  },
+  {
+   "name": "Bayelsa",
+   "capital": "Yenagoa",
+   "areas": [
+    "Brass",
+    "Ekeremor",
+    "Kolokuma/Opokuma",
+    "Nembe",
+    "Ogbia",
+    "Sagbama",
+    "Southern Ijaw",
+    "Yenegoa"
+   ]
+  },
+  {
+   "name": "Benue",
+   "capital": "Makurdi",
+   "areas": [
+    "Ado",
+    "Agatu",
+    "Apa",
+    "Buruku",
+    "Gboko",
+    "Guma",
+    "Gwer East",
+    "Gwer West",
+    "Katsina-Ala",
+    "Konshisha",
+    "Kwande",
+    "Logo",
+    "Makurdi",
+    "Obi",
+    "Ogbadibo",
+    "Oju",
+    "Okpokwu",
+    "Ohimini",
+    "Oturkpo",
+    "Tarka",
+    "Ukum",
+    "Ushongo",
+    "Vandeikya"
+   ]
+  },
+  {
+   "name": "Borno",
+   "capital": "Maiduguri",
+   "areas": [
+    "Abadam",
+    "Askira/Uba",
+    "Bama",
+    "Bayo",
+    "Biu",
+    "Chibok",
+    "Damboa",
+    "Dikwa",
+    "Gubio",
+    "Guzamala",
+    "Gwoza",
+    "Hawul",
+    "Jere",
+    "Kaga",
+    "Kala/Balge",
+    "Konduga",
+    "Kukawa",
+    "Kwaya Kusar",
+    "Mafa",
+    "Magumeri",
+    "Maiduguri",
+    "Marte",
+    "Mobbar",
+    "Monguno",
+    "Ngala",
+    "Nganzai",
+    "Shani"
+   ]
+  },
+  {
+   "name": "Cross River",
+   "capital": "Calabar",
+   "areas": [
+    "Abi",
+    "Akamkpa",
+    "Akpabuyo",
+    "Bakassi",
+    "Bekwara",
+    "Biase",
+    "Boki",
+    "CalabarMunicipal",
+    "Calabar South",
+    "Etung",
+    "Ikom",
+    "Obanliku",
+    "Obubra",
+    "Obudu",
+    "Odukpani",
+    "Ogoja",
+    "Yakurr",
+    "Yala"
+   ]
+  },
+  {
+   "name": "Delta",
+   "capital": "Asaba",
+   "areas": [
+    "Aniocha North",
+    "Aniocha South",
+    "Bomadi",
+    "Burutu",
+    "Ethiope East",
+    "Ethiope West",
+    "Ika North East",
+    "Ika South",
+    "Isoko North",
+    "Isoko South",
+    "Ndokwa East",
+    "Ndokwa West",
+    "Okpe",
+    "Oshimili North",
+    "Oshimili South",
+    "Patani",
+    "Sapele",
+    "Udu",
+    "Ughelli North",
+    "Ughelli South",
+    "Ukwuani",
+    "Uvwie",
+    "Warri North",
+    "Warri South",
+    "Warri South West"
+   ]
+  },
+  {
+   "name": "Ebonyi",
+   "capital": "Abakaliki",
+   "areas": [
+    "Abakaliki",
+    "Afikpo",
+    "Edda",
+    "Ebonyi",
+    "Ezza North",
+    "Ezza South",
+    "Ikwo",
+    "Ishielu",
+    "Ivo",
+    "Izzi",
+    "Ohaozara",
+    "Ohaukwu",
+    "Onicha"
+   ]
+  },
+  {
+   "name": "Edo",
+   "capital": "Benin City",
+   "areas": [
+    "Akoko-Edo",
+    "Egor",
+    "Esan Central",
+    "Esan North East",
+    "Esan South East",
+    "Esan West",
+    "Etsako Central",
+    "Etsako East",
+    "Etsako West",
+    "Igueben",
+    "Ikpoba-Okha",
+    "Oredo",
+    "Orhionmwon",
+    "Ovia North East",
+    "Ovia South West",
+    "Owan East",
+    "Owan West",
+    "Uhunmwonde"
+   ]
+  },
+  {
+   "name": "Ekiti",
+   "capital": "Ado Ekiti",
+   "areas": [
+    "Ado Ekiti",
+    "Aiyekire",
+    "Efon",
+    "Ekiti East",
+    "Ekiti South West",
+    "Ekiti West",
+    "Emure",
+    "Ido-Osi",
+    "Ijero",
+    "Ikere",
+    "Ikole",
+    "Ilejemeji",
+    "Irepodun/Ifelodun",
+    "Ise/Orun",
+    "Moba",
+    "Oye"
+   ]
+  },
+  {
+   "name": "Enugu",
+   "capital": "Enugu",
+   "areas": [
+    "Aninri",
+    "Awgu",
+    "Enugu East",
+    "Enugu North",
+    "Enugu South",
+    "Ezeagu",
+    "IgboEtiti",
+    "Igbo-Eze North",
+    "Igbo-Eze South",
+    "Isi-Uzo",
+    "Nkanu East",
+    "Nkanu West",
+    "Nsukka",
+    "Oji-River",
+    "Udenu",
+    "Udi",
+    "UzoUwani"
+   ]
+  },
+  {
+   "name": "Gombe",
+   "capital": "Gombe",
+   "areas": [
+    "Akko",
+    "Balanga",
+    "Billiri",
+    "Dukku",
+    "Funakaye",
+    "Gombe",
+    "Kaltungo",
+    "Kwami",
+    "Nafada",
+    "Shomgom",
+    "Yamaltu/Deba"
+   ]
+  },
+  {
+   "name": "Imo",
+   "capital": "Owerri",
+   "areas": [
+    "Aboh-Mbaise",
+    "Ahiazu-Mbaise",
+    "Ehime-Mbano",
+    "Ezinihitte",
+    "Ideato North",
+    "Ideato South",
+    "Ihitte/Uboma",
+    "Ikeduru",
+    "Isiala Mbano",
+    "Isu",
+    "Mbaitoli",
+    "Ngor-Okpala",
+    "Njaba",
+    "Nwangele",
+    "Nkwerre",
+    "Obowo",
+    "Oguta",
+    "Ohaji/Egbema",
+    "Okigwe",
+    "Orlu",
+    "Orsu",
+    "Oru East",
+    "Oru West",
+    "OwerriMunicipal",
+    "Owerri North",
+    "Owerri West",
+    "Onuimo"
+   ]
+  },
+  {
+   "name": "Jigawa",
+   "capital": "Dutse",
+   "areas": [
+    "Auyo",
+    "Babura",
+    "Birnin Kudu",
+    "Biriniwa",
+    "Buji",
+    "Dutse",
+    "Gagarawa",
+    "Garki",
+    "Gumel",
+    "Guri",
+    "Gwaram",
+    "Gwiwa",
+    "Hadejia",
+    "Jahun",
+    "Kafin Hausa",
+    "Kaugama",
+    "Kazaure",
+    "Kiri Kasamma",
+    "Kiyawa",
+    "Maigatari",
+    "Malam Madori",
+    "Miga",
+    "Ringim",
+    "Roni",
+    "SuleTankarkar",
+    "Taura",
+    "Yankwashi"
+   ]
+  },
+  {
+   "name": "Kaduna",
+   "capital": "Kaduna",
+   "areas": [
+    "Birnin-Gwari",
+    "Chikun",
+    "Giwa",
+    "Igabi",
+    "Ikara",
+    "Jaba",
+    "Jema’a",
+    "Kachia",
+    "Kaduna North",
+    "Kaduna South",
+    "Kagarko",
+    "Kajuru",
+    "Kaura",
+    "Kauru",
+    "Kubau",
+    "Kudan",
+    "Lere",
+    "Markafi",
+    "Sabon-Gari",
+    "Sanga",
+    "Soba",
+    "Zango-Kataf",
+    "Zaria"
+   ]
+  },
+  {
+   "name": "Kano",
+   "capital": "Kano",
+   "areas": [
+    "Ajingi",
+    "Albasu",
+    "Bagwai",
+    "Bebeji",
+    "Bichi",
+    "Bunkure",
+    "Dala",
+    "Dambatta",
+    "Dawakin Kudu",
+    "Dawakin Tofa",
+    "Doguwa",
+    "Fagge",
+    "Gabasawa",
+    "Garko",
+    "Garum Mallam",
+    "Gaya",
+    "Gezawa",
+    "Gwale",
+    "Gwarzo",
+    "Kabo",
+    "Kano Municipal",
+    "Karaye",
+    "Kibiya",
+    "Kiru",
+    "Kumbotso",
+    "Ghari",
+    "Kura",
+    "Madobi",
+    "Makoda",
+    "Minjibir",
+    "Nasarawa",
+    "Rano",
+    "Rimin Gado",
+    "Rogo",
+    "Shanono",
+    "Sumaila",
+    "Takai",
+    "Tarauni",
+    "Tofa",
+    "Tsanyawa",
+    "Tudun Wada",
+    "Ungogo",
+    "Warawa",
+    "Wudil"
+   ]
+  },
+  {
+   "name": "Katsina",
+   "capital": "Katsina",
+   "areas": [
+    "Bakori",
+    "Batagarawa",
+    "Batsari",
+    "Baure",
+    "Bindawa",
+    "Charanchi",
+    "Dandume",
+    "Danja",
+    "Dan Musa",
+    "Daura",
+    "Dutsi",
+    "Dutsin-Ma",
+    "Faskari",
+    "Funtua",
+    "Ingawa",
+    "Jibia",
+    "Kafur",
+    "Kaita",
+    "Kankara",
+    "Kankia",
+    "Katsina",
+    "Kurfi",
+    "Kusada",
+    "Mai’Adua",
+    "Malumfashi",
+    "Mani",
+    "Mashi",
+    "Matazu",
+    "Musawa",
+    "Rimi",
+    "Sabuwa",
+    "Safana",
+    "Sandamu",
+    "Zango"
+   ]
+  },
+  {
+   "name": "Kebbi",
+   "capital": "Birnin Kebbi",
+   "areas": [
+    "Aleiro",
+    "Arewa-Dandi",
+    "Argungu",
+    "Augie",
+    "Bagudo",
+    "Birnin Kebbi",
+    "Bunza",
+    "Dandi",
+    "Fakai",
+    "Gwandu",
+    "Jega",
+    "Kalgo",
+    "Koko/Besse",
+    "Maiyama",
+    "Ngaski",
+    "Sakaba",
+    "Shanga",
+    "Suru",
+    "Wasagu/Danko",
+    "Yauri",
+    "Zuru"
+   ]
+  },
+  {
+   "name": "Kogi",
+   "capital": "Lokoja",
+   "areas": [
+    "Adavi",
+    "Ajaokuta",
+    "Ankpa",
+    "Bassa",
+    "Dekina",
+    "Ibaji",
+    "Idah",
+    "Igalamela-Odolu",
+    "Ijumu",
+    "Kabba/Bunu",
+    "Kogi",
+    "Lokoja",
+    "MopaMuro",
+    "Ofu",
+    "Ogori/Magongo",
+    "Okehi",
+    "Okene",
+    "Olamabolo",
+    "Omala",
+    "Yagba East",
+    "Yagba West"
+   ]
+  },
+  {
+   "name": "Kwara",
+   "capital": "Ilorin",
+   "areas": [
+    "Asa",
+    "Baruten",
+    "Edu",
+    "Ekiti",
+    "Ifelodun",
+    "Ilorin East",
+    "Ilorin South",
+    "Ilorin West",
+    "Irepodun",
+    "Isin",
+    "Kaiama",
+    "Moro",
+    "Offa",
+    "Oke-Ero",
+    "Oyun",
+    "Pategi"
+   ]
+  },
+  {
+   "name": "Lagos",
+   "capital": "Ikeja",
+   "areas": [
+    "Agege",
+    "Ajeromi-Ifelodun",
+    "Alimosho",
+    "Amuwo-Odofin",
+    "Apapa",
+    "Badagry",
+    "Epe",
+    "Eti-osa",
+    "Ibeju/Lekki",
+    "Ifako-Ijaye",
+    "Ikeja",
+    "Ikorodu",
+    "Kosofe",
+    "Lagos Island",
+    "Lagos Mainland",
+    "Mushin",
+    "Ojo",
+    "Oshodi-Isolo",
+    "Shomolu",
+    "Surulere"
+   ]
+  },
+  {
+   "name": "Nasarawa",
+   "capital": "Lafia",
+   "areas": [
+    "Akwanga",
+    "Awe",
+    "Doma",
+    "Karu",
+    "Keana",
+    "Keffi",
+    "Kokona",
+    "Lafia",
+    "Nasarawa",
+    "Nasarawa-Eggon",
+    "Obi",
+    "Toto",
+    "Wamba"
+   ]
+  },
+  {
+   "name": "Niger",
+   "capital": "Minna",
+   "areas": [
+    "Agaie",
+    "Agwara",
+    "Bida",
+    "Borgu",
+    "Bosso",
+    "Chanchaga",
+    "Edati",
+    "Gbako",
+    "Gurara",
+    "Katcha",
+    "Kontagora",
+    "Lapai",
+    "Lavun",
+    "Magama",
+    "Mariga",
+    "Mashegu",
+    "Mokwa",
+    "Muya",
+    "Paikoro",
+    "Rafi",
+    "Rijau",
+    "Shiroro",
+    "Suleja",
+    "Tafa",
+    "Wushishi"
+   ]
+  },
+  {
+   "name": "Ogun",
+   "capital": "Abeokuta",
+   "areas": [
+    "Abeokuta North",
+    "Abeokuta South",
+    "Ado-Odo/Ota",
+    "Yewa North",
+    "Yewa South",
+    "Ewekoro",
+    "Ifo",
+    "Ijebu East",
+    "Ijebu North",
+    "Ijebu North East",
+    "Ijebu Ode",
+    "Ikenne",
+    "Imeko-Afon",
+    "Ipokia",
+    "ObafemiOwode",
+    "Ogun Waterside",
+    "Odeda",
+    "Odogbolu",
+    "Remo North",
+    "Shagamu"
+   ]
+  },
+  {
+   "name": "Ondo",
+   "capital": "Akure",
+   "areas": [
+    "Akoko North East",
+    "Akoko North West",
+    "Akoko South East",
+    "Akoko South West",
+    "Akure North",
+    "Akure South",
+    "EseOdo",
+    "Idanre",
+    "Ifedore",
+    "Ilaje",
+    "Ile-OlujiOkeigbo",
+    "Irele",
+    "Odigbo",
+    "Okitipupa",
+    "Ondo East",
+    "Ondo West",
+    "Ose",
+    "Owo"
+   ]
+  },
+  {
+   "name": "Osun",
+   "capital": "Osogbo",
+   "areas": [
+    "Aiyedade",
+    "Aiyedire",
+    "Atakumosa East",
+    "Atakumosa West",
+    "Boluwaduro",
+    "Boripe",
+    "Ede North",
+    "Ede South",
+    "Egbedore",
+    "Ejigbo",
+    "Ife Central",
+    "Ife East",
+    "Ife North",
+    "Ife South",
+    "Ifedayo",
+    "Ifelodun",
+    "Ila",
+    "Ilesha East",
+    "Ilesha West",
+    "Irepodun",
+    "Irewole",
+    "Isokan",
+    "Iwo",
+    "Obokun",
+    "Odo-Otin",
+    "Ola-Oluwa",
+    "Olorunda",
+    "Oriade",
+    "Orolu",
+    "Osogbo"
+   ]
+  },
+  {
+   "name": "Oyo",
+   "capital": "Ibadan",
+   "areas": [
+    "Afijio",
+    "Akinyele",
+    "Atiba",
+    "Atisbo",
+    "Egbeda",
+    "Ibadan Central",
+    "Ibadan North",
+    "Ibadan North West",
+    "Ibadan South East",
+    "Ibadan South West",
+    "Ibarapa Central",
+    "Ibarapa East",
+    "Ibarapa North",
+    "Ido",
+    "Irepo",
+    "Iseyin",
+    "Itesiwaju",
+    "Iwajowa",
+    "Kajola",
+    "Lagelu",
+    "Ogbomosho North",
+    "Ogbmosho South",
+    "Ogo Oluwa",
+    "Olorunsogo",
+    "Oluyole",
+    "Ona-Ara",
+    "Orelope",
+    "Ori Ire",
+    "Oyo East",
+    "Oyo West",
+    "Saki East",
+    "Saki West",
+    "Surulere"
+   ]
+  },
+  {
+   "name": "Plateau",
+   "capital": "Jos",
+   "areas": [
+    "Barikin Ladi",
+    "Bassa",
+    "Bokkos",
+    "Jos East",
+    "Jos North",
+    "Jos South",
+    "Kanam",
+    "Kanke",
+    "Langtang North",
+    "Langtang South",
+    "Mangu",
+    "Mikang",
+    "Pankshin",
+    "Qua’an Pan",
+    "Riyom",
+    "Shendam",
+    "Wase"
+   ]
+  },
+  {
+   "name": "Rivers",
+   "capital": "Port Harcourt",
+   "areas": [
+    "Abua/Odual",
+    "Ahoada East",
+    "Ahoada West",
+    "Akuku Toru",
+    "Andoni",
+    "Asari-Toru",
+    "Bonny",
+    "Degema",
+    "Emohua",
+    "Eleme",
+    "Etche",
+    "Gokana",
+    "Ikwerre",
+    "Khana",
+    "Obio/Akpor",
+    "Ogba/Egbema/Ndoni",
+    "Ogu/Bolo",
+    "Okrika",
+    "Omumma",
+    "Opobo/Nkoro",
+    "Oyigbo",
+    "Port-Harcourt",
+    "Tai"
+   ]
+  },
+  {
+   "name": "Sokoto",
+   "capital": "Sokoto",
+   "areas": [
+    "Binji",
+    "Bodinga",
+    "Dange-shuni",
+    "Gada",
+    "Goronyo",
+    "Gudu",
+    "Gwadabawa",
+    "Illela",
+    "Isa",
+    "Kware",
+    "Kebbe",
+    "Rabah",
+    "Sabon Birni",
+    "Shagari",
+    "Silame",
+    "Sokoto North",
+    "Sokoto South",
+    "Tambuwal",
+    "Tangaza",
+    "Tureta",
+    "Wamakko",
+    "Wurno",
+    "Yabo"
+   ]
+  },
+  {
+   "name": "Taraba",
+   "capital": "Jalingo",
+   "areas": [
+    "Ardo-Kola",
+    "Bali",
+    "Donga",
+    "Gashaka",
+    "Gassol",
+    "Ibi",
+    "Jalingo",
+    "Karim-Lamido",
+    "Kurmi",
+    "Lau",
+    "Sardauna",
+    "Takum",
+    "Ussa",
+    "Wukari",
+    "Yorro",
+    "Zing"
+   ]
+  },
+  {
+   "name": "Yobe",
+   "capital": "Damaturu",
+   "areas": [
+    "Bade",
+    "Bursari",
+    "Damaturu",
+    "Fika",
+    "Fune",
+    "Geidam",
+    "Gujba",
+    "Gulani",
+    "Jakusko",
+    "Karasuwa",
+    "Karawa",
+    "Machina",
+    "Nangere",
+    "Nguru",
+    "Potiskum",
+    "Tarmua",
+    "Yunusari",
+    "Yusufari"
+   ]
+  },
+  {
+   "name": "Zamfara",
+   "capital": "Gusau",
+   "areas": [
+    "Anka",
+    "Bakura",
+    "Birnin Magaji",
+    "Bukkuyum",
+    "Bungudu",
+    "Gummi",
+    "Gusau",
+    "Kaura Namoda",
+    "Maradun",
+    "Maru",
+    "Shinkafi",
+    "Talata Mafara",
+    "Tsafe",
+    "Zurmi"
+   ]
+  },
+  {
+   "name": "FCT",
+   "capital": "Abuja",
+   "areas": [
+    "Abaji",
+    "Abuja Municipal",
+    "Bwari",
+    "Gwagwalada",
+    "Kuje",
+    "Kwali"
+   ]
+  }
+ ],
+ "offices": [
+  {
+   "id": "lac-fct-abuja-headquarters",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Abuja",
+   "name": "Headquarters",
+   "address": "22 Port Harcourt Crescent, Off Gimbiya Crescent, Area 11 Garki, Abuja",
+   "phones": [
+    "09030436616"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-abuja-fct-office",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Abuja",
+   "name": "FCT office",
+   "address": "Federal Secretariat Complex, Phase 1, Ground Floor, Abuja",
+   "phones": [
+    "08037931603"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-abuja-correctional-centre-decongestion-unit",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Abuja",
+   "name": "Correctional Centre Decongestion Unit",
+   "address": "Federal Secretariat Complex, Phase 1, Ground Floor, Abuja",
+   "phones": [
+    "08094499256"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-garki-area-3-office",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Garki",
+   "name": "Area 3 office",
+   "address": "Open University Office Complex, Area 3, Garki",
+   "phones": [
+    "08028396869"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-bwari-bwari-centre",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Bwari",
+   "name": "Bwari Centre",
+   "address": "Bwari Area Council Secretariat",
+   "phones": [
+    "07034502926"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-gwagwalada-gwagwalada-centre",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Gwagwalada",
+   "name": "Gwagwalada Centre",
+   "address": "Gwagwalada Area Council Secretariat",
+   "phones": [
+    "08036785949"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/"
+  },
+  {
+   "id": "lac-fct-karu-karu-centre",
+   "provider": "legal_aid_council",
+   "state": "FCT",
+   "town": "Karu",
+   "name": "Karu Centre",
+   "address": "Karu Local Government Secretariat, New Karu, Nasarawa State",
+   "phones": [
+    "08036443090"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/headquarters-and-abuja/",
+   "also_in": "Nasarawa"
+  },
+  {
+   "id": "lac-lagos-ikoyi-state-office",
+   "provider": "legal_aid_council",
+   "state": "Lagos",
+   "town": "Ikoyi",
+   "name": "State office",
+   "address": "10 Okotie Eboh Road, South West Ikoyi, Lagos",
+   "phones": [
+    "08059890539"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-lagos-badagry-badagry-centre",
+   "provider": "legal_aid_council",
+   "state": "Lagos",
+   "town": "Badagry",
+   "name": "Badagry Centre",
+   "address": "Badagry, Lagos",
+   "phones": [
+    "08035464273"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-ekiti-ado-ekiti-state-office",
+   "provider": "legal_aid_council",
+   "state": "Ekiti",
+   "town": "Ado Ekiti",
+   "name": "State office",
+   "address": "10 Ajilosun Street, Ikere Road, Ado Ekiti",
+   "phones": [
+    "07067976271"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-ogun-abeokuta-state-office",
+   "provider": "legal_aid_council",
+   "state": "Ogun",
+   "town": "Abeokuta",
+   "name": "State office",
+   "address": "Room 201-204, Federal Secretariat Complex, Abeokuta",
+   "phones": [
+    "08034714206"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-ondo-akure-state-office",
+   "provider": "legal_aid_council",
+   "state": "Ondo",
+   "town": "Akure",
+   "name": "State office",
+   "address": "Rooms 220-225, 2nd Floor, Federal Secretariat Complex, Igbatoro Road, Akure",
+   "phones": [
+    "08060296865"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-ondo-owo-owo-centre",
+   "provider": "legal_aid_council",
+   "state": "Ondo",
+   "town": "Owo",
+   "name": "Owo Centre",
+   "address": "Old NRC Building, Oke-Ogun, Owo",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-osun-osogbo-state-office",
+   "provider": "legal_aid_council",
+   "state": "Osun",
+   "town": "Osogbo",
+   "name": "State office",
+   "address": "Block E, Room 8-9, Ministry of Justice Building, State Secretariat, Abere, Osogbo",
+   "phones": [
+    "08023824598"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-oyo-ibadan-state-office",
+   "provider": "legal_aid_council",
+   "state": "Oyo",
+   "town": "Ibadan",
+   "name": "State office",
+   "address": "Ministry of Justice Annex, State Secretariat, Ibadan",
+   "phones": [
+    "07038222295"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-oyo-moniya-akinyele-centre",
+   "provider": "legal_aid_council",
+   "state": "Oyo",
+   "town": "Moniya",
+   "name": "Akinyele Centre",
+   "address": "Moniya Community Centre, Akinyele Local Government, Ibadan",
+   "phones": [
+    "09038135717"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-delta-asaba-state-office",
+   "provider": "legal_aid_council",
+   "state": "Delta",
+   "town": "Asaba",
+   "name": "State office",
+   "address": "Ground Floor, Federal Secretariat Complex, Asaba",
+   "phones": [
+    "08032065410"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-delta-warri-warri-centre",
+   "provider": "legal_aid_council",
+   "state": "Delta",
+   "town": "Warri",
+   "name": "Warri Centre",
+   "address": "High Court of Justice, Effurun, Warri",
+   "phones": [
+    "08033780993"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-edo-benin-city-state-office",
+   "provider": "legal_aid_council",
+   "state": "Edo",
+   "town": "Benin City",
+   "name": "State office",
+   "address": "2nd Floor, Federal Secretariat Complex, Auchi Road, Aduwawa, Benin City",
+   "phones": [
+    "08034537752"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-edo-auchi-auchi-centre",
+   "provider": "legal_aid_council",
+   "state": "Edo",
+   "town": "Auchi",
+   "name": "Auchi Centre",
+   "address": "Behind FRSC Office, Off Ibienafe Road, Akhaluma Village, Auchi",
+   "phones": [
+    "08038549906"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-akwa-ibom-uyo-state-office",
+   "provider": "legal_aid_council",
+   "state": "Akwa Ibom",
+   "town": "Uyo",
+   "name": "State office",
+   "address": "3rd Floor, Federal Secretariat Complex, 321 Abak Road, Uyo",
+   "phones": [
+    "08035383985"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-bayelsa-yenagoa-state-office",
+   "provider": "legal_aid_council",
+   "state": "Bayelsa",
+   "town": "Yenagoa",
+   "name": "State office",
+   "address": "High Court Complex, Onopa, Yenagoa",
+   "phones": [
+    "08035754605"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-bayelsa-sagbama-sagbama-centre",
+   "provider": "legal_aid_council",
+   "state": "Bayelsa",
+   "town": "Sagbama",
+   "name": "Sagbama Centre",
+   "address": "Local Government Secretariat, Sagbama",
+   "phones": [
+    "08033148893"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-cross-river-calabar-state-office",
+   "provider": "legal_aid_council",
+   "state": "Cross River",
+   "town": "Calabar",
+   "name": "State office",
+   "address": "2nd Floor, Left Wing, Federal Secretariat Complex, Calabar",
+   "phones": [
+    "08036259395"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-rivers-port-harcourt-state-office",
+   "provider": "legal_aid_council",
+   "state": "Rivers",
+   "town": "Port Harcourt",
+   "name": "State office",
+   "address": "1st Floor, Block D Building, High Court Complex, Port Harcourt",
+   "phones": [
+    "08033094558"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-rivers-abonnema-abonnema-centre",
+   "provider": "legal_aid_council",
+   "state": "Rivers",
+   "town": "Abonnema",
+   "name": "Abonnema Centre",
+   "address": "Akuku Toru Local Government Secretariat, Abonnema",
+   "phones": [
+    "08063673403"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-south-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-enugu-enugu-state-office",
+   "provider": "legal_aid_council",
+   "state": "Enugu",
+   "town": "Enugu",
+   "name": "State office",
+   "address": "Room 251-258, 2nd Floor, Federal Secretariat Complex, Enugu",
+   "phones": [
+    "08037756450"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-abia-umuahia-state-office",
+   "provider": "legal_aid_council",
+   "state": "Abia",
+   "town": "Umuahia",
+   "name": "State office",
+   "address": "Room 34, School Road, Umuahia",
+   "phones": [
+    "08032584103"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-anambra-awka-state-office",
+   "provider": "legal_aid_council",
+   "state": "Anambra",
+   "town": "Awka",
+   "name": "State office",
+   "address": "Room 85A-87A, Ground Floor, Federal Secretariat, Off Aroma Junction, Awka",
+   "phones": [
+    "08033459707"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-anambra-otuocha-otuocha-centre",
+   "provider": "legal_aid_council",
+   "state": "Anambra",
+   "town": "Otuocha",
+   "name": "Otuocha Centre",
+   "address": "Anambra East Local Government Secretariat Premises, Otuocha",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-anambra-umuchukwu-umuchukwu-centre",
+   "provider": "legal_aid_council",
+   "state": "Anambra",
+   "town": "Umuchukwu",
+   "name": "Umuchukwu Centre",
+   "address": "Umuchukwu, Orumba South L.G.A.",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-anambra-neni-neni-centre",
+   "provider": "legal_aid_council",
+   "state": "Anambra",
+   "town": "Neni",
+   "name": "Neni Centre",
+   "address": "Town Hall Complex, Neni",
+   "phones": [
+    "08062561701"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-imo-owerri-state-office",
+   "provider": "legal_aid_council",
+   "state": "Imo",
+   "town": "Owerri",
+   "name": "State office",
+   "address": "State High Court Premises, Owerri",
+   "phones": [
+    "08060384449"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-ebonyi-abakaliki-state-office",
+   "provider": "legal_aid_council",
+   "state": "Ebonyi",
+   "town": "Abakaliki",
+   "name": "State office",
+   "address": "Ground Floor, Ministry of Justice, Centenary City, Abakaliki",
+   "phones": [
+    "08023671787"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/south-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-plateau-jos-state-office",
+   "provider": "legal_aid_council",
+   "state": "Plateau",
+   "town": "Jos",
+   "name": "State office",
+   "address": "1st Floor, Ministry of Education Building, State Secretariat Complex, Jos",
+   "phones": [
+    "07037713342"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-plateau-shendam-shendam-centre",
+   "provider": "legal_aid_council",
+   "state": "Plateau",
+   "town": "Shendam",
+   "name": "Shendam Centre",
+   "address": "Local Government Secretariat Complex, Shendam",
+   "phones": [
+    "08069651855"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-benue-makurdi-state-office",
+   "provider": "legal_aid_council",
+   "state": "Benue",
+   "town": "Makurdi",
+   "name": "State office",
+   "address": "Block GP, 508, Former Ministry of Finance, Makurdi",
+   "phones": [
+    "08032101193"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-benue-katsina-ala-katsina-ala-centre",
+   "provider": "legal_aid_council",
+   "state": "Benue",
+   "town": "Katsina-Ala",
+   "name": "Katsina-Ala Centre",
+   "address": "Local Government Secretariat Complex, Katsina-Ala",
+   "phones": [
+    "07039643966"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kogi-lokoja-state-office",
+   "provider": "legal_aid_council",
+   "state": "Kogi",
+   "town": "Lokoja",
+   "name": "State office",
+   "address": "Former Premises of Ministry of Commerce & Industry, Behind Sub-treasury, IBB Way, Lokoja",
+   "phones": [
+    "08036517678"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kwara-ilorin-state-office",
+   "provider": "legal_aid_council",
+   "state": "Kwara",
+   "town": "Ilorin",
+   "name": "State office",
+   "address": "Governor's Office, Ahmadu Bello Way, G.R.A., Ilorin",
+   "phones": [
+    "08035958595"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-nasarawa-lafia-state-office",
+   "provider": "legal_aid_council",
+   "state": "Nasarawa",
+   "town": "Lafia",
+   "name": "State office",
+   "address": "High Court 3 Annex, Opposite Dalhatu Araf Specialist Hospital (DASH), Shendam Road, Lafia",
+   "phones": [
+    "08037002719"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-niger-minna-state-office",
+   "provider": "legal_aid_council",
+   "state": "Niger",
+   "town": "Minna",
+   "name": "State office",
+   "address": "8-83 Ground Floor, Federal Secretariat Complex, Minna",
+   "phones": [
+    "07068875605"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-niger-suleja-suleja-centre",
+   "provider": "legal_aid_council",
+   "state": "Niger",
+   "town": "Suleja",
+   "name": "Suleja Centre",
+   "address": "Old Local Government Secretariat, Kantoma Bridge, Suleja",
+   "phones": [
+    "08035926608"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-niger-bida-bida-centre",
+   "provider": "legal_aid_council",
+   "state": "Niger",
+   "town": "Bida",
+   "name": "Bida Centre",
+   "address": "Local Government Secretariat, Bida",
+   "phones": [
+    "08037393273"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-central-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-adamawa-yola-state-office",
+   "provider": "legal_aid_council",
+   "state": "Adamawa",
+   "town": "Yola",
+   "name": "State office",
+   "address": "3rd Floor, Federal Secretariat Complex, Yola",
+   "phones": [
+    "08036059657"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-borno-maiduguri-state-office",
+   "provider": "legal_aid_council",
+   "state": "Borno",
+   "town": "Maiduguri",
+   "name": "State office",
+   "address": "Federal Secretariat Complex, Maiduguri",
+   "phones": [
+    "08038040667"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-gombe-gombe-state-office",
+   "provider": "legal_aid_council",
+   "state": "Gombe",
+   "town": "Gombe",
+   "name": "State office",
+   "address": "Room 254 & 255, Federal Secretariat, Behind Bauchi Motor Park, Gombe",
+   "phones": [
+    "08028785400"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-gombe-billiri-billiri-centre",
+   "provider": "legal_aid_council",
+   "state": "Gombe",
+   "town": "Billiri",
+   "name": "Billiri Centre",
+   "address": "Opposite Unity Bank, Billiri",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-bauchi-bauchi-state-office",
+   "provider": "legal_aid_council",
+   "state": "Bauchi",
+   "town": "Bauchi",
+   "name": "State office",
+   "address": "Room 066-068, Ground Floor, Federal Secretariat Complex, Bauchi",
+   "phones": [
+    "07060436585"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-bauchi-ningi-ningi-centre",
+   "provider": "legal_aid_council",
+   "state": "Bauchi",
+   "town": "Ningi",
+   "name": "Ningi Centre",
+   "address": "Gurama Hall, Along Ningi/Kano Road, Ningi",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-taraba-jalingo-state-office",
+   "provider": "legal_aid_council",
+   "state": "Taraba",
+   "town": "Jalingo",
+   "name": "State office",
+   "address": "Beside LCCN Church (Former FIRS Office), Jakanda, Jalingo",
+   "phones": [
+    "08065236682"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-yobe-damaturu-state-office",
+   "provider": "legal_aid_council",
+   "state": "Yobe",
+   "town": "Damaturu",
+   "name": "State office",
+   "address": "Room 410, 3rd Floor, Federal Secretariat, Damaturu",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/north-east-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kaduna-kaduna-state-office",
+   "provider": "legal_aid_council",
+   "state": "Kaduna",
+   "town": "Kaduna",
+   "name": "State office",
+   "address": "Room 323-328, 3rd Floor, Federal Secretariat Complex, Kawo Road, Kaduna",
+   "phones": [
+    "08034664326"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kaduna-kakuri-kaduna-south-centre",
+   "provider": "legal_aid_council",
+   "state": "Kaduna",
+   "town": "Kakuri",
+   "name": "Kaduna South Centre",
+   "address": "Kaduna South Local Government Secretariat, Kakuri, Kaduna",
+   "phones": [
+    "08037310418"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kaduna-kafanchan-kafanchan-centre",
+   "provider": "legal_aid_council",
+   "state": "Kaduna",
+   "town": "Kafanchan",
+   "name": "Kafanchan Centre",
+   "address": "Civil Defence Premises, Opposite FRSC Office, Kafanchan",
+   "phones": [
+    "08034701644"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kaduna-kujama-chikun-centre",
+   "provider": "legal_aid_council",
+   "state": "Kaduna",
+   "town": "Kujama",
+   "name": "Chikun Centre",
+   "address": "Chikun Local Government Secretariat, Kujama, Kaduna",
+   "phones": [
+    "07039800073"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-jigawa-dutse-state-office",
+   "provider": "legal_aid_council",
+   "state": "Jigawa",
+   "town": "Dutse",
+   "name": "State office",
+   "address": "2nd Floor, High Court Complex, Dutse",
+   "phones": [
+    "08139207095"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kano-kano-state-office",
+   "provider": "legal_aid_council",
+   "state": "Kano",
+   "town": "Kano",
+   "name": "State office",
+   "address": "1st Floor, Gidan Murtala, Kano",
+   "phones": [
+    "08035320951"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kano-ungogo-ungogo-centre",
+   "provider": "legal_aid_council",
+   "state": "Kano",
+   "town": "Ungogo",
+   "name": "Ungogo Centre",
+   "address": "Near Sharia Court, Ungogo, Kano",
+   "phones": [],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-katsina-katsina-state-office",
+   "provider": "legal_aid_council",
+   "state": "Katsina",
+   "town": "Katsina",
+   "name": "State office",
+   "address": "Federal Secretariat Complex, Dandagoro, Kano Road, Katsina",
+   "phones": [
+    "08032075770"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-sokoto-sokoto-state-office",
+   "provider": "legal_aid_council",
+   "state": "Sokoto",
+   "town": "Sokoto",
+   "name": "State office",
+   "address": "Federal Secretariat Complex, Sokoto",
+   "phones": [
+    "07038639607"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-zamfara-gusau-state-office",
+   "provider": "legal_aid_council",
+   "state": "Zamfara",
+   "town": "Gusau",
+   "name": "State office",
+   "address": "Room 45-48, 1st Floor, Yahaya Gusau Federal Secretariat, Gusau",
+   "phones": [
+    "08025504709"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "lac-kebbi-birnin-kebbi-state-office",
+   "provider": "legal_aid_council",
+   "state": "Kebbi",
+   "town": "Birnin Kebbi",
+   "name": "State office",
+   "address": "Old High Court Complex, Birnin Kebbi",
+   "phones": [
+    "08037633906"
+   ],
+   "source": "https://legalaidcouncil.gov.ng/north-west-zone-and-state-offices/"
+  },
+  {
+   "id": "nhrc-abia",
+   "provider": "human_rights_commission",
+   "state": "Abia",
+   "town": "Umuahia",
+   "name": "State office",
+   "address": "No. 9, Item Street, Off Calabar Road, Umuahia, Abia State",
+   "phones": [
+    "08033473732",
+    "09024425728"
+   ],
+   "email": "nhrcabia@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-adamawa",
+   "provider": "human_rights_commission",
+   "state": "Adamawa",
+   "town": "Yola",
+   "name": "State office",
+   "address": "1st Floor, Office Number 175-175b Federal Secretariat Yola, Yola Road, Adamawa State",
+   "phones": [
+    "07031831522"
+   ],
+   "email": "nhrcadamawa@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-akwa-ibom",
+   "provider": "human_rights_commission",
+   "state": "Akwa Ibom",
+   "town": "Uyo",
+   "name": "State office",
+   "address": "No. 160 Nwaniba Road, Uyo",
+   "phones": [
+    "08035403780"
+   ],
+   "email": "nhrcakwaibom@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-anambra",
+   "provider": "human_rights_commission",
+   "state": "Anambra",
+   "town": "Awka",
+   "name": "State office",
+   "address": "No. 3 Maduka Enemuo Street, Adjacent Peace Corps Building, Onitsha-Enugu Express Road, Awka South, Anambra State",
+   "phones": [
+    "08033766058"
+   ],
+   "email": "nhrcanambra@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-bauchi",
+   "provider": "human_rights_commission",
+   "state": "Bauchi",
+   "town": "Bauchi",
+   "name": "State office",
+   "address": "No. 1, Dukku Close, Off Gongola Street, New GRA, Bauchi, Bauchi State",
+   "phones": [
+    "08023400439"
+   ],
+   "email": "nhrcbauchi@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-bayelsa",
+   "provider": "human_rights_commission",
+   "state": "Bayelsa",
+   "town": "Yenagoa",
+   "name": "State office",
+   "address": "Ground Floor, Dr. Goodluck Ebele Jonathan Federal Secretariat Complex, Ox-Bow Lake, Yenagoa, Bayelsa State",
+   "phones": [
+    "08035424022"
+   ],
+   "email": "nhrcbayelsa@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-benue",
+   "provider": "human_rights_commission",
+   "state": "Benue",
+   "town": "Makurdi",
+   "name": "State office",
+   "address": "MDGs Office Complex, Kuanum Acka Street, Makurdi",
+   "phones": [
+    "07061666555"
+   ],
+   "email": "nhrcbenue@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-borno",
+   "provider": "human_rights_commission",
+   "state": "Borno",
+   "town": "Maiduguri",
+   "name": "State office",
+   "address": "No. 4 Bama Road, Maiduguri, Borno State",
+   "phones": [
+    "08067833036"
+   ],
+   "email": "nhrcborno@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-cross-river",
+   "provider": "human_rights_commission",
+   "state": "Cross River",
+   "town": "Calabar",
+   "name": "State office",
+   "address": "No. 43 Mekenge Layout, Off Marian Road, Calabar",
+   "phones": [
+    "08036755179",
+    "08175722286"
+   ],
+   "email": "nhrccalabar@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-delta",
+   "provider": "human_rights_commission",
+   "state": "Delta",
+   "town": "Asaba",
+   "name": "State office",
+   "address": "No. 10 Maryam Babangida Way (Opposite SUBEB), Asaba, Delta",
+   "phones": [
+    "08069665854"
+   ],
+   "email": "nhrcdelta@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-ebonyi",
+   "provider": "human_rights_commission",
+   "state": "Ebonyi",
+   "town": "Abakaliki",
+   "name": "State office",
+   "address": "61 Nnorom Street (Old State Secretariat) Mile 50, Abakaliki, Ebonyi State",
+   "phones": [
+    "08130011525"
+   ],
+   "email": "nhrcebonyi@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-edo",
+   "provider": "human_rights_commission",
+   "state": "Edo",
+   "town": "Benin City",
+   "name": "State office",
+   "address": "No. 185 (Pedrochi House) Sapele Road, after Dumez Junction, Benin City, Edo State",
+   "phones": [
+    "09014329537",
+    "08069319592"
+   ],
+   "email": "nhrcedo@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-ekiti",
+   "provider": "human_rights_commission",
+   "state": "Ekiti",
+   "town": "Ado Ekiti",
+   "name": "State office",
+   "address": "Iyin Road, HMB Building, Basiri, Ado Ekiti, Ekiti State",
+   "phones": [
+    "08037038224"
+   ],
+   "email": "nhrcekiti@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-enugu",
+   "provider": "human_rights_commission",
+   "state": "Enugu",
+   "town": "Enugu",
+   "name": "State office",
+   "address": "No. 3, Ezeagu Street, New Haven, Enugu, Enugu State",
+   "phones": [
+    "07043573840"
+   ],
+   "email": "nhrcenugu@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-gombe",
+   "provider": "human_rights_commission",
+   "state": "Gombe",
+   "town": "Gombe",
+   "name": "State office",
+   "address": "No. 68, 69 & 70, Ground Floor 362, 363 & 364, 3rd Floor, Federal Secretariat Complex, Gombe",
+   "phones": [
+    "07030584926"
+   ],
+   "email": "nhrcgombe@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-imo",
+   "provider": "human_rights_commission",
+   "state": "Imo",
+   "town": "Owerri",
+   "name": "State office",
+   "address": "No. 7, Musa Yar’Adua Drive, Off Onitsha Road, Owerri, Imo State",
+   "phones": [
+    "07061148314"
+   ],
+   "email": "nhrcimo@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-jigawa",
+   "provider": "human_rights_commission",
+   "state": "Jigawa",
+   "town": "Dutse",
+   "name": "State office",
+   "address": "Ibrahim Aliyu Bypass, Along Federal University, Opposite Awaji Global Service Filling Station, Dutse, Jigawa",
+   "phones": [
+    "08030637049"
+   ],
+   "email": "nhrcjigawa@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-kaduna",
+   "provider": "human_rights_commission",
+   "state": "Kaduna",
+   "town": "Kaduna",
+   "name": "State office",
+   "address": "Baron House, Muhammadu Buhari Way, Kaduna, Kaduna State",
+   "phones": [
+    "08037739448"
+   ],
+   "email": "nhrckaduna@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-kano",
+   "provider": "human_rights_commission",
+   "state": "Kano",
+   "town": "Kano",
+   "name": "State office",
+   "address": "Plot 313, Gyadi-Gyadi, New Hospital Road, Kano",
+   "phones": [
+    "08032833051"
+   ],
+   "email": "nhrckano@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-katsina",
+   "provider": "human_rights_commission",
+   "state": "Katsina",
+   "town": "Katsina",
+   "name": "State office",
+   "address": "No. 103, Nagogo Road, Near Old Nitel Office, GRA, Katsina, Katsina State",
+   "phones": [
+    "08031166282"
+   ],
+   "email": "nhrckatsina@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-kebbi",
+   "provider": "human_rights_commission",
+   "state": "Kebbi",
+   "town": "Birnin Kebbi",
+   "name": "State office",
+   "address": "Abubakar Musa Garkuwa Street, Gesse Phase 1, Birnin Kebbi, Kebbi State",
+   "phones": [
+    "08065829312"
+   ],
+   "email": "nhrckebbi@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-kogi",
+   "provider": "human_rights_commission",
+   "state": "Kogi",
+   "town": "Lokoja",
+   "name": "State office",
+   "address": "Olubayo Housing Estate, Ganaja Road, Lokoja",
+   "phones": [
+    "08033645844"
+   ],
+   "email": "nhrckogi@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-kwara",
+   "provider": "human_rights_commission",
+   "state": "Kwara",
+   "town": "Ilorin",
+   "name": "State office",
+   "address": "No. 3 Old Jebba Road, Ilorin, Kwara State",
+   "phones": [
+    "07068468408"
+   ],
+   "email": "nhrckwara@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-lagos",
+   "provider": "human_rights_commission",
+   "state": "Lagos",
+   "town": "Ikeja",
+   "name": "State office",
+   "address": "No. 17 Balogun Street, Alausa, Ikeja, Lagos",
+   "phones": [
+    "08081581920"
+   ],
+   "email": "nhrclagos@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-nasarawa",
+   "provider": "human_rights_commission",
+   "state": "Nasarawa",
+   "town": "Lafia",
+   "name": "State office",
+   "address": "Behind Angel Academy, Off Alkali Street, Off Jos Road, Lafia, Nasarawa State",
+   "phones": [
+    "08038935050",
+    "09054705044"
+   ],
+   "email": "nhrcnassarawa@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-niger",
+   "provider": "human_rights_commission",
+   "state": "Niger",
+   "town": "Minna",
+   "name": "State office",
+   "address": "Abdullahi Kure House, Muazu Mohammed Road, Minna",
+   "phones": [
+    "08033365395"
+   ],
+   "email": "nhrcniger@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-ogun",
+   "provider": "human_rights_commission",
+   "state": "Ogun",
+   "town": "Abeokuta",
+   "name": "State office",
+   "address": "4, Alani Opaleye Drive, Olorunsogo Apo Community, Pepsi, Abeokuta, Ogun State",
+   "phones": [
+    "07049937170"
+   ],
+   "email": "nhrcogun@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-ondo",
+   "provider": "human_rights_commission",
+   "state": "Ondo",
+   "town": "Akure",
+   "name": "State office",
+   "address": "Road M, House No. 6, 2nd Gate, Oba-Ile Housing Estate, Akure",
+   "phones": [
+    "08036307849"
+   ],
+   "email": "nhrcondo@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-osun",
+   "provider": "human_rights_commission",
+   "state": "Osun",
+   "town": "Osogbo",
+   "name": "State office",
+   "address": "Block L Plot 33, Oroki Housing Estate, Oshogbo",
+   "phones": [
+    "08168504760"
+   ],
+   "email": "nhrcosun@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-oyo",
+   "provider": "human_rights_commission",
+   "state": "Oyo",
+   "town": "Ibadan",
+   "name": "State office",
+   "address": "Basement Floor, Federal Secretariat Complex, Ikolaba, Ibadan",
+   "phones": [
+    "08143100620"
+   ],
+   "email": "nhrcoyo@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-plateau",
+   "provider": "human_rights_commission",
+   "state": "Plateau",
+   "town": "Jos",
+   "name": "State office",
+   "address": "Plot 12677, Laminga/Liberty Dam Road, Rikkos Village, Jos",
+   "phones": [
+    "08107780516"
+   ],
+   "email": "nhrcplateau@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-rivers",
+   "provider": "human_rights_commission",
+   "state": "Rivers",
+   "town": "Port Harcourt",
+   "name": "State office",
+   "address": "No. 2 Temple Ejekwa Close, Port-Harcourt",
+   "phones": [
+    "08036747115"
+   ],
+   "email": "nhrcrivers@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-sokoto",
+   "provider": "human_rights_commission",
+   "state": "Sokoto",
+   "town": "Sokoto",
+   "name": "State office",
+   "address": "Investment House, Kano Road, Sokoto, Sokoto State",
+   "phones": [
+    "07039356635"
+   ],
+   "email": "nhrcsokoto@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-taraba",
+   "provider": "human_rights_commission",
+   "state": "Taraba",
+   "town": "Jalingo",
+   "name": "State office",
+   "address": "Magarmi Road, Jalingo, Taraba State",
+   "phones": [
+    "08032862220"
+   ],
+   "email": "nhrctaraba@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-yobe",
+   "provider": "human_rights_commission",
+   "state": "Yobe",
+   "town": "Damaturu",
+   "name": "State office",
+   "address": "Federal Secretariat Complex, 1st Floor, Opposite YBC, Gashua Road, Damaturu, Yobe State",
+   "phones": [
+    "08035332628"
+   ],
+   "email": "nhrcyobe@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-zamfara",
+   "provider": "human_rights_commission",
+   "state": "Zamfara",
+   "town": "Gusau",
+   "name": "State office",
+   "address": "Zamfara Trade Centre, Sokoto Road, Gusau",
+   "phones": [
+    "07064315164"
+   ],
+   "email": "nhrczamfara@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-fct",
+   "provider": "human_rights_commission",
+   "state": "FCT",
+   "town": "Karu",
+   "name": "Abuja Municipal Office",
+   "address": "Sina Balogun Close, Karu Site, Abuja",
+   "phones": [
+    "08168660724"
+   ],
+   "email": "nhrcamo@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "nhrc-headquarters",
+   "provider": "human_rights_commission",
+   "state": "FCT",
+   "town": "Maitama",
+   "name": "Headquarters",
+   "address": "No. 19 Aguiyi Ironsi Street, Maitama, Abuja",
+   "phones": [
+    "09032192577"
+   ],
+   "email": "info@nhrc.gov.ng",
+   "source": "https://www.nhrc.gov.ng/index.php/regional-offices"
+  },
+  {
+   "id": "bpd-surulere",
+   "provider": "lagos_public_defender",
+   "state": "Lagos",
+   "town": "Surulere",
+   "name": "Head office",
+   "address": "2-8 Iyun Road, Off Funsho Williams Avenue, Stadium Hotel Bus Stop, Surulere",
+   "phones": [],
+   "source": "https://opdlagosstate.org/faq.html"
+  },
+  {
+   "id": "bpd-ikorodu",
+   "provider": "lagos_public_defender",
+   "state": "Lagos",
+   "town": "Ikorodu",
+   "name": "Ikorodu office",
+   "address": "Candide Johnson Court House, Combined High/Magistrate Court, Ita-Elewa, Ikorodu",
+   "phones": [],
+   "source": "https://opdlagosstate.org/faq.html"
+  },
+  {
+   "id": "bpd-ogba",
+   "provider": "lagos_public_defender",
+   "state": "Lagos",
+   "town": "Ogba",
+   "name": "Ogba office",
+   "address": "Samuel Ilori Court House, Ogba, Agege",
+   "phones": [],
+   "source": "https://opdlagosstate.org/faq.html"
+  },
+  {
+   "id": "bpd-epe",
+   "provider": "lagos_public_defender",
+   "state": "Lagos",
+   "town": "Epe",
+   "name": "Epe office",
+   "address": "Ligali Ayorinde Combined Magistrate/High Court, Epe",
+   "phones": [],
+   "source": "https://opdlagosstate.org/faq.html"
+  },
+  {
+   "id": "bpd-badagry",
+   "provider": "lagos_public_defender",
+   "state": "Lagos",
+   "town": "Badagry",
+   "name": "Badagry office (temporary)",
+   "address": "Main Badagry Town Hall, Badagry",
+   "phones": [],
+   "source": "https://opdlagosstate.org/faq.html"
+  }
+ ]
+}
