@@ -4,6 +4,7 @@
   {
    "name": "Abia",
    "capital": "Umuahia",
+   "zone": "South-East",
    "areas": [
     "Aba North",
     "Aba South",
@@ -27,6 +28,7 @@
   {
    "name": "Adamawa",
    "capital": "Yola",
+   "zone": "North-East",
    "areas": [
     "Demsa",
     "Fufore",
@@ -54,6 +56,7 @@
   {
    "name": "Akwa Ibom",
    "capital": "Uyo",
+   "zone": "South-South",
    "areas": [
     "Abak",
     "Eastern Obolo",
@@ -91,6 +94,7 @@
   {
    "name": "Anambra",
    "capital": "Awka",
+   "zone": "South-East",
    "areas": [
     "Aguata",
     "Anambra East",
@@ -118,6 +122,7 @@
   {
    "name": "Bauchi",
    "capital": "Bauchi",
+   "zone": "North-East",
    "areas": [
     "Alkaleri",
     "Bauchi",
@@ -144,6 +149,7 @@
   {
    "name": "Bayelsa",
    "capital": "Yenagoa",
+   "zone": "South-South",
    "areas": [
     "Brass",
     "Ekeremor",
@@ -158,6 +164,7 @@
   {
    "name": "Benue",
    "capital": "Makurdi",
+   "zone": "North-Central",
    "areas": [
     "Ado",
     "Agatu",
@@ -187,6 +194,7 @@
   {
    "name": "Borno",
    "capital": "Maiduguri",
+   "zone": "North-East",
    "areas": [
     "Abadam",
     "Askira/Uba",
@@ -220,6 +228,7 @@
   {
    "name": "Cross River",
    "capital": "Calabar",
+   "zone": "South-South",
    "areas": [
     "Abi",
     "Akamkpa",
@@ -244,6 +253,7 @@
   {
    "name": "Delta",
    "capital": "Asaba",
+   "zone": "South-South",
    "areas": [
     "Aniocha North",
     "Aniocha South",
@@ -275,6 +285,7 @@
   {
    "name": "Ebonyi",
    "capital": "Abakaliki",
+   "zone": "South-East",
    "areas": [
     "Abakaliki",
     "Afikpo",
@@ -294,6 +305,7 @@
   {
    "name": "Edo",
    "capital": "Benin City",
+   "zone": "South-South",
    "areas": [
     "Akoko-Edo",
     "Egor",
@@ -318,6 +330,7 @@
   {
    "name": "Ekiti",
    "capital": "Ado Ekiti",
+   "zone": "South-West",
    "areas": [
     "Ado Ekiti",
     "Aiyekire",
@@ -340,6 +353,7 @@
   {
    "name": "Enugu",
    "capital": "Enugu",
+   "zone": "South-East",
    "areas": [
     "Aninri",
     "Awgu",
@@ -363,6 +377,7 @@
   {
    "name": "Gombe",
    "capital": "Gombe",
+   "zone": "North-East",
    "areas": [
     "Akko",
     "Balanga",
@@ -380,6 +395,7 @@
   {
    "name": "Imo",
    "capital": "Owerri",
+   "zone": "South-East",
    "areas": [
     "Aboh-Mbaise",
     "Ahiazu-Mbaise",
@@ -413,6 +429,7 @@
   {
    "name": "Jigawa",
    "capital": "Dutse",
+   "zone": "North-West",
    "areas": [
     "Auyo",
     "Babura",
@@ -446,6 +463,7 @@
   {
    "name": "Kaduna",
    "capital": "Kaduna",
+   "zone": "North-West",
    "areas": [
     "Birnin-Gwari",
     "Chikun",
@@ -475,6 +493,7 @@
   {
    "name": "Kano",
    "capital": "Kano",
+   "zone": "North-West",
    "areas": [
     "Ajingi",
     "Albasu",
@@ -525,6 +544,7 @@
   {
    "name": "Katsina",
    "capital": "Katsina",
+   "zone": "North-West",
    "areas": [
     "Bakori",
     "Batagarawa",
@@ -565,6 +585,7 @@
   {
    "name": "Kebbi",
    "capital": "Birnin Kebbi",
+   "zone": "North-West",
    "areas": [
     "Aleiro",
     "Arewa-Dandi",
@@ -592,6 +613,7 @@
   {
    "name": "Kogi",
    "capital": "Lokoja",
+   "zone": "North-Central",
    "areas": [
     "Adavi",
     "Ajaokuta",
@@ -619,6 +641,7 @@
   {
    "name": "Kwara",
    "capital": "Ilorin",
+   "zone": "North-Central",
    "areas": [
     "Asa",
     "Baruten",
@@ -641,6 +664,7 @@
   {
    "name": "Lagos",
    "capital": "Ikeja",
+   "zone": "South-West",
    "areas": [
     "Agege",
     "Ajeromi-Ifelodun",
@@ -667,6 +691,7 @@
   {
    "name": "Nasarawa",
    "capital": "Lafia",
+   "zone": "North-Central",
    "areas": [
     "Akwanga",
     "Awe",
@@ -686,6 +711,7 @@
   {
    "name": "Niger",
    "capital": "Minna",
+   "zone": "North-Central",
    "areas": [
     "Agaie",
     "Agwara",
@@ -717,6 +743,7 @@
   {
    "name": "Ogun",
    "capital": "Abeokuta",
+   "zone": "South-West",
    "areas": [
     "Abeokuta North",
     "Abeokuta South",
@@ -743,6 +770,7 @@
   {
    "name": "Ondo",
    "capital": "Akure",
+   "zone": "South-West",
    "areas": [
     "Akoko North East",
     "Akoko North West",
@@ -767,6 +795,7 @@
   {
    "name": "Osun",
    "capital": "Osogbo",
+   "zone": "South-West",
    "areas": [
     "Aiyedade",
     "Aiyedire",
@@ -803,6 +832,7 @@
   {
    "name": "Oyo",
    "capital": "Ibadan",
+   "zone": "South-West",
    "areas": [
     "Afijio",
     "Akinyele",
@@ -842,6 +872,7 @@
   {
    "name": "Plateau",
    "capital": "Jos",
+   "zone": "North-Central",
    "areas": [
     "Barikin Ladi",
     "Bassa",
@@ -865,6 +896,7 @@
   {
    "name": "Rivers",
    "capital": "Port Harcourt",
+   "zone": "South-South",
    "areas": [
     "Abua/Odual",
     "Ahoada East",
@@ -894,6 +926,7 @@
   {
    "name": "Sokoto",
    "capital": "Sokoto",
+   "zone": "North-West",
    "areas": [
     "Binji",
     "Bodinga",
@@ -923,6 +956,7 @@
   {
    "name": "Taraba",
    "capital": "Jalingo",
+   "zone": "North-East",
    "areas": [
     "Ardo-Kola",
     "Bali",
@@ -945,6 +979,7 @@
   {
    "name": "Yobe",
    "capital": "Damaturu",
+   "zone": "North-East",
    "areas": [
     "Bade",
     "Bursari",
@@ -969,6 +1004,7 @@
   {
    "name": "Zamfara",
    "capital": "Gusau",
+   "zone": "North-West",
    "areas": [
     "Anka",
     "Bakura",
@@ -989,6 +1025,7 @@
   {
    "name": "FCT",
    "capital": "Abuja",
+   "zone": "North-Central",
    "areas": [
     "Abaji",
     "Abuja Municipal",
@@ -2290,6 +2327,166 @@
    "address": "Main Badagry Town Hall, Badagry",
    "phones": [],
    "source": "https://opdlagosstate.org/faq.html"
+  },
+  {
+   "id": "fccpc-fct",
+   "provider": "consumer_commission",
+   "state": "FCT",
+   "town": "Asokoro",
+   "name": "Headquarters",
+   "address": "23 Jimmy Carter Street, Asokoro, Abuja",
+   "phones": [
+    "08056002020",
+    "08056003030"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "contact@fccpc.gov.ng"
+  },
+  {
+   "id": "fccpc-niger",
+   "provider": "consumer_commission",
+   "state": "Niger",
+   "town": "Minna",
+   "name": "North-Central zonal office",
+   "address": "1st Floor, A6 Abdullahi Kure House, Opposite WTC, Muazu Mohammed Road, Minna, Niger State",
+   "phones": [
+    "08147170734"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "northcentral@fccpc.gov.ng",
+   "zone": "North-Central"
+  },
+  {
+   "id": "fccpc-bauchi",
+   "provider": "consumer_commission",
+   "state": "Bauchi",
+   "town": "Bauchi",
+   "name": "North-East zonal office",
+   "address": "No. 10 Judges Quarters, Danfodio Road, GRA, Bauchi",
+   "phones": [
+    "08147170735"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "northeast@fccpc.gov.ng",
+   "zone": "North-East"
+  },
+  {
+   "id": "fccpc-kano",
+   "provider": "consumer_commission",
+   "state": "Kano",
+   "town": "Kano",
+   "name": "North-West zonal office",
+   "address": "No. 3 Abdullahi Guda Street, Opposite Couscharis Motors, Kano",
+   "phones": [
+    "08060774766"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "zone": "North-West"
+  },
+  {
+   "id": "fccpc-rivers",
+   "provider": "consumer_commission",
+   "state": "Rivers",
+   "town": "Port Harcourt",
+   "name": "South-South zonal office",
+   "address": "12 Kala Street, off Ikwere Road, Port Harcourt",
+   "phones": [
+    "08147170732"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "southsouth@fccpc.gov.ng",
+   "zone": "South-South"
+  },
+  {
+   "id": "fccpc-anambra",
+   "provider": "consumer_commission",
+   "state": "Anambra",
+   "town": "Awka",
+   "name": "South-East zonal office",
+   "address": "Opposite Government House, Enugu-Onitsha Expressway, Awka, Anambra State",
+   "phones": [
+    "08034124060"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "southeast@fccpc.gov.ng",
+   "zone": "South-East"
+  },
+  {
+   "id": "fccpc-lagos",
+   "provider": "consumer_commission",
+   "state": "Lagos",
+   "town": "Ikeja",
+   "name": "South-West zonal office",
+   "address": "No. 17 Oremeta Street, off Opebi Link Bridge, Oregun, Ikeja, Lagos",
+   "phones": [
+    "08147170730"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "lagos@fccpc.gov.ng",
+   "zone": "South-West"
+  },
+  {
+   "id": "fccpc-kaduna",
+   "provider": "consumer_commission",
+   "state": "Kaduna",
+   "town": "Kaduna",
+   "name": "State office",
+   "address": "No. 6B Wurno Road, Beside EFCC Zonal Office, Badarawa, Kaduna",
+   "phones": [
+    "08149787978"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "kaduna@fccpc.gov.ng"
+  },
+  {
+   "id": "fccpc-katsina",
+   "provider": "consumer_commission",
+   "state": "Katsina",
+   "town": "Katsina",
+   "name": "State office",
+   "address": "Umaru Musa Yar'adua Way, Government House Road, Modoji, Katsina",
+   "phones": [
+    "08163196314"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "northwest@fccpc.gov.ng"
+  },
+  {
+   "id": "fccpc-oyo",
+   "provider": "consumer_commission",
+   "state": "Oyo",
+   "town": "Ibadan",
+   "name": "State office",
+   "address": "No. 69 Ibikunle Avenue, Ekiti Street, Bodija, Ibadan",
+   "phones": [
+    "09049307940"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "oyo@fccpc.gov.ng"
+  },
+  {
+   "id": "fccpc-osun",
+   "provider": "consumer_commission",
+   "state": "Osun",
+   "town": "Osogbo",
+   "name": "State office",
+   "address": "Finance Building Complex, Osun State Secretariat, Abere, Osogbo",
+   "phones": [
+    "08147170733"
+   ],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "southwest@fccpc.gov.ng"
+  },
+  {
+   "id": "fccpc-plateau",
+   "provider": "consumer_commission",
+   "state": "Plateau",
+   "town": "Jos",
+   "name": "State office",
+   "address": "No. 5 Forest Camp, Bauchi Road, Jos",
+   "phones": [],
+   "source": "https://fccpc.gov.ng/about-us/contact/",
+   "email": "plateau@fccpc.gov.ng"
   }
  ]
 }

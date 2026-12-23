@@ -114,6 +114,36 @@ OFFICES = {
     ],
 }
 
+# The Consumer Protection Commission's offices, from its contact page: state, town, name, address,
+# phone, email. A zone's office serves every state in it. The page prints the North-East's email for
+# Kano, so that office has none here.
+CONSUMER_PAGE = "https://fccpc.gov.ng/about-us/contact/"
+CONSUMER_OFFICES = [
+    ("FCT", "Asokoro", "Headquarters", "23 Jimmy Carter Street, Asokoro, Abuja", "08056002020", "contact@fccpc.gov.ng"),
+    ("Niger", "Minna", "North-Central zonal office", "1st Floor, A6 Abdullahi Kure House, Opposite WTC, Muazu Mohammed Road, Minna, Niger State", "08147170734", "northcentral@fccpc.gov.ng"),
+    ("Bauchi", "Bauchi", "North-East zonal office", "No. 10 Judges Quarters, Danfodio Road, GRA, Bauchi", "08147170735", "northeast@fccpc.gov.ng"),
+    ("Kano", "Kano", "North-West zonal office", "No. 3 Abdullahi Guda Street, Opposite Couscharis Motors, Kano", "08060774766", ""),
+    ("Rivers", "Port Harcourt", "South-South zonal office", "12 Kala Street, off Ikwere Road, Port Harcourt", "08147170732", "southsouth@fccpc.gov.ng"),
+    ("Anambra", "Awka", "South-East zonal office", "Opposite Government House, Enugu-Onitsha Expressway, Awka, Anambra State", "08034124060", "southeast@fccpc.gov.ng"),
+    ("Lagos", "Ikeja", "South-West zonal office", "No. 17 Oremeta Street, off Opebi Link Bridge, Oregun, Ikeja, Lagos", "08147170730", "lagos@fccpc.gov.ng"),
+    ("Kaduna", "Kaduna", STATE, "No. 6B Wurno Road, Beside EFCC Zonal Office, Badarawa, Kaduna", "08149787978", "kaduna@fccpc.gov.ng"),
+    ("Katsina", "Katsina", STATE, "Umaru Musa Yar'adua Way, Government House Road, Modoji, Katsina", "08163196314", "northwest@fccpc.gov.ng"),
+    ("Oyo", "Ibadan", STATE, "No. 69 Ibikunle Avenue, Ekiti Street, Bodija, Ibadan", "09049307940", "oyo@fccpc.gov.ng"),
+    ("Osun", "Osogbo", STATE, "Finance Building Complex, Osun State Secretariat, Abere, Osogbo", "08147170733", "southwest@fccpc.gov.ng"),
+    ("Plateau", "Jos", STATE, "No. 5 Forest Camp, Bauchi Road, Jos", "", "plateau@fccpc.gov.ng"),
+]
+CONSUMER_SPELLING = {"abdullahi": "abudullahi", "street": "steeet", "opposite": "opp", "port": "portharcourt", "harcourt": "portharcourt", "bauchi": "bauch"}
+
+# Nigeria's six zones.
+ZONES = {
+    "North-Central": ["Benue", "Kogi", "Kwara", "Nasarawa", "Niger", "Plateau", "FCT"],
+    "North-East": ["Adamawa", "Bauchi", "Borno", "Gombe", "Taraba", "Yobe"],
+    "North-West": ["Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Sokoto", "Zamfara"],
+    "South-East": ["Abia", "Anambra", "Ebonyi", "Enugu", "Imo"],
+    "South-South": ["Akwa Ibom", "Bayelsa", "Cross River", "Delta", "Edo", "Rivers"],
+    "South-West": ["Ekiti", "Lagos", "Ogun", "Ondo", "Osun", "Oyo"],
+}
+
 # Numbers on the pages that the directory leaves out, because they are directors' own lines and
 # not where the public asks for help.
 LEFT_OUT = {
@@ -240,6 +270,36 @@ def bureau_offices():
     } for town, name, address in rows]
 
 
+def consumer_offices(raw):
+    """Build the Consumer Protection Commission's offices and check them against its page.
+
+    :param raw: The folder of saved pages.
+    :return: The offices. A zone's office has the zone's name, and serves its states with no office.
+    """
+    text = (raw / "fccpc-contact.txt").read_text(encoding="utf-8")
+    on_page, numbers = set(words(text)), phones_in(text)
+    out = []
+    for state, town, name, address, phone, email in CONSUMER_OFFICES:
+        for word in words(address):
+            if word not in on_page and CONSUMER_SPELLING.get(word) not in on_page:
+                raise SystemExit(f"fccpc-contact: '{word}' in '{address}' is not on the page")
+        if (phone and phone not in numbers) or (email and email not in text):
+            raise SystemExit(f"fccpc-contact: {phone} or {email} is not on the page")
+        office = {
+            "id": "fccpc-" + state.lower(), "provider": "consumer_commission", "state": state, "town": town, "name": name,
+            "address": address, "phones": [phone] if phone else [], "source": CONSUMER_PAGE,
+        }
+        if email:
+            office["email"] = email
+        if name.endswith("zonal office"):
+            office["zone"] = name.replace(" zonal office", "")
+        out.append(office)
+    out[0]["phones"].append("08056003030")
+    if numbers != {p for o in out for p in o["phones"]}:
+        raise SystemExit("fccpc-contact: numbers on the page and in the directory differ")
+    return out
+
+
 def places(constitution):
     """List each state's local government areas, from the Constitution's First Schedule.
 
@@ -303,15 +363,18 @@ def main(raw, target, constitution):
     listed = {p for line in base["providers"][0]["lines"] for p in line["phones"]}
     if call_centre != listed:
         raise SystemExit(f"Council call centre: page has {sorted(call_centre)}, providers.json has {sorted(listed)}")
-    offices = council_offices(raw) + commission_offices(raw) + bureau_offices()
+    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw)
     for state in CAPITALS:
         for provider in ("legal_aid_council", "human_rights_commission"):
             if not any(o["state"] == state and o["provider"] == provider for o in offices):
                 raise SystemExit(f"{state} has no {provider} office")
     if len({o["id"] for o in offices}) != len(offices):
         raise SystemExit("Two offices have the same id")
+    zones = {state: zone for zone, states in ZONES.items() for state in states}
+    if set(zones) != set(CAPITALS):
+        raise SystemExit("A state has no zone")
     areas = places(json.loads(Path(constitution).read_text(encoding="utf-8")))
-    data = {"checked_on": CHECKED_ON, "states": [{"name": s, "capital": c, "areas": areas[s]} for s, c in CAPITALS.items()],
+    data = {"checked_on": CHECKED_ON, "states": [{"name": s, "capital": c, "zone": zones[s], "areas": areas[s]} for s, c in CAPITALS.items()],
             "offices": offices}
     Path(target).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"OK: {len(offices)} offices in 36 states and the FCT, "

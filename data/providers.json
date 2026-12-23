@@ -42,6 +42,10 @@
    "label": "A debt or money owed"
   },
   {
+   "id": "consumer",
+   "label": "Bad product, service or charge"
+  },
+  {
    "id": "other",
    "label": "Something else, or not sure"
   }
@@ -103,6 +107,7 @@
     "housing": "It has a civil service for people who cannot afford a lawyer. Ask the office if it takes your kind of case.",
     "accident": "Civil claims about accidents are on the Act's list.",
     "money": "It has a civil service for people who cannot afford a lawyer. Ask the office if it takes your kind of case.",
+    "consumer": "It has a civil service for people who cannot afford a lawyer. Ask the office if it takes your kind of case.",
     "other": "It gives general information about the law and can tell you which legal services exist."
    }
   },
@@ -185,6 +190,40 @@
     "money": "It handles recovery of debts.",
     "accident": "It handles compensation claims.",
     "other": "It reviews your case and, if it cannot take it, refers you to someone who can."
+   }
+  },
+  {
+   "id": "consumer_commission",
+   "name": "Federal Competition and Consumer Protection Commission",
+   "short": "Consumer Protection Commission (FCCPC)",
+   "covers": "Every state and the FCT, from its headquarters, six zonal offices and five state offices",
+   "what": "The federal body that settles complaints about goods and services, such as fake or faulty products, refused refunds and unfair charges.",
+   "who": "Anyone who buys or uses goods or services. Complain to the seller or company first, and keep your receipt.",
+   "cost": "Free.",
+   "lines": [
+    {
+     "label": "Hotlines",
+     "phones": [
+      "08056002020",
+      "08056003030"
+     ]
+    }
+   ],
+   "email": "contact@fccpc.gov.ng",
+   "apply_online": "https://complaints.fccpc.gov.ng/",
+   "website": "https://fccpc.gov.ng/",
+   "sources": [
+    {
+     "label": "Commission contact page",
+     "url": "https://fccpc.gov.ng/about-us/contact/"
+    },
+    {
+     "label": "Commission questions and answers",
+     "url": "https://fccpc.gov.ng/about-us/faqs/"
+    }
+   ],
+   "helps_with": {
+    "consumer": "This is its main work. It asks the company to respond to your complaint, and says most take 1 to 45 days. It does not handle criminal matters."
    }
   }
  ],
