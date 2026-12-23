@@ -292,7 +292,7 @@ main > .wrap { margin-top: 56px; }
 #agent-app:not([data-dev="true"]) .ns-agents :is(.ns-arole, .ns-aaddr) { display: none; }
 #agent-app:not([data-dev="true"]) .ns-agents { gap: 6px; padding: 8px 12px; border-color: var(--muted); border-radius: 8px; }
 #agent-app:not([data-dev="true"]) #ns-anodes { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-#agent-app:not([data-dev="true"]) .ns-anode { margin: 0; padding: 2px 0; border: 0; box-shadow: none; gap: 8px; cursor: default; }
+#agent-app:not([data-dev="true"]) .ns-anode { margin: 0; padding: 2px 0; border: 0; box-shadow: none; gap: 8px; }
 #agent-app:not([data-dev="true"]) .ns-anode.idle { opacity: 0.65; }
 #agent-app:not([data-dev="true"]) .ns-aname { font-size: 1rem; }
 .privacy { font-size: 0.95rem; }
@@ -307,7 +307,9 @@ main > .wrap { margin-top: 56px; }
 #agent-app .ns-w-choice:hover:not(:disabled) { background: var(--soft); }
 #agent-app .ns-w-csub { color: var(--muted); }
 #agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
-/* Press, disabled and touch states, the same for every control on the site. */
+/* Press, disabled and touch states, the same for every control on the site. The hand means that
+   something can be clicked. */
+summary, select, label:has(> :is([type="radio"], [type="checkbox"])), :is([type="radio"], [type="checkbox"]):not(:disabled), #agent-app .ns-anode { cursor: pointer; }
 a, button, summary, label, select { -webkit-tap-highlight-color: rgb(0 0 0 / 12%); }
 button:active:not(:disabled), .call:active, #agent-app button:active:not(:disabled) { transform: translateY(1px); filter: brightness(0.9); }
 button:disabled { cursor: default; opacity: 0.55; }
