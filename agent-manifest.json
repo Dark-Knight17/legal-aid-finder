@@ -1,0 +1,84 @@
+{
+  "brand": "Legal Aid Finder",
+  "networks": [
+    {
+      "name": "legal_aid_finder",
+      "front_man": "legal_aid_guide",
+      "hocon": "./legal_aid_finder.network.json",
+      "description": "Ask who gives free legal help in any Nigerian state, which office to call, and who qualifies. Numbers come from official pages, with the date they were checked.",
+      "tags": [
+        "agentified-website",
+        "civic",
+        "nigeria",
+        "legal-aid",
+        "directory"
+      ],
+      "sample_queries": [
+        "My brother was arrested in Lagos. Who can help us for free?",
+        "Who do I call in Kano if a policeman beat me?",
+        "I earn ₦60,000 a month. Do I qualify for legal aid?",
+        "My landlord in Ikeja is throwing me out. Who can help?",
+        "Can you recommend a private lawyer in Abuja?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://civic-library-proxy.civic-library.workers.dev/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Any site may call this one, and its bridge shares four reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "legal_aid_finder",
+    "front_man": "legal_aid_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d3557"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "legal_aid_finder",
+        "front_man": "legal_aid_guide",
+        "aliases": [
+          "legal_aid_finder",
+          "legal_aid_guide"
+        ],
+        "url": "legal_aid_finder"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_legal_help",
+      "get_provider",
+      "check_who_qualifies",
+      "get_directory_info"
+    ]
+  }
+}
