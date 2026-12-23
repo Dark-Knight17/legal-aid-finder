@@ -143,10 +143,10 @@ export class AnswerCheck {
       add("strong", `Free legal help in ${found.state}`);
       for (const helper of found.helpers) {
         const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];
-        const phones = [...office.phones, ...helper.national_lines[0].phones].slice(0, 3).join(" or ");
+        const phones = [...new Set([...office.phones, ...helper.national_lines[0].phones])].slice(0, 3).join(" or ");
         add("p", `${helper.provider}: ${phones}. ${office.address}. ${helper.who_can_use_it}`);
       }
-      add("p", "Call before you travel.");
+      add("p", "Call before you travel. This directory has no private lawyers.");
     } else {
       add("strong", "Lines you can call from any state");
       for (const provider of this.directory.providers) {
