@@ -206,7 +206,23 @@ main > .wrap { margin-top: 56px; }
 #agent-app:not([data-dev="true"]) .assistant-panels:not(:has(.ns-inputbar[data-turn-active="true"])) [data-ns-slot="agents"] { display: none; }
 #agent-app .ns-agents { max-height: 190px; overflow: auto; }
 #agent-app .ns-agents h3 { font: 700 0.9rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
-#agent-app[data-dev="true"] [data-ns-slot="agents"] { max-height: 640px; overflow: auto; }
+/* The view that shows each step: white panels like the rest of the site, and only the log scrolls. */
+#agent-app .ns-dev { overflow: visible; }
+#agent-app :is(.ns-graph, .ns-log) { background: #fff; border-color: var(--edge); border-radius: 8px; padding: 14px; font-size: 1rem; }
+#agent-app .ns-graph { overflow-x: auto; }
+#agent-app .ns-log { flex: none; max-height: 460px; }
+#agent-app :is(.ns-graph, .ns-log) h3 { font: 700 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+#agent-app :is(.ns-tbox, .ns-row, .ns-row pre) { font-size: 0.875rem; }
+#agent-app .ns-tbox.leaf { color: var(--muted); }
+#agent-app .ns-row { overflow-wrap: anywhere; }
+#agent-app .ns-row pre { max-height: none; overflow: visible; }
+#agent-app .ns-action-status summary { padding-top: 10px; padding-bottom: 10px; --arrow-top: 10px; }
+#agent-app .ns-log .ns-toolbar { flex-wrap: wrap; }
+#agent-app .ns-log .ns-pill { white-space: nowrap; background: var(--soft); color: var(--ink); font-size: 0.95rem; }
+#agent-app .ns-action-status, #agent-app .ns-action-status :is(summary, div, span, p) { font-size: 0.95rem; line-height: 1.5; }
+#agent-app :is(.ns-llmbadge, .ns-devtoggle, .ns-breadcrumb) { font-size: 0.875rem; }
+#agent-app #ns-export { background: #fff; color: var(--action); border: 2px solid var(--action); border-radius: 6px; font: 700 1rem/1.3 var(--sans) !important; }
+#agent-app #ns-export:hover { background: var(--soft); }
 
 #agent-app .ns-chat { background: #fff; border: 2px solid var(--edge); border-radius: 8px; }
 #agent-app .ns-msg { font-size: 1rem; line-height: 1.55; overflow-wrap: break-word; border-radius: 8px; max-width: min(92%, 62ch); }
