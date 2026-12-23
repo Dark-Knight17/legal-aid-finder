@@ -134,3 +134,19 @@ test("an error from the AI is told in plain words", async () => {
   assert.match(ChatManners.trouble("⚠️ LLM 503: The free AI model is very busy right now.").text, /very busy/);
   assert.match(ChatManners.trouble("⚠️ Could not reach https://example.org (CORS)").text, /Check your connection/);
 });
+
+test("a bad product or charge goes to the consumer commission, from the state's own office or its zone's", () => {
+  for (const { name, zone } of directory.states) {
+    const [first] = directory.findHelp(name, "consumer").helpers;
+    assert.equal(first.provider_id, "consumer_commission", name);
+    assert.ok(first.offices.length, name);
+    for (const office of directory.officesFor("consumer_commission", name).filter((o) => o.serves)) {
+      assert.equal(office.zone, zone, name);
+    }
+  }
+  const offices = (state) => directory.findHelp(state, "consumer").helpers[0].offices.map((o) => [o.town, Boolean(o.note)]);
+  assert.deepEqual(offices("Enugu"), [["Awka", true]]);
+  assert.deepEqual(offices("Kaduna"), [["Kaduna", false]]);
+  assert.deepEqual(offices("Yobe"), [["Bauchi", true]]);
+  assert.ok(!directory.findHelp("Lagos", "arrest").helpers.some((h) => h.provider_id === "consumer_commission"));
+});

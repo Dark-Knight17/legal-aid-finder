@@ -19,6 +19,7 @@ const ORDER = {
   housing: ["lagos_public_defender", "legal_aid_council"],
   accident: ["legal_aid_council", "lagos_public_defender"],
   money: ["lagos_public_defender", "legal_aid_council"],
+  consumer: ["consumer_commission", "legal_aid_council"],
   other: ["legal_aid_council", "lagos_public_defender"],
 };
 
@@ -246,7 +247,7 @@ export class Directory {
     const helpers = [];
     for (const id of ids) {
       const provider = this.provider(id);
-      const offices = this.offices.filter((o) => o.provider === id && (o.state === state || o.also_in === state));
+      const offices = this.officesFor(id, state);
       if (!offices.length || (kind && !provider.helps_with[kind.id])) {
         continue;
       }
@@ -277,6 +278,23 @@ export class Directory {
   }
 
   /**
+   * A provider's offices for a state. When it has none there, its office for the state's zone.
+   *
+   * :param id: The provider's id.
+   * :param state: The state's name.
+   * :return: The offices. One from the zone has serves, which says which state it stands in for.
+   */
+  officesFor(id, state) {
+    const all = this.offices.filter((o) => o.provider === id);
+    const here = all.filter((o) => o.state === state || o.also_in === state);
+    if (here.length) {
+      return here;
+    }
+    const zone = this.states.find((s) => s.name === state)?.zone;
+    return all.filter((o) => o.zone && o.zone === zone).map((o) => ({ ...o, serves: state }));
+  }
+
+  /**
    * What a result says about one office.
    *
    * :param office: An office from the data.
@@ -286,6 +304,9 @@ export class Directory {
     const out = { name: office.name, town: office.town, address: office.address, phones: office.phones.map(Directory.spaced) };
     if (office.email) {
       out.email = office.email;
+    }
+    if (office.serves) {
+      out.note = `There is no office in ${office.serves}. This one, in ${office.state}, covers the ${office.zone} zone.`;
     }
     if (!office.phones.length) {
       out.no_number = "The official page gives no number for this office. Use the provider's national line.";
@@ -345,7 +366,7 @@ export class Directory {
       crimes_covered: this.eligibility.crimes,
       civil_claims_listed: this.eligibility.civil_claims,
       list_source: this.eligibility.list_source,
-      without_an_income_limit: "The National Human Rights Commission takes complaints from anyone whose rights were violated. In Lagos, the Bureau of the Public Defender helps residents who cannot afford a lawyer.",
+      without_an_income_limit: "The National Human Rights Commission takes complaints from anyone whose rights were violated. In Lagos, the Bureau of the Public Defender helps residents who cannot afford a lawyer. The Consumer Protection Commission takes complaints about goods and services from anyone.",
       who_decides: "Only the provider decides who qualifies.",
     };
   }

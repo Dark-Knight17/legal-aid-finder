@@ -214,6 +214,7 @@ export class App {
       make("p", { textContent: helper.why }),
       App.call(number, `${provider.short}, ${place}`),
       spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "") : null,
+      shown.note ? make("p", { className: "note", textContent: shown.note }) : null,
       make("p", { className: "address" }, make("strong", { textContent: `${place}: ` }), `${shown.address}. `, App.map(provider, shown)),
       make("p", { className: "terms" }, make("strong", { textContent: "Who can use it: " }), provider.who),
       this.everything(helper, provider));

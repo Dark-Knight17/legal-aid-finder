@@ -9,8 +9,8 @@ import { Directory } from "./js/directory.js";
 /**
  * The kinds of problem an agent can pass, as in data/providers.json.
  */
-const PROBLEMS = ["arrest", "criminal_charge", "rights_violation", "violence", "family", "work", "housing", "accident", "money", "other"];
-const PROVIDERS = ["legal_aid_council", "human_rights_commission", "lagos_public_defender"];
+const PROBLEMS = ["arrest", "criminal_charge", "rights_violation", "violence", "family", "work", "housing", "accident", "money", "consumer", "other"];
+const PROVIDERS = ["legal_aid_council", "human_rights_commission", "lagos_public_defender", "consumer_commission"];
 
 /**
  * Describes the directory's operations as actions the agents can call.
@@ -44,7 +44,7 @@ class SiteActions {
   static helpAction() {
     return {
       name: "find_legal_help",
-      description: "Find who gives free legal help in a Nigerian state for a kind of problem. Returns the providers, best first, each with why it fits, who can use it, its free or national lines, and its offices with addresses and phone numbers. Offices in the town you name come first. Call it for every question about where or who to call. If it returns ok false because the place is unknown or in two states, ask the visitor for the state. Copy phone numbers exactly as written.",
+      description: "Find who gives free legal help in a Nigerian state for a kind of problem. Returns the providers, best first, each with why it fits, who can use it, its free or national lines, and its offices with addresses and phone numbers. Offices in the town you name come first. An office with a note is in another state and covers the visitor's zone: say which state it is in. Call it for every question about where or who to call. If it returns ok false because the place is unknown or in two states, ask the visitor for the state. Copy phone numbers exactly as written.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -52,7 +52,7 @@ class SiteActions {
         required: ["place"],
         properties: {
           place: { type: "string", minLength: 2, maxLength: 80, description: "The state, with the town if known, such as 'Lagos', 'Warri, Delta' or 'Abuja'." },
-          problem: { type: "string", enum: PROBLEMS, description: "The kind of problem. arrest: arrested or held. criminal_charge: charged with a crime. rights_violation: abuse by police, an official or others. violence: domestic, sexual or child abuse. family: marriage, divorce, children. work: wages, dismissal, injury. housing: rent, eviction. accident. money: debt. other: anything else or not said." },
+          problem: { type: "string", enum: PROBLEMS, description: "The kind of problem. arrest: arrested or held. criminal_charge: charged with a crime. rights_violation: abuse by police, an official or others. violence: domestic, sexual or child abuse. family: marriage, divorce, children. work: wages, dismissal, injury. housing: rent, eviction. accident. money: debt. consumer: a fake or faulty product, bad service, a refused refund, or an unfair charge by a shop, bank or company. other: anything else or not said." },
         },
       },
       execute: async (args) => (await Directory.load()).findHelp(args.place, args.problem || ""),

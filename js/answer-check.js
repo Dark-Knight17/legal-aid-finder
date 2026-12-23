@@ -19,6 +19,11 @@ export class AnswerCheck {
   static OFFICE = /\b(?:Secretariat|High Court|Street|Road|Crescent|Avenue|Complex|Plot)\b/;
 
   /**
+   * Words that show a complaint about something bought, which another provider handles.
+   */
+  static CONSUMER = /\b(?:refund\w*|fake (?:product|phone|goods|drugs?)|faulty|defective|overcharg\w*|warranty|sold me|bad (?:product|service)|seller|shop(?:keeper)?)\b/i;
+
+  /**
    * Common words that are also the names of small places, so they are not read as places.
    */
   static NOT_PLACES = new Set(["song", "bade", "bali", "dass", "epe", "ido", "ika", "ini", "isa", "isu", "ire", "jos", "lau", "obi", "oju", "ose", "oye", "tai", "awe", "ado", "abi", "apa", "asa", "vi", "ph", "edu", "ila", "iwo"]);
@@ -172,7 +177,7 @@ export class AnswerCheck {
     const add = (tag, text) => out.push(AnswerCheck.line(tag, text));
     const state = this.stateOf(asked);
     if (state) {
-      const found = this.directory.findHelp(state);
+      const found = this.directory.findHelp(state, AnswerCheck.CONSUMER.test(asked[0] || "") ? "consumer" : "");
       add("strong", `Free legal help in ${found.state}`);
       for (const helper of found.helpers) {
         const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];

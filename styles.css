@@ -108,6 +108,7 @@ select[aria-invalid="true"] { border-color: var(--danger); }
 .first .call { display: flex; justify-content: center; background: var(--call); color: #fff; min-height: 60px; font-size: 1.35rem; }
 .first .call:hover { background: var(--call-dark); }
 .phone { color: var(--call); font-weight: 700; white-space: nowrap; }
+.helper .note { color: var(--muted); }
 .helper details { margin-top: 8px; }
 summary { cursor: pointer; padding: 10px 0; --arrow-top: 10px; color: var(--action); }
 summary:hover { text-decoration: underline; }
