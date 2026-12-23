@@ -23,7 +23,7 @@ export class App {
   /**
    * The width from which the results sit beside the questions, as in styles.css.
    */
-  static WIDE = "(min-width: 900px)";
+  static WIDE = "(min-width: 56.25em)";
 
   /**
    * Find the page's elements.
@@ -35,6 +35,9 @@ export class App {
     this.state = document.querySelector("#state");
     this.results = document.querySelector("#results");
     this.missing = document.querySelector("#missing");
+    this.clear = document.querySelector("#clear");
+    this.said = document.querySelector("#results-said");
+    this.title = document.title;
   }
 
   /**
@@ -48,6 +51,10 @@ export class App {
       page.draw();
       return page;
     } catch (error) {
+      // Without the data the questions have no answers, so only the message and its number stay.
+      for (const part of document.querySelectorAll("#find-form .question, #find-form button, #who")) {
+        part.hidden = true;
+      }
       document.querySelector("#load-error").hidden = false;
       console.error("The directory could not load", error);
       return null;
@@ -66,7 +73,7 @@ export class App {
    */
   draw() {
     for (const { name } of [...this.directory.states].sort((a, b) => a.name.localeCompare(b.name))) {
-      this.state.append(make("option", { value: name, textContent: name === "FCT" ? "Abuja (FCT)" : name }));
+      this.state.append(make("option", { value: name, textContent: App.place(name) }));
     }
     document.querySelector("#problems").append(...this.directory.problems.map(({ id, label }) => make("label", {},
       make("input", { type: "radio", name: "problem", value: id }), make("span", { textContent: label }))));
@@ -75,12 +82,19 @@ export class App {
     const form = document.querySelector("#find-form");
     form.addEventListener("change", () => {
       this.remember();
-      this.show();
+      this.show(true);
+    });
+    this.clear.addEventListener("click", () => {
+      form.reset();
+      this.remember();
+      this.show(true);
+      this.state.focus();
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!this.state.value) {
         this.missing.hidden = false;
+        this.state.setAttribute("aria-invalid", "true");
         this.state.focus();
         return;
       }
@@ -140,9 +154,19 @@ export class App {
 
   /**
    * Draw who to call in the chosen state, or the national lines before one is chosen.
+   *
+   * :param changed: True after the visitor changed an answer, to point out the new result.
    */
-  show() {
+  show(changed = false) {
     this.missing.hidden = true;
+    this.state.removeAttribute("aria-invalid");
+    this.clear.hidden = !this.state.value && !this.problem;
+    this.results.classList.toggle("changed", changed);
+    const heading = this.state.value ? `Who to call in ${App.place(this.state.value)}` : "Call now, from any state";
+    document.title = this.state.value ? `${heading} | Legal Aid Finder` : this.title;
+    if (changed) {
+      this.said.textContent = heading;
+    }
     if (!this.state.value) {
       const lines = this.directory.providers.map((p) => make("div", { className: "helper" },
         make("h3", { textContent: p.id === "lagos_public_defender" ? `${p.name} (Lagos only)` : p.name }),
@@ -150,7 +174,7 @@ export class App {
         App.call(p.lines[0].phones[0], p.short),
         App.hours(p.lines[0])));
       this.results.replaceChildren(
-        make("h2", { textContent: "Call now, from any state" }),
+        make("h2", { textContent: heading }),
         make("p", { className: "sub", textContent: "Or choose your state to see the office nearest you." }),
         ...lines);
       return;
@@ -159,7 +183,7 @@ export class App {
     const what = this.directory.problems.find((p) => p.id === this.problem);
     const [first, ...others] = found.helpers;
     this.results.replaceChildren(...[
-      make("h2", { textContent: `Who to call in ${found.state}` }),
+      make("h2", { textContent: heading }),
       make("p", { className: "sub", textContent: what ? `For: ${what.label.toLowerCase()}` : "For any legal problem. Say what happened for a closer match." }),
       this.problem === "violence" ? make("p", { className: "danger-note" }, "In danger now? ", make("a", { href: "tel:112", textContent: "Call 112" }), " first. It is free.") : null,
       this.helper(first, true),
@@ -219,6 +243,16 @@ export class App {
       provider.apply_online ? make("p", {}, link(provider.apply_online, provider.id === "legal_aid_council" ? "Apply online" : "Complain online")) : null,
       count > 1 ? list : null,
       make("p", { className: "muted" }, "Source: ", link(helper.offices[0].source, "the official page"), `, checked ${App.date(this.directory.checkedOn)}`));
+  }
+
+  /**
+   * A state's name as people say it.
+   *
+   * :param state: The state's name in the data.
+   * :return: The name.
+   */
+  static place(state) {
+    return /^FCT/.test(state) ? "Abuja (FCT)" : state;
   }
 
   /**
@@ -307,9 +341,9 @@ export class App {
    * :return: The button and its message.
    */
   shareButton(found) {
-    const text = [`Free legal help in ${found.state}`, ...found.helpers.map((h) => {
+    const text = [`Free legal help in ${App.place(found.state)}`, ...found.helpers.map((h) => {
       const office = h.offices.find((o) => o.phones.length);
-      return `${h.provider}: ${[...(office?.phones || []), h.national_lines[0].phones[0]].slice(0, 2).join(" or ")}`;
+      return `${h.provider}: ${[...new Set([...(office?.phones || []), h.national_lines[0].phones[0]].map((p) => Directory.spaced(p.replace(/ /g, ""))))].slice(0, 2).join(" or ")}`;
     }), location.href].join("\n");
     const said = make("span", { className: "said" });
     said.setAttribute("role", "status");
