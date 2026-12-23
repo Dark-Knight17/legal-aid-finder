@@ -6,6 +6,7 @@
 import { Directory } from "./js/directory.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
+import { AgentSteps } from "./js/agent-steps.js";
 import { AnswerCheck } from "./js/answer-check.js";
 
 /**
@@ -60,6 +61,7 @@ export class AssistantMount {
         StarterQuestions.show(booted.engine);
       }
       AnswerNotice.watch(booted.engine);
+      new AgentSteps();
       AssistantMount.renameUnsaved();
       AssistantMount.check = new AnswerCheck(booted.engine, directory, AnswerNotice.isCut);
       new ChatManners((asked) => AssistantMount.check.offices(asked));

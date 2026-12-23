@@ -71,14 +71,16 @@
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
             <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
           </div>
-          <details class="privacy">
-            <summary>Who sees my messages?</summary>
-            <p>They go to the AI provider in the settings below. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key, or use the finder above, which sends nothing.</p>
-            <p>Before you see an answer, this page checks it against the directory. If it names a number or street address we do not have, you get the directory's own details instead.</p>
-          </details>
-          <div data-ns-slot="settings"></div>
+          <div class="small-print">
+            <details class="privacy">
+              <summary>Who sees my messages?</summary>
+              <p>They go to the AI provider in the settings below. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key, or use the finder above, which sends nothing.</p>
+              <p>Before you see an answer, this page checks it against the directory. If it names a number or street address we do not have, you get the directory's own details instead.</p>
+            </details>
+            <div data-ns-slot="settings"></div>
+          </div>
+          <div id="agent-steps" data-ns-slot="agents"></div>
         </div>
       </section>
 

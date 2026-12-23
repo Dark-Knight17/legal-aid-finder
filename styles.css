@@ -196,14 +196,13 @@ main > .wrap { margin-top: 56px; }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 /* The status line matters only while something is loading or wrong. */
 #assistant-status.ready { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* The technical parts come back with ?dev=1 (the footer link). A badge that asks for a key always
-   shows. */
-#agent-app:not([data-dev="true"]) .ns-devtoggle,
+/* The page has its own heading and its own row for the agents' steps, so the runtime's header shows
+   only when it asks for a key. */
+#agent-app .ns-devtoggle,
 #agent-app:not([data-dev="true"]) .ns-action-status,
-#agent-app:not([data-dev="true"]) .ns-header { display: none; }
-#agent-app[data-needs-key]:not([data-dev="true"]) .ns-header { display: flex; }
+#agent-app:not([data-needs-key]) .ns-header { display: none; }
 /* The agents show while they work, in a strip under the chat. */
-#agent-app:not([data-dev="true"]) .assistant-panels:not(:has(.ns-inputbar[data-turn-active="true"])) [data-ns-slot="agents"] { display: none; }
+#agent-app:not([data-dev="true"]):not(:has(.ns-inputbar[data-turn-active="true"])) [data-ns-slot="agents"] { display: none; }
 #agent-app .ns-agents { max-height: 190px; overflow: auto; }
 #agent-app .ns-agents h3 { font: 700 0.9rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 /* The view that shows each step: white panels like the rest of the site, and only the log scrolls. */
@@ -220,7 +219,7 @@ main > .wrap { margin-top: 56px; }
 #agent-app .ns-log .ns-toolbar { flex-wrap: wrap; }
 #agent-app .ns-log .ns-pill { white-space: nowrap; background: var(--soft); color: var(--ink); font-size: 0.95rem; }
 #agent-app .ns-action-status, #agent-app .ns-action-status :is(summary, div, span, p) { font-size: 0.95rem; line-height: 1.5; }
-#agent-app :is(.ns-llmbadge, .ns-devtoggle, .ns-breadcrumb) { font-size: 0.875rem; }
+#agent-app .ns-llmbadge { font-size: 0.875rem; }
 #agent-app #ns-export { background: #fff; color: var(--action); border: 2px solid var(--action); border-radius: 6px; font: 700 1rem/1.3 var(--sans) !important; }
 #agent-app #ns-export:hover { background: var(--soft); }
 
@@ -256,7 +255,7 @@ main > .wrap { margin-top: 56px; }
 
 /* Before the first question the starters follow the greeting, and scroll if there is no room. */
 #agent-app .ns-chat:not(:has(.ns-msg.user)) .ns-msgs { flex: none; }
-#agent-app .starters { flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 2px; padding: 8px 12px 12px; }
+#agent-app .starters { flex: 1; min-height: 0; overflow: auto; display: grid; grid-auto-rows: max-content; align-content: start; gap: 2px; padding: 8px 12px 12px; }
 #agent-app .starters p { margin: 0; font-weight: 700; font-size: 0.95rem; }
 #agent-app .starters button { background: #fff; color: var(--action); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; min-height: 44px; padding: 10px 4px; font: 400 1rem/1.35 var(--sans); text-align: left; text-decoration: underline; text-underline-offset: 3px; white-space: normal; }
 #agent-app .starters button:hover { background: var(--soft); }
@@ -295,6 +294,15 @@ main > .wrap { margin-top: 56px; }
 #agent-app:not([data-dev="true"]) .ns-anode { margin: 0; padding: 2px 0; border: 0; box-shadow: none; gap: 8px; }
 #agent-app:not([data-dev="true"]) .ns-anode.idle { opacity: 0.65; }
 #agent-app:not([data-dev="true"]) .ns-aname { font-size: 1rem; }
+/* The rows under the chat. One that is open takes the full width, and the last one opens what
+   comes right after them. */
+.small-print { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: flex-start; }
+.small-print > :is(:has([open]), .privacy[open]) { flex-basis: 100%; }
+#agent-app .steps { position: relative; min-height: 44px; margin: 0; padding: 10px 0 10px 24px; border: 0; background: none; color: var(--muted); font: 400 0.95rem/1.5 var(--sans); text-align: left; }
+#agent-app .steps:hover { text-decoration: underline; }
+#agent-app .steps::before { content: ""; position: absolute; left: 6px; top: calc(50% - 6px); border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
+#agent-app .steps[aria-expanded="true"]::before { transform: rotate(90deg); }
+#agent-app [data-ns-slot="agents"] { margin: 4px 0 10px; }
 .privacy { font-size: 0.95rem; }
 .privacy p { margin: 0 0 8px; max-width: 68ch; }
 #agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
