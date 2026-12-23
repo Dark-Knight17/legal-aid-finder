@@ -362,6 +362,8 @@ export class Directory {
       how_checked: "Every address and number was compared with the provider's own official page on that date. We have not called every number.",
       does_not_hold: ["Private lawyers and their fees", "Charities and non-governmental groups, until their details can be checked", "Court or police station addresses", "Legal advice about a person's own case"],
       emergency: this.emergency.text,
+      national_lines: this.providers.map((p) => `${p.name}: ${p.lines[0].phones.map(Directory.spaced).join(" or ")}`),
+      for_offices: "This result has no office addresses. To name an office, call find_legal_help with the state first.",
       about_the_law: "For what the Constitution says about a right, see Civic Library: https://civic-library.pages.dev/",
     };
   }
