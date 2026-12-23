@@ -19,6 +19,8 @@ export class AgentSteps {
     const rows = document.querySelector("#agent-app .small-print");
     rows.append(this.button);
     this.update();
+    AgentSteps.fold("#ns-graph h3", "ns-nodes");
+    AgentSteps.fold("#ns-log h3", "ns-rows");
     for (const row of rows.querySelectorAll("details")) {
       row.addEventListener("toggle", () => row.open && AgentSteps.reveal(row, "nearest"));
     }
@@ -52,6 +54,28 @@ export class AgentSteps {
    */
   update() {
     this.button.setAttribute("aria-expanded", String(this.open));
+  }
+
+  /**
+   * Let one panel of the view fold away under its heading, so the other can be read on its own.
+   *
+   * :param heading: The selector of the panel's heading.
+   * :param id: The id of the part that folds.
+   */
+  static fold(heading, id) {
+    const title = document.querySelector(heading);
+    const part = document.getElementById(id);
+    if (!title || !part) {
+      return;
+    }
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "fold", textContent: title.textContent });
+    button.setAttribute("aria-controls", id);
+    button.setAttribute("aria-expanded", "true");
+    button.addEventListener("click", () => {
+      part.hidden = !part.hidden;
+      button.setAttribute("aria-expanded", String(!part.hidden));
+    });
+    title.replaceChildren(button);
   }
 
   /**
