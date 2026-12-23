@@ -30,6 +30,12 @@ export class AssistantMount {
   static DIALOGS = {};
 
   /**
+   * How long the assistant may take to load before the page says why, in milliseconds.
+   */
+  static SLOW_MS = 8000;
+  static SLOW_WORDS = "Still loading. Your connection may be slow. You can use the finder above now.";
+
+  /**
    * Boot the runtime and report the result in the status line.
    *
    * :return: The runtime engine, or null when boot failed.
@@ -37,6 +43,7 @@ export class AssistantMount {
   static async start() {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
+    const slow = setTimeout(AssistantMount.saySlow, AssistantMount.SLOW_MS);
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
@@ -51,7 +58,7 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
-      status.classList.toggle("ready", !needsKey);
+      status.classList.toggle("quiet", !needsKey);
       document.querySelector("#agent-app").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
@@ -69,10 +76,22 @@ export class AssistantMount {
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
+      status.classList.remove("quiet");
       status.textContent = "The assistant could not load. Reload the page to try again.";
       document.querySelector("#agent-app").hidden = true;
       console.error("Assistant startup failed", error);
       return null;
+    } finally {
+      clearTimeout(slow);
+    }
+  }
+
+  /**
+   * On a slow connection, say so and name what works in the meantime.
+   */
+  static saySlow() {
+    for (const place of document.querySelectorAll("#chat-loading, #assistant-status")) {
+      place.textContent = AssistantMount.SLOW_WORDS;
     }
   }
 

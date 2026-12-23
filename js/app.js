@@ -48,9 +48,13 @@ export class App {
   static async start() {
     try {
       const page = new App(await Directory.load());
+      for (const part of document.querySelectorAll("#state, .show-results")) {
+        part.disabled = false;
+      }
       page.draw();
       return page;
     } catch (error) {
+      document.querySelector("#results .loading")?.remove();
       // Without the data the questions have no answers, so only the message and its number stay.
       for (const part of document.querySelectorAll("#find-form .question, #find-form button, #who")) {
         part.hidden = true;

@@ -65,6 +65,10 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
 .question > label, legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 1.15rem; }
 select { display: block; width: 100%; min-height: 52px; padding: 8px 40px 8px 14px; appearance: none; font: inherit; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23102238' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 14px; border: 2px solid var(--edge); border-radius: 6px; }
 .choices { display: grid; background: #fff; border: 2px solid var(--edge); border-radius: 6px; overflow: hidden; }
+/* Empty rows hold the place of the problems until they load. */
+.choices:empty { height: 516px; background: repeating-linear-gradient(#fff 0 46px, var(--line) 46px 47px); }
+.results > .loading { min-height: 420px; }
+select:disabled { opacity: 1; cursor: progress; }
 .choices label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 7px 12px; cursor: pointer; }
 .choices label + label { border-top: 1px solid var(--line); }
 .choices label:hover { background: var(--soft); }
@@ -196,7 +200,17 @@ main > .wrap { margin-top: 56px; }
 }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 /* The status line matters only while something is loading or wrong. */
-#assistant-status.ready { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#assistant-status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Shown in the place of what is still loading, at the size it will have, so nothing jumps. */
+.loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100%; padding: 24px; text-align: center; color: var(--muted); }
+.spinner { flex: none; width: 36px; height: 36px; border: 4px solid var(--line); border-top-color: var(--action); border-radius: 50%; animation: turn 900ms linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+/* For visitors who ask for less motion, the ring fades in and out instead of turning. */
+@media (prefers-reduced-motion: reduce) { .spinner { animation: breathe 2s ease-in-out infinite alternate; } }
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.35; } }
+@media (forced-colors: active) { .spinner { border-color: GrayText; border-top-color: Highlight; } }
+#agent-app [data-ns-slot="chat"]:has(> .loading) { background: #fff; border: 2px solid var(--edge); border-radius: 8px; }
+#agent-app [data-ns-slot="chat"] > .loading { flex: 1; margin: 0; }
 /* The page has its own heading and its own row for the agents' steps, so the runtime's header shows
    only when it asks for a key. */
 #agent-app .ns-devtoggle,
