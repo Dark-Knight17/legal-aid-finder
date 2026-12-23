@@ -6,11 +6,23 @@
     <title>Legal Aid Finder: free legal help in every Nigerian state</title>
     <meta name="description" content="Choose your state and see who to call for free legal help: the Legal Aid Council, the Human Rights Commission and the Lagos Public Defender, with numbers checked against official pages.">
     <meta name="theme-color" content="#8f1d14">
+    <link rel="canonical" href="https://legal-aid-finder.pages.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Legal Aid Finder">
+    <meta property="og:title" content="Find free legal help in Nigeria">
+    <meta property="og:description" content="Choose your state and see who to call, with numbers checked against official pages.">
+    <meta property="og:url" content="https://legal-aid-finder.pages.dev/">
+    <meta property="og:image" content="https://legal-aid-finder.pages.dev/social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Legal Aid Finder: Find free legal help in Nigeria">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="agent-manifest" href="agent-manifest.json">
     <link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <noscript><style>main { display: none; }</style></noscript>
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
@@ -26,6 +38,7 @@
       </nav>
     </header>
 
+    <noscript><p>This page needs JavaScript to show the offices. You can call the Legal Aid Council on <a href="tel:09030436616">0903 043 6616</a>, or the Human Rights Commission free on <a href="tel:6472">6472</a>.</p></noscript>
     <main>
       <section id="finder" aria-labelledby="finder-heading">
         <div class="wrap finder">
@@ -33,16 +46,18 @@
             <h1 id="finder-heading">Find free legal help in Nigeria</h1>
             <div class="question">
               <label for="state">Which state are you in?</label>
-              <select id="state"><option value="">Choose your state</option></select>
+              <select id="state" aria-describedby="missing"><option value="">Choose your state</option></select>
+              <p id="missing" class="missing" role="alert" hidden>Choose your state first, so we can show offices near you.</p>
             </div>
             <fieldset class="question">
               <legend>What happened?</legend>
               <div id="problems" class="choices"></div>
             </fieldset>
             <button type="submit" class="show-results">Show who to call</button>
-            <p id="missing" class="missing" role="alert" hidden>Choose your state first, so we can show offices near you.</p>
+            <button type="button" id="clear" class="clear" hidden>Clear my answers</button>
           </form>
-          <div id="results" class="results" tabindex="-1" aria-live="polite" aria-label="Who to call">
+          <p id="results-said" class="hidden-label" role="status"></p>
+          <div id="results" class="results" tabindex="-1" role="region" aria-label="Who to call">
             <p id="load-error" class="error" hidden>The offices could not load. Check your connection and reload the page. The Human Rights Commission is free to call on <a href="tel:6472">6472</a>.</p>
           </div>
         </div>
