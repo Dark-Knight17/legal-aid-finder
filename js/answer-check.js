@@ -101,7 +101,7 @@ export class AnswerCheck {
     }
     // With no message from the visitor above it, this is only the greeting.
     const text = answer.map((x) => x.innerText).join("\n");
-    // The runtime's own error messages start with a warning sign. They hold no directory facts.
+    // The runtime's own error messages start with a warning sign. ChatManners replaces those.
     if (!node || !answer.length || text.startsWith("⚠️") || !(this.isCut(this.finishReason, text) || this.isUnsafe(text, this.lookedUp))) {
       return;
     }
@@ -138,7 +138,7 @@ export class AnswerCheck {
   }
 
   /**
-   * The directory's own answer: who to call, straight from the data.
+   * The directory's own answer, in place of one that was removed.
    *
    * :param asked: The visitor's messages, newest first.
    * :return: The message element.
@@ -146,10 +146,31 @@ export class AnswerCheck {
   directoryAnswer(asked) {
     const box = document.createElement("div");
     box.className = "ns-msg bot directory-answer";
-    const add = (tag, text) => box.append(Object.assign(document.createElement(tag), { textContent: text }));
+    box.append(AnswerCheck.line("p", "The AI's answer was cut short or had details we do not hold, so we removed it. This comes straight from the directory instead."), ...this.offices(asked));
+    return box;
+  }
+
+  /**
+   * Make an element that holds a text.
+   *
+   * :param tag: The tag name.
+   * :param text: The text.
+   * :return: The element.
+   */
+  static line(tag, text) {
+    return Object.assign(document.createElement(tag), { textContent: text });
+  }
+
+  /**
+   * Who to call, straight from the data.
+   *
+   * :param asked: The visitor's messages, newest first.
+   * :return: The elements to show.
+   */
+  offices(asked) {
+    const out = [AnswerCheck.line("p", this.directory.emergency.text)];
+    const add = (tag, text) => out.push(AnswerCheck.line(tag, text));
     const state = this.stateOf(asked);
-    add("p", "The AI's answer was cut short or had details we do not hold, so we removed it. This comes straight from the directory instead.");
-    add("p", this.directory.emergency.text);
     if (state) {
       const found = this.directory.findHelp(state);
       add("strong", `Free legal help in ${found.state}`);
@@ -166,6 +187,6 @@ export class AnswerCheck {
       }
       add("p", "Tell me your state for the nearest office, or choose it at the top of the page.");
     }
-    return box;
+    return out;
   }
 }

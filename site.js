@@ -5,6 +5,7 @@
 // this file does not import the page script.
 import { Directory } from "./js/directory.js";
 import { PhoneLinks } from "./js/phone-links.js";
+import { ChatManners } from "./js/chat-manners.js";
 import { AnswerCheck } from "./js/answer-check.js";
 
 /**
@@ -38,6 +39,7 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      const directory = await Directory.load();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
@@ -49,6 +51,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.classList.toggle("ready", !needsKey);
+      document.querySelector("#agent-app").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant ready.";
@@ -58,14 +61,14 @@ export class AssistantMount {
       }
       AnswerNotice.watch(booted.engine);
       AssistantMount.renameUnsaved();
-      AssistantMount.labelInput();
-      const directory = await Directory.load();
       AssistantMount.check = new AnswerCheck(booted.engine, directory, AnswerNotice.isCut);
+      new ChatManners((asked) => AssistantMount.check.offices(asked));
       PhoneLinks.watch(document.querySelector("#agent-app"), directory.numbers);
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still find every office on this page.";
+      status.textContent = "The assistant could not load. Reload the page to try again.";
+      document.querySelector("#agent-app").hidden = true;
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -93,23 +96,6 @@ export class AssistantMount {
     if (first) {
       first.textContent = AssistantMount.GREETING;
     }
-  }
-
-  /**
-   * Name the message box and say what to type in it. The runtime puts its own general words
-   * back after each turn.
-   */
-  static labelInput() {
-    const input = document.querySelector("#ns-input");
-    const bar = document.querySelector("#agent-app .ns-inputbar");
-    input.setAttribute("aria-label", "Your question");
-    const label = () => {
-      if (bar.dataset.turnActive === "false") {
-        input.placeholder = "Type your question";
-      }
-    };
-    label();
-    new MutationObserver(label).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
   }
 
   /**
@@ -364,23 +350,10 @@ export class StarterQuestions {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = question;
-      button.addEventListener("click", StarterQuestions.ask.bind(null, question));
+      button.addEventListener("click", ChatManners.ask.bind(ChatManners, question));
       group.append(button);
     }
     bar.before(group);
-  }
-
-  /**
-   * Send a question as if the visitor had typed it.
-   *
-   * :param question: The question.
-   */
-  static ask(question) {
-    const input = document.querySelector("#ns-input");
-    input.value = question;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    document.querySelector("#ns-send").click();
-    input.focus();
   }
 }
 

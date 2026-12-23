@@ -127,3 +127,10 @@ test("the state for the replacement answer comes from what the visitor wrote", (
   assert.equal(check.stateOf(["and a private lawyer?", "I live in Aba"]), "Abia");
   assert.equal(check.stateOf(["Can you sing me a song? I need to go to court"]), null);
 });
+
+test("an error from the AI is told in plain words", async () => {
+  const { ChatManners } = await import("../js/chat-manners.js");
+  assert.equal(ChatManners.trouble("⚠️ LLM 429: Today's free allowance on this site is used up.").retry, false);
+  assert.match(ChatManners.trouble("⚠️ LLM 503: The free AI model is very busy right now.").text, /very busy/);
+  assert.match(ChatManners.trouble("⚠️ Could not reach https://example.org (CORS)").text, /Check your connection/);
+});
