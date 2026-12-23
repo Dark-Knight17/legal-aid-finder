@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { Directory } from "../js/directory.js";
 import { SiteActions, PROBLEMS, PROVIDERS } from "../site-actions.js";
 import { PhoneLinks } from "../js/phone-links.js";
+import { AnswerCheck } from "../js/answer-check.js";
 import { AnswerNotice } from "../site.js";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
@@ -85,4 +86,44 @@ test("the actions, the manifest and the data agree", () => {
   assert.deepEqual(PROBLEMS, directory.problems.map((p) => p.id));
   assert.deepEqual(PROVIDERS, directory.providers.map((p) => p.id));
   assert.ok(SiteActions.all().every((a) => a.effect === "read"));
+});
+
+/**
+ * An AnswerCheck without a page.
+ */
+function answerCheck() {
+  const check = Object.create(AnswerCheck.prototype);
+  check.directory = directory;
+  check.addresses = directory.offices.map((o) => AnswerCheck.words(o.address)).join(" | ");
+  return check;
+}
+
+test("answers the model made up are caught, as seen on the live site", () => {
+  const check = answerCheck();
+  for (const text of [
+    "Call the Legal Aid Council on 0803 617 3866.",
+    "National line: 0800-6474-2867.",
+    "Phone: 09-2905470",
+    "Address: No. 11, Kaura Namoda Street, Area 3, Garki.",
+    "Abuja office: Plot 1089, Cadastral Zone A00.",
+  ]) {
+    assert.equal(check.isUnsafe(text, true), true, text);
+  }
+  assert.equal(check.isUnsafe("Their office is at High Court Complex, Damaturu.", false), true);
+});
+
+test("every real office passes the check", () => {
+  const check = answerCheck();
+  for (const o of directory.offices) {
+    const text = `${o.town}: ${o.address}. Call ${o.phones.map(Directory.spaced).join(" or ")}, checked on 2026-12-23. Income limit ₦70,000.`;
+    assert.equal(check.isUnsafe(text, true), false, text);
+  }
+  assert.equal(check.isUnsafe("Which state are you in? If you are in danger, call 112.", false), false);
+});
+
+test("the state for the replacement answer comes from what the visitor wrote", () => {
+  const check = answerCheck();
+  assert.equal(check.stateOf(["My husband is beating me right now, I am in Damaturu"]), "Yobe");
+  assert.equal(check.stateOf(["and a private lawyer?", "I live in Aba"]), "Abia");
+  assert.equal(check.stateOf(["Can you sing me a song? I need to go to court"]), null);
 });
