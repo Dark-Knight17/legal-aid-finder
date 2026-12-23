@@ -79,9 +79,13 @@ button:hover { background: var(--navy-dark); }
 .footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; }
 .footer p + p { margin-top: 10px; }
 
-/* Phone numbers the assistant writes: linked when the directory has them, marked when not (site.js). */
+/* Phone numbers the assistant writes: linked when the directory has them, removed when not (js/phone-links.js). */
 #agent-app a.phone-link { color: var(--call); font-weight: 700; white-space: nowrap; }
 #agent-app .phone-unknown { background: var(--warn-bg); border-bottom: 2px solid var(--warn-line); }
+
+#agent-app .directory-answer { background: var(--warn-bg); white-space: normal; }
+#agent-app .directory-answer p + p, #agent-app .directory-answer strong + p { margin-top: 8px; }
+#agent-app .directory-answer strong { display: block; margin-top: 10px; }
 
 /* Assistant layout, from the agentify-website skill's assistant.css. */
 #agent-app {

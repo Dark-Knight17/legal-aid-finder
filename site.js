@@ -5,6 +5,7 @@
 // this file does not import the page script.
 import { Directory } from "./js/directory.js";
 import { PhoneLinks } from "./js/phone-links.js";
+import { AnswerCheck } from "./js/answer-check.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -56,7 +57,9 @@ export class AssistantMount {
       }
       AnswerNotice.watch(booted.engine);
       AssistantMount.renameUnsaved();
-      PhoneLinks.watch(document.querySelector("#agent-app"), (await Directory.load()).numbers);
+      const directory = await Directory.load();
+      AssistantMount.check = new AnswerCheck(booted.engine, directory);
+      PhoneLinks.watch(document.querySelector("#agent-app"), directory.numbers);
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.

@@ -2,16 +2,21 @@
 // a copy of this file, for the answers this site gives it.
 
 /**
- * Checks and links the phone numbers the assistant writes. A number the directory holds becomes
- * a link that calls it. Any other number is marked, because a wrong digit can cost someone in
- * trouble the one call they have.
+ * Links the phone numbers the assistant writes, and removes any that the directory does not hold.
+ * A model can make up a number that looks right, and a wrong one can cost someone in trouble the
+ * one call they have.
  */
 export class PhoneLinks {
   /**
-   * A Nigerian mobile or toll-free number, with or without spaces, or one of the short codes.
-   * "Section 112" is not a phone number.
+   * Anything that looks like a Nigerian number, with or without spaces, even with a digit too
+   * many or too few; or one of the short codes. "Section 112" is not a phone number.
    */
-  static PATTERN = /(?<![\d₦,.]|[Ss]ections? )(?:(?:\+?234[\s-]?|0)[789]\d{2}(?:[\s-]?\d){7}|\b6472\b|\b112\b)(?!\d|,\d)/g;
+  static PATTERN = /(?<![\d₦,.]|[Ss]ections? )(?:(?:\+?234[\s-]?\(?0?\)?|\(?0)\d\)?(?:[\s-]?\d){7,12}|\b6472\b|\b112\b)(?!\d|,\d)/g;
+
+  /**
+   * What stands in for a number the directory does not hold.
+   */
+  static REMOVED = "[number removed: it is not in Legal Aid Finder's directory]";
 
   /**
    * Write a number the way the directory holds it.
@@ -21,35 +26,31 @@ export class PhoneLinks {
    */
   static normal(text) {
     const digits = text.replace(/\D/g, "");
-    return digits.startsWith("234") ? `0${digits.slice(3)}` : digits;
+    return digits.startsWith("234") ? `0${digits.slice(3).replace(/^0/, "")}` : digits;
   }
 
   /**
-   * Check the numbers in bot messages now and whenever the chat changes.
+   * Check the numbers in bot messages now and whenever the chat changes. The runtime shows an
+   * answer all at once, and this runs before the browser draws it, so a number that is not in
+   * the directory is never seen.
    *
    * :param root: The assistant's container.
    * :param numbers: The Set of numbers the directory holds.
-   * :param ready: Gives a promise that settles when the Set is complete.
+   * :param pending: Gives a promise while the Set is still being read, or null.
    */
-  static watch(root, numbers, ready = async () => {}) {
-    let queued = false;
-    const run = async () => {
-      await ready();
-      queued = false;
-      // Wait for the whole answer: a number still being written is not a wrong number.
-      if (root.querySelector('.ns-inputbar[data-turn-active="true"]')) {
+  static watch(root, numbers, pending = () => null) {
+    const run = () => {
+      const wait = pending();
+      if (wait) {
+        wait.then(run);
         return;
       }
-      for (const message of root.querySelectorAll(".ns-msg.bot")) {
+      for (const message of root.querySelectorAll(".ns-msg.bot, .ns-presentation")) {
         PhoneLinks.link(message, numbers);
       }
     };
-    new MutationObserver(() => {
-      if (!queued) {
-        queued = true;
-        setTimeout(run, 200);
-      }
-    }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-turn-active"] });
+    new MutationObserver(run).observe(root, { childList: true, subtree: true, characterData: true });
+    run();
   }
 
   /**
@@ -64,7 +65,7 @@ export class PhoneLinks {
     let end = 0;
     for (const match of text.matchAll(PhoneLinks.PATTERN)) {
       const number = PhoneLinks.normal(match[0]);
-      if (number.length < 11 && !numbers.has(number)) {
+      if (number.length < 5 && !numbers.has(number)) {
         // A short number that is not a known short code is not a phone number.
         continue;
       }
@@ -76,7 +77,18 @@ export class PhoneLinks {
   }
 
   /**
-   * Link or mark each phone number in one message.
+   * Tell whether a text holds a number that the directory does not.
+   *
+   * :param text: The text.
+   * :param numbers: The Set of numbers the directory holds.
+   * :return: True when it does.
+   */
+  static hasUnknown(text, numbers) {
+    return PhoneLinks.parts(text, numbers).some((part) => part.number && !part.known);
+  }
+
+  /**
+   * Link or remove each phone number in one message.
    *
    * :param element: A rendered bot message.
    * :param numbers: The Set of numbers the directory holds.
@@ -85,7 +97,7 @@ export class PhoneLinks {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) {
-      if (!walker.currentNode.parentElement.closest("a, pre, .ns-consent, .phone-unknown")) {
+      if (!walker.currentNode.parentElement.closest("a.phone-link, .ns-consent, .phone-unknown")) {
         nodes.push(walker.currentNode);
       }
     }
@@ -94,20 +106,17 @@ export class PhoneLinks {
       if (!parts.some((part) => part.number)) {
         continue;
       }
-      node.replaceWith(...parts.map((part) => {
+      // Inside another link, such as a tel: link the model wrote, replace the whole link.
+      const target = node.parentElement.closest("a") || node;
+      target.replaceWith(...parts.map((part) => {
         if (!part.number) {
           return part.text;
         }
         const tag = document.createElement(part.known ? "a" : "span");
-        tag.textContent = part.text;
+        tag.textContent = part.known ? part.text : PhoneLinks.REMOVED;
+        tag.className = part.known ? "phone-link" : "phone-unknown";
         if (part.known) {
-          tag.className = "phone-link";
           tag.href = `tel:${part.number}`;
-        } else {
-          tag.className = "phone-unknown";
-          const note = document.createElement("strong");
-          note.textContent = " (not in the Legal Aid Finder directory: do not rely on it)";
-          tag.append(note);
         }
         return tag;
       }));

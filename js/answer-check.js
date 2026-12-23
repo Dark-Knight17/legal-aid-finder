@@ -1,0 +1,159 @@
+// Checks each answer against the directory before the visitor sees it. The agents are told to use
+// only the directory, but a model can still answer from memory, with offices and numbers that do
+// not exist. This does not depend on the model: a bad answer is replaced with the directory's own.
+import { Directory } from "./directory.js";
+import { PhoneLinks } from "./phone-links.js";
+
+/**
+ * Replaces an answer that names an office the directory does not have.
+ */
+export class AnswerCheck {
+  /**
+   * A street address, such as "No. 11, Kaura Namoda Street" or "Plot 1089".
+   */
+  static ADDRESS = /\b(?:Plot\s+\d+\w*|(?:No\.?\s*)?\d+[\w/-]*,?\s+(?:[A-Z][\w'’.-]*\s+){1,4}(?:Street|St|Road|Rd|Crescent|Close|Avenue|Way|Drive|Lane)\b)/g;
+
+  /**
+   * Words that show an answer names an office.
+   */
+  static OFFICE = /\b(?:Secretariat|High Court|Street|Road|Crescent|Avenue|Complex|Plot)\b/;
+
+  /**
+   * Common words that are also the names of small places, so they are not read as places.
+   */
+  static NOT_PLACES = new Set(["song", "bade", "bali", "dass", "epe", "ido", "ika", "ini", "isa", "isu", "ire", "jos", "lau", "obi", "oju", "ose", "oye", "tai", "awe", "ado", "abi", "apa", "asa", "vi", "ph", "edu", "ila", "iwo"]);
+
+  /**
+   * Watch the chat.
+   *
+   * :param engine: The runtime's engine, whose trace reports each tool result.
+   * :param directory: The loaded Directory.
+   */
+  constructor(engine, directory) {
+    this.engine = engine;
+    this.directory = directory;
+    this.lookedUp = false;
+    this.addresses = directory.offices.map((o) => AnswerCheck.words(o.address)).join(" | ");
+    engine.trace?.addEventListener?.("event", ({ detail }) => {
+      if (detail.kind === "tool_result" && detail.tool === "website_find_legal_help") {
+        this.lookedUp = true;
+      }
+    });
+    this.messages = document.querySelector("#ns-msgs");
+    document.querySelector("#ns-newchat").addEventListener("click", () => {
+      this.lookedUp = false;
+    });
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    // This runs when the turn ends, before the browser draws the answer.
+    new MutationObserver(() => {
+      if (bar.dataset.turnActive === "false") {
+        this.check();
+      }
+    }).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
+  }
+
+  /**
+   * Write a text as lower-case words, to compare addresses.
+   *
+   * :param text: The text.
+   * :return: The words, with single spaces.
+   */
+  static words(text) {
+    return text.toLowerCase().replace(/[’']/g, "").replace(/\bno\.?\s*(?=\d)/g, "").replace(/\brd\b/g, "road").replace(/\bst\b/g, "street")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  /**
+   * Tell whether an answer names a number, an address or an office that did not come from the
+   * directory.
+   *
+   * :param text: The answer's text.
+   * :param lookedUp: Whether an agent has read the directory's offices in this chat.
+   * :return: True when the answer must be replaced.
+   */
+  isUnsafe(text, lookedUp) {
+    if (PhoneLinks.hasUnknown(text, this.directory.numbers)) {
+      return true;
+    }
+    if (!lookedUp && AnswerCheck.OFFICE.test(text)) {
+      return true;
+    }
+    return [...text.matchAll(AnswerCheck.ADDRESS)].some((m) => !this.addresses.includes(AnswerCheck.words(m[0])));
+  }
+
+  /**
+   * Check the newest answer, and anything drawn with it, and replace it when it is unsafe.
+   */
+  check() {
+    const answer = [];
+    let node = this.messages.lastElementChild;
+    while (node && !node.classList.contains("user")) {
+      if (!node.matches(".ns-consent, .ns-linker, .ns-turn-status, .cut-notice, .directory-answer")) {
+        answer.unshift(node);
+      }
+      node = node.previousElementSibling;
+    }
+    // With no message from the visitor above it, this is only the greeting.
+    if (!node || !answer.length || !this.isUnsafe(answer.map((x) => x.innerText).join("\n"), this.lookedUp)) {
+      return;
+    }
+    const asked = [...this.messages.querySelectorAll(".ns-msg.user")].map((x) => x.textContent).reverse();
+    const replacement = this.directoryAnswer(asked);
+    answer[0].before(replacement);
+    answer.forEach((x) => x.remove());
+    // The agents must not build their next answer on the one we removed.
+    const last = this.engine.history?.at(-1);
+    if (last?.role === "assistant") {
+      last.content = replacement.innerText;
+    }
+  }
+
+  /**
+   * Find the state the visitor named, from their newest message back.
+   *
+   * :param asked: The visitor's messages, newest first.
+   * :return: The state's name, or null when none is clear.
+   */
+  stateOf(asked) {
+    for (const text of asked) {
+      const words = Directory.normal(text).split(" ").filter((w) => !AnswerCheck.NOT_PLACES.has(w));
+      const state = this.directory.resolvePlace(words.join(" "));
+      if (typeof state === "string") {
+        return state;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * The directory's own answer: who to call, straight from the data.
+   *
+   * :param asked: The visitor's messages, newest first.
+   * :return: The message element.
+   */
+  directoryAnswer(asked) {
+    const box = document.createElement("div");
+    box.className = "ns-msg bot directory-answer";
+    const add = (tag, text) => box.append(Object.assign(document.createElement(tag), { textContent: text }));
+    const state = this.stateOf(asked);
+    add("p", "The AI's answer had details that are not in this directory, so we removed it. This comes straight from the directory instead.");
+    add("p", this.directory.emergency.text);
+    if (state) {
+      const found = this.directory.findHelp(state);
+      add("strong", `Free legal help in ${found.state}`);
+      for (const helper of found.helpers) {
+        const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];
+        const phones = [...office.phones, ...helper.national_lines[0].phones].slice(0, 3).join(" or ");
+        add("p", `${helper.provider}: ${phones}. ${office.address}. ${helper.who_can_use_it}`);
+      }
+      add("p", "Call before you travel.");
+    } else {
+      add("strong", "Lines you can call from any state");
+      for (const provider of this.directory.providers) {
+        add("p", `${provider.name}${provider.id === "lagos_public_defender" ? " (Lagos only)" : ""}: ${provider.lines[0].phones.map(Directory.spaced).join(" or ")}. ${provider.who}`);
+      }
+      add("p", "Tell me your state for the nearest office, or choose it at the top of the page.");
+    }
+    return box;
+  }
+}
