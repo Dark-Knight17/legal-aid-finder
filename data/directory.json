@@ -2487,6 +2487,118 @@
    "phones": [],
    "source": "https://fccpc.gov.ng/about-us/contact/",
    "email": "plateau@fccpc.gov.ng"
+  },
+  {
+   "id": "dsva-alausa",
+   "provider": "lagos_violence_agency",
+   "state": "Lagos",
+   "town": "Alausa",
+   "name": "Head office",
+   "address": "Novel House, Otunba Jobi Fele Way, Central Business District, Alausa, Ikeja",
+   "phones": [
+    "08000333333"
+   ],
+   "source": "https://lagosdsva.org/contact/"
+  },
+  {
+   "id": "naptip-fct",
+   "provider": "naptip",
+   "state": "FCT",
+   "town": "Wuse",
+   "name": "Headquarters",
+   "address": "No. 2028 Dalaba Street, Wuse Zone 5, Abuja",
+   "phones": [],
+   "source": "https://naptip.gov.ng/contact/"
+  },
+  {
+   "id": "naptip-lagos",
+   "provider": "naptip",
+   "state": "Lagos",
+   "town": "Ikeja",
+   "name": "Lagos command",
+   "address": "165 Oba Ladejobi Street, G.R.A., Ikeja",
+   "phones": [],
+   "source": "https://naptip.gov.ng/lagos-command/"
+  },
+  {
+   "id": "naptip-edo",
+   "provider": "naptip",
+   "state": "Edo",
+   "town": "Benin City",
+   "name": "Benin command",
+   "address": "67 Adesuwa Road, Off Sapele Road, GRA, Benin City",
+   "phones": [],
+   "source": "https://naptip.gov.ng/benin-command/"
+  },
+  {
+   "id": "naptip-enugu",
+   "provider": "naptip",
+   "state": "Enugu",
+   "town": "Enugu",
+   "name": "Enugu command",
+   "address": "18B Ekulu West, GRA, Enugu",
+   "phones": [],
+   "source": "https://naptip.gov.ng/enugu-command/"
+  },
+  {
+   "id": "naptip-kano",
+   "provider": "naptip",
+   "state": "Kano",
+   "town": "Kano",
+   "name": "Kano command",
+   "address": "No. 98 Foundation Road, Tarauni, Kano",
+   "phones": [],
+   "source": "https://naptip.gov.ng/kano-command/"
+  },
+  {
+   "id": "naptip-borno",
+   "provider": "naptip",
+   "state": "Borno",
+   "town": "Maiduguri",
+   "name": "Maiduguri command",
+   "address": "No. 15 Zannar Bukar Dipcharima Road, Old GRA, Maiduguri",
+   "phones": [],
+   "source": "https://naptip.gov.ng/maiduguri-command/"
+  },
+  {
+   "id": "naptip-benue",
+   "provider": "naptip",
+   "state": "Benue",
+   "town": "Makurdi",
+   "name": "Makurdi command",
+   "address": "No. 1522 Victor Malu Road Crescent, Kanshio, New GRA, Makurdi",
+   "phones": [],
+   "source": "https://naptip.gov.ng/makurdi-command/"
+  },
+  {
+   "id": "naptip-osun",
+   "provider": "naptip",
+   "state": "Osun",
+   "town": "Osogbo",
+   "name": "Osogbo command",
+   "address": "No. 9 Papa Charlee Street, Ataojo Estate, By NECO, Osogbo",
+   "phones": [],
+   "source": "https://naptip.gov.ng/osogbo-command/"
+  },
+  {
+   "id": "naptip-sokoto",
+   "provider": "naptip",
+   "state": "Sokoto",
+   "town": "Sokoto",
+   "name": "Sokoto command",
+   "address": "No. 16 Bunza Road, Behind Dogon Daji House, Opposite Husseini Medical Centre, Sokoto",
+   "phones": [],
+   "source": "https://naptip.gov.ng/sokoto-command/"
+  },
+  {
+   "id": "naptip-akwa-ibom",
+   "provider": "naptip",
+   "state": "Akwa Ibom",
+   "town": "Uyo",
+   "name": "Uyo command",
+   "address": "Plot 40, Akwa Ima Estate, Ikot Akpan Abia, Uyo",
+   "phones": [],
+   "source": "https://naptip.gov.ng/uyo-command/"
   }
  ]
 }

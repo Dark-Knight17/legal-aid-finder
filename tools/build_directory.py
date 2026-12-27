@@ -134,6 +134,26 @@ CONSUMER_OFFICES = [
 ]
 CONSUMER_SPELLING = {"abdullahi": "abudullahi", "street": "steeet", "opposite": "opp", "port": "portharcourt", "harcourt": "portharcourt", "bauchi": "bauch"}
 
+# The Lagos violence agency's office, from its contact page.
+VIOLENCE_PAGE = "https://lagosdsva.org/contact/"
+
+# NAPTIP's headquarters and nine zonal commands, each from its own page: state, town, name, address,
+# page. The pages give only named commanders' mobile numbers, so callers use the national line. It
+# has commands in other states whose addresses it does not publish.
+NAPTIP = "https://naptip.gov.ng/"
+NAPTIP_OFFICES = [
+    ("FCT", "Wuse", "Headquarters", "No. 2028 Dalaba Street, Wuse Zone 5, Abuja", "contact/"),
+    ("Lagos", "Ikeja", "Lagos command", "165 Oba Ladejobi Street, G.R.A., Ikeja", "lagos-command/"),
+    ("Edo", "Benin City", "Benin command", "67 Adesuwa Road, Off Sapele Road, GRA, Benin City", "benin-command/"),
+    ("Enugu", "Enugu", "Enugu command", "18B Ekulu West, GRA, Enugu", "enugu-command/"),
+    ("Kano", "Kano", "Kano command", "No. 98 Foundation Road, Tarauni, Kano", "kano-command/"),
+    ("Borno", "Maiduguri", "Maiduguri command", "No. 15 Zannar Bukar Dipcharima Road, Old GRA, Maiduguri", "maiduguri-command/"),
+    ("Benue", "Makurdi", "Makurdi command", "No. 1522 Victor Malu Road Crescent, Kanshio, New GRA, Makurdi", "makurdi-command/"),
+    ("Osun", "Osogbo", "Osogbo command", "No. 9 Papa Charlee Street, Ataojo Estate, By NECO, Osogbo", "osogbo-command/"),
+    ("Sokoto", "Sokoto", "Sokoto command", "No. 16 Bunza Road, Behind Dogon Daji House, Opposite Husseini Medical Centre, Sokoto", "sokoto-command/"),
+    ("Akwa Ibom", "Uyo", "Uyo command", "Plot 40, Akwa Ima Estate, Ikot Akpan Abia, Uyo", "uyo-command/"),
+]
+
 # Nigeria's six zones.
 ZONES = {
     "North-Central": ["Benue", "Kogi", "Kwara", "Nasarawa", "Niger", "Plateau", "FCT"],
@@ -270,6 +290,22 @@ def bureau_offices():
     } for town, name, address in rows]
 
 
+def violence_offices():
+    """Give the offices of the two agencies that take reports of abuse, read from their pages on 27 December 2026.
+
+    :return: The offices.
+    """
+    lagos = {
+        "id": "dsva-alausa", "provider": "lagos_violence_agency", "state": "Lagos", "town": "Alausa", "name": "Head office",
+        "address": "Novel House, Otunba Jobi Fele Way, Central Business District, Alausa, Ikeja", "phones": ["08000333333"],
+        "source": VIOLENCE_PAGE,
+    }
+    return [lagos] + [{
+        "id": f"naptip-{state.lower().replace(' ', '-')}", "provider": "naptip", "state": state, "town": town, "name": name,
+        "address": address, "phones": [], "source": NAPTIP + page,
+    } for state, town, name, address, page in NAPTIP_OFFICES]
+
+
 def consumer_offices(raw):
     """Build the Consumer Protection Commission's offices and check them against its page.
 
@@ -363,7 +399,7 @@ def main(raw, target, constitution):
     listed = {p for line in base["providers"][0]["lines"] for p in line["phones"]}
     if call_centre != listed:
         raise SystemExit(f"Council call centre: page has {sorted(call_centre)}, providers.json has {sorted(listed)}")
-    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw)
+    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw) + violence_offices()
     for state in CAPITALS:
         for provider in ("legal_aid_council", "human_rights_commission"):
             if not any(o["state"] == state and o["provider"] == provider for o in offices):

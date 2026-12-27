@@ -171,14 +171,15 @@ export class App {
       this.said.textContent = heading;
     }
     if (!this.state.value) {
-      const lines = this.directory.providers.map((p) => make("div", { className: "helper" },
-        make("h3", { textContent: p.id === "lagos_public_defender" ? `${p.name} (Lagos only)` : p.name }),
-        make("p", { textContent: p.what }),
+      const lines = this.directory.nationalLines(this.problem).map((p) => make("div", { className: "helper" },
+        make("h3", { textContent: Directory.nameWithPlace(p) }),
+        make("p", { textContent: this.problem ? p.helps_with[this.problem] : p.what }),
         App.call(p.lines[0].phones[0], p.short),
         App.hours(p.lines[0])));
       this.results.replaceChildren(
         make("h2", { textContent: heading }),
         make("p", { className: "sub", textContent: "Or choose your state to see the office nearest you." }),
+        ...[this.dangerNote()].filter(Boolean),
         ...lines);
       return;
     }
@@ -188,12 +189,23 @@ export class App {
     this.results.replaceChildren(...[
       make("h2", { textContent: heading }),
       make("p", { className: "sub", textContent: what ? `For: ${what.label.toLowerCase()}` : "For any legal problem. Say what happened for a closer match." }),
-      this.problem === "violence" ? make("p", { className: "danger-note" }, "In danger now? ", make("a", { href: "tel:112", textContent: "Call 112" }), " first. It is free.") : null,
+      this.dangerNote(),
       this.helper(first, true),
       others.length ? make("h3", { className: "then", textContent: "They can help too" }) : null,
       ...others.map((helper) => this.helper(helper, false)),
       this.shareButton(found),
     ].filter(Boolean));
+  }
+
+  /**
+   * For abuse, say again to call 112 when in danger.
+   *
+   * :return: The note, or null for any other problem.
+   */
+  dangerNote() {
+    return this.problem === "violence"
+      ? make("p", { className: "danger-note" }, "In danger now? ", make("a", { href: "tel:112", textContent: "Call 112" }), " first. It is free.")
+      : null;
   }
 
   /**
@@ -209,16 +221,18 @@ export class App {
     const national = provider.lines.flatMap((line) => line.phones);
     const [number, ...more] = [...new Set([...(office?.phones || []).map((p) => p.replace(/ /g, "")), ...national])];
     const shown = office || helper.offices[0];
-    const place = shown.name === "State office" ? `${shown.town} office` : shown.name;
+    const place = shown?.name === "State office" ? `${shown.town} office` : shown?.name;
+    const lineOf = (phone) => provider.lines.find((line) => line.phones.includes(phone)) || {};
     const spare = more.find((p) => national.includes(p));
     return make("article", { className: first ? "helper first" : "helper" },
       first ? make("p", { className: "call-first", textContent: "Call first" }) : null,
       make(first ? "h3" : "h4", { textContent: provider.name }),
       make("p", { textContent: helper.why }),
-      App.call(number, `${provider.short}, ${place}`),
-      spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "") : null,
-      shown.note ? make("p", { className: "note", textContent: shown.note }) : null,
-      make("p", { className: "address" }, make("strong", { textContent: `${place}: ` }), `${shown.address}. `, App.map(provider, shown)),
+      App.call(number, place ? `${provider.short}, ${place}` : provider.short),
+      App.hours(lineOf(number)),
+      spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "", lineOf(spare).hours ? ` (${lineOf(spare).hours})` : "") : null,
+      shown?.note || helper.no_office_note ? make("p", { className: "note", textContent: shown?.note || helper.no_office_note }) : null,
+      shown && make("p", { className: "address" }, make("strong", { textContent: `${place}: ` }), `${shown.address}. `, App.map(provider, shown)),
       make("p", { className: "terms" }, make("strong", { textContent: "Who can use it: " }), provider.who),
       this.everything(helper, provider));
   }
@@ -232,21 +246,22 @@ export class App {
    */
   everything(helper, provider) {
     const count = helper.offices.length;
+    const email = helper.offices[0]?.email || provider.email;
     const list = make("ul", { className: "offices" }, ...helper.offices.map((office) => make("li", {},
       make("strong", { textContent: office.name === "State office" ? `${office.town} (state office)` : office.name }),
       make("p", {}, `${office.address}. `, App.map(provider, office)),
       office.phones.length
         ? make("p", {}, ...App.joined(office.phones.map((p) => App.phoneLink(p.replace(/ /g, "")))))
-        : make("p", { className: "muted", textContent: "No number published. Use the national line." }))));
+        : make("p", { className: "muted", textContent: "No number listed here. Use the national line." }))));
     const lines = provider.lines.map((line) => make("p", {}, make("strong", { textContent: `${line.label}: ` }), ...App.joined(line.phones.map((p) => App.phoneLink(p))), line.hours ? ` (${line.hours})` : ""));
     const link = (href, text) => make("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text });
     return make("details", {},
       make("summary", { textContent: count > 1 ? `${count} offices, all numbers and email` : "All numbers and email" }),
       ...lines,
-      make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${helper.offices[0].email || provider.email}`, textContent: helper.offices[0].email || provider.email })),
+      make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${email}`, textContent: email })),
       provider.apply_online ? make("p", {}, link(provider.apply_online, provider.id === "legal_aid_council" ? "Apply online" : "Complain online")) : null,
       count > 1 ? list : null,
-      make("p", { className: "muted" }, "Source: ", link(helper.offices[0].source, "the official page"), `, checked ${App.date(this.directory.checkedOn)}`));
+      make("p", { className: "muted" }, "Source: ", link(helper.offices[0]?.source || provider.sources[0].url, "the official page"), `, checked ${App.date(provider.checked_on || this.directory.checkedOn)}`));
   }
 
   /**

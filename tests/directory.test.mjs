@@ -56,6 +56,29 @@ test("the Commission is not offered as a defence lawyer", () => {
   assert.equal(directory.findHelp("Kano", "rights_violation").helpers[0].provider_id, "human_rights_commission");
 });
 
+test("abuse goes first to a line that answers day and night, in every state", () => {
+  const ids = (state) => directory.findHelp(state, "violence").helpers.map((h) => h.provider_id);
+  assert.equal(ids("Lagos")[0], "lagos_violence_agency");
+  for (const { name } of directory.states) {
+    const [first] = directory.findHelp(name, "violence").helpers;
+    assert.match(first.national_lines[0].hours, /day and night/, name);
+    assert.ok(first.offices.length || first.no_office_note, name);
+    assert.ok(ids(name).includes("naptip"), name);
+    assert.equal(ids(name).includes("lagos_violence_agency"), name === "Lagos");
+  }
+  assert.ok(!directory.findHelp("Lagos", "arrest").helpers.some((h) => ["naptip", "lagos_violence_agency"].includes(h.provider_id)));
+  assert.equal(directory.nationalLines("violence")[0].id, "lagos_violence_agency");
+});
+
+test("abuse at home is recognised in a visitor's words, but not a beating by the police", () => {
+  for (const text of ["My husband beats me", "My husband dey beat me", "my wife's father is threatening me", "I was beaten by my boyfriend", "My uncle was touching my daughter", "she was raped"]) {
+    assert.equal(AnswerCheck.problemOf([text]), "violence", text);
+  }
+  for (const text of ["A policeman beat me in Kano", "My brother was beaten by police", "My brother was arrested in Lagos", "My landlord locked me out", "my mother was hit by a car"]) {
+    assert.equal(AnswerCheck.problemOf([text]), "", text);
+  }
+});
+
 test("income is compared with the Act's limits, without deciding the case", () => {
   assert.match(directory.whoQualifies(70000).income_reading, /within the usual income limit/);
   assert.match(directory.whoQualifies(70001).income_reading, /exceptional circumstances/);
@@ -65,7 +88,7 @@ test("income is compared with the Act's limits, without deciding the case", () =
 
 test("every number is a whole Nigerian number", () => {
   for (const number of directory.numbers) {
-    assert.match(number, /^(0[789]\d{9}|6472|112)$/);
+    assert.match(number, /^(0[789]\d{9}|6472|627|112)$/);
   }
 });
 

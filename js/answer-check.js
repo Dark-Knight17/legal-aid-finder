@@ -24,6 +24,12 @@ export class AnswerCheck {
   static CONSUMER = /\b(?:refund\w*|fake (?:product|phone|goods|drugs?)|faulty|defective|overcharg\w*|warranty|sold me|bad (?:product|service)|seller|shop(?:keeper)?)\b/i;
 
   /**
+   * Words that show abuse at home or sexual violence, which other providers handle. Someone beaten
+   * by the police is not meant here.
+   */
+  static VIOLENCE = /\b(?:domestic (?:violence|abuse)|rap(?:e|ed|ing|ist)|molest\w*|defil\w*|incest|sexual(?:ly)? \w+|child abuse|dsva|naptip|abusive (?:\w+ )?(?:husband|wife|partner|relationship|home|marriage)|(?:husband|wife|spouse|partner|boyfriend|girlfriend|fianc[eé]e?|ex|father|mother|step-?(?:father|mother)|uncle|aunt|brother|sister|in-?laws?|oga|madam) (?:(?!(?:was|were|got|been|being) (?!\w+ing\b))[\w']+ ){0,4}(?:beat\w*|slap\w*|hit\w*|kick\w*|punch\w*|chok\w*|strangl\w*|abus\w+|threat\w*|hurts|attack\w*|burn\w*|kill\w*|rape\w*|touch\w*)|(?:beat\w*|slap\w*|hit|kicked|punched|choked|abused|threatened|hurt|attacked) (?:[\w']+ ){0,3}by (?:[\w']+ ){0,2}(?:husband|wife|spouse|partner|boyfriend|girlfriend|ex|father|mother|uncle|relatives?|in-?laws?))\b/i;
+
+  /**
    * Common words that are also the names of small places, so they are not read as places.
    */
   static NOT_PLACES = new Set(["song", "bade", "bali", "dass", "epe", "ido", "ika", "ini", "isa", "isu", "ire", "jos", "lau", "obi", "oju", "ose", "oye", "tai", "awe", "ado", "abi", "apa", "asa", "vi", "ph", "edu", "ila", "iwo"]);
@@ -143,6 +149,19 @@ export class AnswerCheck {
   }
 
   /**
+   * The kind of problem the visitor's words show, when it changes who to call.
+   *
+   * :param asked: The visitor's messages, newest first.
+   * :return: A problem id, or "" for any problem.
+   */
+  static problemOf(asked) {
+    if (asked.some((text) => AnswerCheck.VIOLENCE.test(text))) {
+      return "violence";
+    }
+    return AnswerCheck.CONSUMER.test(asked[0] || "") ? "consumer" : "";
+  }
+
+  /**
    * The directory's own answer, in place of one that was removed.
    *
    * :param asked: The visitor's messages, newest first.
@@ -176,19 +195,21 @@ export class AnswerCheck {
     const out = [AnswerCheck.line("p", this.directory.emergency.text)];
     const add = (tag, text) => out.push(AnswerCheck.line(tag, text));
     const state = this.stateOf(asked);
+    const problem = AnswerCheck.problemOf(asked);
     if (state) {
-      const found = this.directory.findHelp(state, AnswerCheck.CONSUMER.test(asked[0] || "") ? "consumer" : "");
+      const found = this.directory.findHelp(state, problem);
       add("strong", `Free legal help in ${found.state}`);
       for (const helper of found.helpers) {
         const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];
-        const phones = [...new Set([...office.phones, ...helper.national_lines[0].phones])].slice(0, 3).join(" or ");
-        add("p", `${helper.provider}: ${phones}. ${office.address}. ${helper.who_can_use_it}`);
+        const [line] = helper.national_lines;
+        const phones = [...new Set([...(office?.phones || []), ...line.phones])].slice(0, 3).join(" or ");
+        add("p", `${helper.provider}: ${phones}${line.hours ? ` (${line.phones[0]}: ${line.hours.toLowerCase()})` : ""}. ${office ? `${office.address}.` : helper.no_office_note} ${helper.who_can_use_it}`);
       }
       add("p", "Call before you travel. This directory has no private lawyers.");
     } else {
       add("strong", "Lines you can call from any state");
-      for (const provider of this.directory.providers) {
-        add("p", `${provider.name}${provider.id === "lagos_public_defender" ? " (Lagos only)" : ""}: ${provider.lines[0].phones.map(Directory.spaced).join(" or ")}. ${provider.who}`);
+      for (const provider of this.directory.nationalLines(problem)) {
+        add("p", `${Directory.nameWithPlace(provider)}: ${provider.lines[0].phones.map(Directory.spaced).join(" or ")}. ${provider.who}`);
       }
       add("p", "Tell me your state for the nearest office, or choose it at the top of the page.");
     }

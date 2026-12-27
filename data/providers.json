@@ -225,6 +225,99 @@
    "helps_with": {
     "consumer": "This is its main work. It asks the company to respond to your complaint, and says most take 1 to 45 days. It does not handle criminal matters."
    }
+  },
+  {
+   "id": "lagos_violence_agency",
+   "name": "Lagos State Domestic and Sexual Violence Agency",
+   "short": "Lagos violence agency (DSVA)",
+   "covers": "Lagos State only",
+   "what": "The Lagos State agency for people facing abuse at home or sexual violence. It arranges safety, medical care, counselling and legal help.",
+   "who": "Anyone in Lagos facing domestic or sexual violence, of any age, man or woman. You can also call for someone else.",
+   "cost": "Free.",
+   "checked_on": "2026-12-27",
+   "lines": [
+    {
+     "label": "Toll-free line",
+     "phones": [
+      "08000333333"
+     ],
+     "hours": "Open day and night, every day"
+    },
+    {
+     "label": "Second line",
+     "phones": [
+      "08137960048"
+     ]
+    }
+   ],
+   "email": "info@lagosdsva.org",
+   "website": "https://lagosdsva.org/",
+   "sources": [
+    {
+     "label": "Agency home page",
+     "url": "https://lagosdsva.org/"
+    },
+    {
+     "label": "Agency contact page",
+     "url": "https://lagosdsva.org/contact/"
+    },
+    {
+     "label": "Agency questions and answers",
+     "url": "https://lagosdsva.org/frequently-asked-questionsfaqs/"
+    },
+    {
+     "label": "Agency advice on violence, with its second line",
+     "url": "https://lagosdsva.org/wp-content/uploads/2024/06/An-Advisory-On-SGBV-In-Lagos-State.pdf"
+    }
+   ],
+   "helps_with": {
+    "violence": "This is its main work. It can arrange a safe place to stay, medical care, counselling and a lawyer, and it takes reports without your name."
+   }
+  },
+  {
+   "id": "naptip",
+   "name": "National Agency for the Prohibition of Trafficking in Persons",
+   "short": "NAPTIP",
+   "covers": "Every state and the FCT by phone, with offices in many states",
+   "what": "The federal agency against human trafficking. It also takes reports of domestic and sexual violence and child abuse.",
+   "who": "Anyone who has faced or seen violence, child abuse or trafficking.",
+   "cost": "Free.",
+   "checked_on": "2026-12-27",
+   "lines": [
+    {
+     "label": "Toll-free short code",
+     "phones": [
+      "627"
+     ],
+     "hours": "Open day and night, every day"
+    },
+    {
+     "label": "Headquarters",
+     "phones": [
+      "07030000203"
+     ]
+    }
+   ],
+   "email": "info@naptip.gov.ng",
+   "website": "https://naptip.gov.ng/",
+   "no_office_note": "It has offices in many states. Ask the free line for the one nearest you.",
+   "sources": [
+    {
+     "label": "Agency contact page",
+     "url": "https://naptip.gov.ng/contact/"
+    },
+    {
+     "label": "Agency register page",
+     "url": "https://nsod.naptip.gov.ng/"
+    },
+    {
+     "label": "Agency violence department",
+     "url": "https://naptip.gov.ng/violence-against-persons-prohibition-department/"
+    }
+   ],
+   "helps_with": {
+    "violence": "Its free line takes reports of domestic and sexual violence and child abuse, day and night. It enforces the federal law on violence in Abuja; elsewhere, ask what it can do in your state."
+   }
   }
  ],
  "eligibility": {

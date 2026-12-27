@@ -11,7 +11,7 @@ export class PhoneLinks {
    * Anything that looks like a Nigerian number, with or without spaces, even with a digit too
    * many or too few; or one of the short codes. "Section 112" is not a phone number.
    */
-  static PATTERN = /(?<![\d₦,.]|[Ss]ections? )(?:(?:\+?234[\s-]?\(?0?\)?|\(?0)\d\)?(?:[\s-]?\d){7,12}|\b6472\b|\b112\b)(?!\d|,\d)/g;
+  static PATTERN = /(?<![\d₦,.]|[Ss]ections? )(?:(?:\+?234[\s-]?\(?0?\)?|\(?0)\d\)?(?:[\s-]?\d){7,12}|\b6472\b|\b627\b|\b112\b)(?!\d|,\d)/g;
 
   /**
    * What stands in for a number the directory does not hold.

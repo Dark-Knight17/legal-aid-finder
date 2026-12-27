@@ -6,14 +6,14 @@
 /**
  * Which provider to list first for each kind of problem. In Lagos the Public Defender comes
  * first for an arrest: its line is free, it handles bail at the station, and it has no
- * minimum-wage limit. The Lagos Public Defender appears
- * only for Lagos, and a provider that does not take the problem is left out.
+ * minimum-wage limit. For abuse, the lines that answer day and night come first, because the others
+ * keep office hours. The two Lagos bodies appear only for Lagos, and a provider that does not take the problem is left out.
  */
 const ORDER = {
   arrest: ["lagos_public_defender", "legal_aid_council", "human_rights_commission"],
   criminal_charge: ["lagos_public_defender", "legal_aid_council"],
   rights_violation: ["human_rights_commission", "legal_aid_council", "lagos_public_defender"],
-  violence: ["lagos_public_defender", "human_rights_commission", "legal_aid_council"],
+  violence: ["lagos_violence_agency", "naptip", "lagos_public_defender", "human_rights_commission", "legal_aid_council"],
   family: ["lagos_public_defender", "legal_aid_council"],
   work: ["lagos_public_defender", "legal_aid_council"],
   housing: ["lagos_public_defender", "legal_aid_council"],
@@ -248,7 +248,7 @@ export class Directory {
     for (const id of ids) {
       const provider = this.provider(id);
       const offices = this.officesFor(id, state);
-      if (!offices.length || (kind && !provider.helps_with[kind.id])) {
+      if ((!offices.length && !provider.no_office_note) || (kind && !provider.helps_with[kind.id])) {
         continue;
       }
       // The office in the town the person named comes first.
@@ -263,6 +263,8 @@ export class Directory {
         national_lines: provider.lines.map((line) => ({ ...line, phones: line.phones.map(Directory.spaced) })),
         apply_online: provider.apply_online,
         offices: sorted.map((o) => Directory.officeResult(o)),
+        ...(offices.length ? {} : { no_office_note: provider.no_office_note }),
+        ...(provider.checked_on ? { checked_on: provider.checked_on } : {}),
       });
     }
     return {
@@ -275,6 +277,26 @@ export class Directory {
       checked_on: this.checkedOn,
       page_link: Directory.link(state, kind?.id || ""),
     };
+  }
+
+  /**
+   * The providers to show before a state is known.
+   *
+   * :param problem: A problem id, or "" for any problem.
+   * :return: The providers that take it, best first. For any problem, all of them.
+   */
+  nationalLines(problem = "") {
+    return problem ? ORDER[problem].map((id) => this.provider(id)) : this.providers;
+  }
+
+  /**
+   * A provider's name, with "Lagos only" when it serves no other state.
+   *
+   * :param provider: The provider.
+   * :return: The name.
+   */
+  static nameWithPlace(provider) {
+    return provider.covers === "Lagos State only" ? `${provider.name} (Lagos only)` : provider.name;
   }
 
   /**
@@ -309,7 +331,7 @@ export class Directory {
       out.note = `There is no office in ${office.serves}. This one, in ${office.state}, covers the ${office.zone} zone.`;
     }
     if (!office.phones.length) {
-      out.no_number = "The official page gives no number for this office. Use the provider's national line.";
+      out.no_number = "There is no public number here for this office. Use the provider's national line.";
     }
     out.source = office.source;
     return out;
@@ -326,14 +348,14 @@ export class Directory {
     if (!provider) {
       return { ok: false, reason: `No provider "${id}". Use one of: ${this.providers.map((p) => p.id).join(", ")}.` };
     }
-    const { helps_with: helps, short, lines, ...rest } = provider;
+    const { helps_with: helps, short, lines, no_office_note: _, ...rest } = provider;
     return {
       ok: true,
       ...rest,
       lines: lines.map((line) => ({ ...line, phones: line.phones.map(Directory.spaced) })),
       helps_with: this.problems.filter((p) => helps[p.id]).map((p) => ({ problem: p.label, how: helps[p.id] })),
       offices: `${this.offices.filter((o) => o.provider === id).length} offices. Use find_legal_help with a state for their addresses and numbers.`,
-      checked_on: this.checkedOn,
+      checked_on: provider.checked_on || this.checkedOn,
     };
   }
 
@@ -366,7 +388,7 @@ export class Directory {
       crimes_covered: this.eligibility.crimes,
       civil_claims_listed: this.eligibility.civil_claims,
       list_source: this.eligibility.list_source,
-      without_an_income_limit: "The National Human Rights Commission takes complaints from anyone whose rights were violated. In Lagos, the Bureau of the Public Defender helps residents who cannot afford a lawyer. The Consumer Protection Commission takes complaints about goods and services from anyone.",
+      without_an_income_limit: "The National Human Rights Commission takes complaints from anyone whose rights were violated. In Lagos, the Bureau of the Public Defender helps residents who cannot afford a lawyer. The Consumer Protection Commission takes complaints about goods and services from anyone. For abuse, NAPTIP and, in Lagos, the Domestic and Sexual Violence Agency take calls from anyone.",
       who_decides: "Only the provider decides who qualifies.",
     };
   }
@@ -382,7 +404,7 @@ export class Directory {
       is: "An independent directory of free legal help in Nigeria. It is not run by the government or by any provider it lists.",
       holds: this.providers.map((p) => `${p.name}: ${this.offices.filter((o) => o.provider === p.id).length} offices. ${p.covers}.`),
       checked_on: this.checkedOn,
-      how_checked: "Every address and number was compared with the provider's own official page on that date. We have not called every number.",
+      how_checked: "Every address and number was compared with the provider's own official page on that date, or on the date shown with the provider. We have not called every number.",
       does_not_hold: ["Private lawyers and their fees", "Charities and non-governmental groups, until their details can be checked", "Court or police station addresses", "Legal advice about a person's own case"],
       emergency: this.emergency.text,
       national_lines: this.providers.map((p) => `${p.name}: ${p.lines[0].phones.map(Directory.spaced).join(" or ")}`),
