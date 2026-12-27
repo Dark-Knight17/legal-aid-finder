@@ -204,14 +204,15 @@ export class Directory {
   }
 
   /**
-   * The address on this page that shows a state's offices for a problem.
+   * The address on this page that shows a state's offices for a problem. Abuse is left out, because
+   * an address stays in the browser's history.
    *
    * :param state: The state's name.
    * :param problem: A problem id, or "".
    * :return: The address, such as "#lagos/arrest".
    */
   static link(state, problem = "") {
-    return `#${state.toLowerCase().replace(/ /g, "-")}${problem ? `/${problem}` : ""}`;
+    return `#${state.toLowerCase().replace(/ /g, "-")}${problem && problem !== "violence" ? `/${problem}` : ""}`;
   }
 
   /**

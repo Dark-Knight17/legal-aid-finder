@@ -32,6 +32,7 @@
     <link rel="modulepreload" href="js/chat-manners.js">
     <link rel="modulepreload" href="js/agent-steps.js">
     <link rel="modulepreload" href="js/answer-check.js">
+    <link rel="modulepreload" href="js/quick-exit.js">
     <link rel="modulepreload" href="runtime/engine.js" fetchpriority="low">
     <link rel="modulepreload" href="runtime/trace.js" fetchpriority="low">
     <link rel="modulepreload" href="runtime/ui.js" fetchpriority="low">
@@ -69,7 +70,7 @@
   </head>
   <body>
     <a class="skip" href="#finder">Skip to the finder</a>
-    <aside class="danger" aria-label="Emergency"><p class="wrap">In danger now? <a href="tel:112">Call 112</a> It is free.</p></aside>
+    <aside class="danger" aria-label="Emergency"><p class="wrap">In danger now? <span><a href="tel:112">Call 112</a> <span class="free">It is free.</span></span> <button type="button" id="leave" hidden>Leave now</button></p></aside>
     <header class="site-head wrap">
       <a class="brand" href="./">Legal Aid Finder</a>
       <nav aria-label="On this page">
@@ -83,7 +84,7 @@
     <main>
       <section id="finder" aria-labelledby="finder-heading">
         <div class="wrap finder">
-          <form id="find-form" class="questions">
+          <form id="find-form" class="questions" autocomplete="off">
             <h1 id="finder-heading">Find free legal help in Nigeria</h1>
             <div class="question">
               <label for="state">Which state are you in?</label>

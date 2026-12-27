@@ -33,7 +33,7 @@ The page follows Steve Krug's *Don't Make Me Think* and Don Norman's *The Design
   folded away.
 - Colour is a signal, not decoration: green means a call, red means danger and appears nowhere else.
 - The answer sits beside the questions and changes with them, so cause and effect are easy to see.
-- Any slip is cheap: change an answer at any time, and the address keeps the choices.
+- Any slip is cheap: change an answer at any time, and the address keeps the choices, except abuse.
 - `fonts/`: Andika, by SIL, drawn for new readers. It has every Yoruba, Igbo and Hausa letter and the
   naira sign; many fonts do not. Used unchanged, under the SIL Open Font License.
 
@@ -51,6 +51,9 @@ python tools/build_directory.py raw data/directory.json ../civic-library/data/co
 
 The finder sends nothing. A question to the assistant goes to the visitor's AI provider: Gemini through
 Civic Library's Worker by default, or the visitor's own. The assistant is told not to ask for names.
+
+Someone facing abuse may share a phone. So that choice never goes in the address or the page title, and
+`js/quick-exit.js` shows a "Leave now" button and says what the phone still keeps.
 
 ## Build, serve, check
 

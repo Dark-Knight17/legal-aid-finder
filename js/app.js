@@ -1,6 +1,7 @@
 // The directory's page: choose a state and a problem, and see who to call first. It uses the
 // same Directory methods as the assistant (site-actions.js), so both give the same answers.
 import { Directory } from "./directory.js";
+import { QuickExit } from "./quick-exit.js";
 
 /**
  * Make an element.
@@ -108,10 +109,11 @@ export class App {
   }
 
   /**
-   * Put the choices in the address, so the page can be shared, saved and reloaded.
+   * Put the choices in the address, so the page can be shared, saved and reloaded. Never for abuse:
+   * the address can stay in the browser's history, where someone else may see it.
    */
   remember() {
-    history.replaceState(null, "", this.state.value
+    history.replaceState(null, "", this.state.value && this.problem !== "violence"
       ? Directory.link(this.state.value, this.problem)
       : location.pathname + location.search);
   }
@@ -148,6 +150,10 @@ export class App {
       for (const input of document.querySelectorAll("#problems input")) {
         input.checked = input.value === problem;
       }
+      if (this.problem === "violence") {
+        // An old link can still name it. Take it out of the address.
+        this.remember();
+      }
       this.show();
       this.goToResults();
     } else if (!this.results.querySelector("h2")) {
@@ -166,7 +172,8 @@ export class App {
     this.clear.hidden = !this.state.value && !this.problem;
     this.results.classList.toggle("changed", changed);
     const heading = this.state.value ? `Who to call in ${App.place(this.state.value)}` : "Call now, from any state";
-    document.title = this.state.value ? `${heading} | Legal Aid Finder` : this.title;
+    document.title = this.state.value && this.problem !== "violence" ? `${heading} | Legal Aid Finder` : this.title;
+    QuickExit.set("finder", this.problem === "violence");
     if (changed) {
       this.said.textContent = heading;
     }
@@ -179,7 +186,7 @@ export class App {
       this.results.replaceChildren(
         make("h2", { textContent: heading }),
         make("p", { className: "sub", textContent: "Or choose your state to see the office nearest you." }),
-        ...[this.dangerNote()].filter(Boolean),
+        ...this.abuseNotes(),
         ...lines);
       return;
     }
@@ -189,7 +196,7 @@ export class App {
     this.results.replaceChildren(...[
       make("h2", { textContent: heading }),
       make("p", { className: "sub", textContent: what ? `For: ${what.label.toLowerCase()}` : "For any legal problem. Say what happened for a closer match." }),
-      this.dangerNote(),
+      ...this.abuseNotes(),
       this.helper(first, true),
       others.length ? make("h3", { className: "then", textContent: "They can help too" }) : null,
       ...others.map((helper) => this.helper(helper, false)),
@@ -198,14 +205,14 @@ export class App {
   }
 
   /**
-   * For abuse, say again to call 112 when in danger.
+   * For abuse, say again to call 112 when in danger, and warn about a phone that others check.
    *
-   * :return: The note, or null for any other problem.
+   * :return: The notes, or none for any other problem.
    */
-  dangerNote() {
+  abuseNotes() {
     return this.problem === "violence"
-      ? make("p", { className: "danger-note" }, "In danger now? ", make("a", { href: "tel:112", textContent: "Call 112" }), " first. It is free.")
-      : null;
+      ? [make("p", { className: "danger-note" }, "In danger now? ", make("a", { href: "tel:112", textContent: "Call 112" }), " first. It is free."), QuickExit.warning()]
+      : [];
   }
 
   /**
@@ -423,5 +430,6 @@ export class App {
 }
 
 if (typeof document !== "undefined") {
+  QuickExit.start();
   await App.start();
 }

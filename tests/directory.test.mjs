@@ -79,6 +79,11 @@ test("abuse at home is recognised in a visitor's words, but not a beating by the
   }
 });
 
+test("no address the site makes names abuse", () => {
+  assert.equal(directory.findHelp("Borno", "violence").page_link, "#borno");
+  assert.equal(directory.findHelp("Borno", "arrest").page_link, "#borno/arrest");
+});
+
 test("income is compared with the Act's limits, without deciding the case", () => {
   assert.match(directory.whoQualifies(70000).income_reading, /within the usual income limit/);
   assert.match(directory.whoQualifies(70001).income_reading, /exceptional circumstances/);
