@@ -166,7 +166,8 @@ main > .wrap { margin-top: 56px; }
 @media (max-width: 420px) {
   /* One line, so the bar that stays in view covers little. */
   .can-leave .danger .free { display: none; }
-  #leave { padding: 4px 12px; }
+  .can-leave .danger .wrap { flex-wrap: nowrap; gap: 0 2px; font-size: 1rem; }
+  #leave { flex: none; padding: 4px 10px; }
   .wrap { padding-left: 16px; padding-right: 16px; }
   .results { margin: 0 -16px; border-radius: 0; padding: 22px 16px; }
   .finder { padding-bottom: 0; }
