@@ -1,4 +1,5 @@
-// The rows under the chat that open: who sees the messages, the AI settings, and the agents' steps.
+// The rows under the chat that open: who sees the messages, and how the assistant works, which holds
+// the AI settings and the agents' steps.
 // Civic Library uses the same file.
 
 /**
@@ -17,8 +18,17 @@ export class AgentSteps {
     this.button.setAttribute("aria-controls", "agent-steps");
     this.button.addEventListener("click", this.toggle.bind(this));
     const rows = document.querySelector("#agent-app .small-print");
-    rows.append(this.button);
+    this.how = document.querySelector("#how-it-works");
+    this.how.append(this.button);
     this.update();
+    // A visitor who must add a key, or who followed a link to the steps, sees them at once.
+    this.how.open = this.open || this.app.hasAttribute("data-needs-key");
+    this.how.addEventListener("toggle", () => {
+      if (!this.how.open && this.open) {
+        // The steps belong to this row, so they close with it.
+        this.toggle();
+      }
+    });
     AgentSteps.fold("#ns-graph h3", "ns-nodes");
     AgentSteps.fold("#ns-log h3", "ns-rows");
     for (const row of rows.querySelectorAll("details")) {

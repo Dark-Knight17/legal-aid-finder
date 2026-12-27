@@ -305,7 +305,7 @@ main > .wrap { margin-top: 56px; }
 #agent-app .phone-unknown { background: var(--notice); }
 
 #agent-app .ns-settings { border: 0; background: none; }
-#agent-app .ns-settings > summary, .privacy > summary { font: 400 0.95rem/1.5 var(--sans); color: var(--muted); padding-top: 11px; padding-bottom: 11px; --arrow-top: 11px; }
+#agent-app .ns-settings > summary, .small-print > details > summary { font: 400 0.95rem/1.5 var(--sans); color: var(--muted); padding-top: 11px; padding-bottom: 11px; --arrow-top: 11px; }
 /* The runtime sets its forms in 11 to 13 pixels. */
 #agent-app .ns-settings-body { background: #fff; border: 1px solid var(--muted); border-radius: 8px; padding: 16px; font-size: 1rem; }
 #agent-app .ns-settings-body :is(label, span, div, p, summary, input, select, a), #agent-app .ns-widget :is(div, span, label, legend, input, select, textarea, button) { font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
@@ -321,18 +321,19 @@ main > .wrap { margin-top: 56px; }
 #agent-app:not([data-dev="true"]) .ns-anode { margin: 0; padding: 2px 0; border: 0; box-shadow: none; gap: 8px; }
 #agent-app:not([data-dev="true"]) .ns-anode.idle { opacity: 0.65; }
 #agent-app:not([data-dev="true"]) .ns-aname { font-size: 1rem; }
-/* The rows under the chat. One that is open takes the full width, and the last one opens what
-   comes right after them. */
+/* The rows under the chat. One that is open takes the full width. The agents' steps open right after them. */
 .small-print { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: flex-start; }
-.small-print > :is(:has([open]), .privacy[open]) { flex-basis: 100%; }
+.small-print > details[open] { flex-basis: 100%; }
 #agent-app :is(.steps, .fold) { position: relative; min-height: 44px; margin: 0; padding: 10px 0 10px 24px; border: 0; background: none; color: var(--muted); font: 400 0.95rem/1.5 var(--sans); text-align: left; }
 #agent-app .fold { color: var(--ink); font-size: 1rem; font-weight: 700; }
 #agent-app :is(.steps, .fold):hover { text-decoration: underline; }
 #agent-app :is(.steps, .fold)::before { content: ""; position: absolute; left: 6px; top: calc(50% - 6px); border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
 #agent-app :is(.steps, .fold)[aria-expanded="true"]::before { transform: rotate(90deg); }
 #agent-app [data-ns-slot="agents"] { margin: 4px 0 10px; }
-.privacy { font-size: 0.95rem; }
-.privacy p { margin: 0 0 8px; max-width: 68ch; }
+.small-print > details { font-size: 0.95rem; }
+#how-it-works[open] { padding-bottom: 8px; }
+#how-it-works > details, #how-it-works > .steps { margin-left: 14px !important; }
+.small-print > details > p { margin: 0 0 8px; max-width: 68ch; }
 #agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
 #agent-app .ns-header { flex-wrap: wrap; }
 #agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }

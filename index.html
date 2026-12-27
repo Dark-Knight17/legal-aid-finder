@@ -118,10 +118,15 @@
           <div class="small-print">
             <details class="privacy">
               <summary>Who sees my messages?</summary>
-              <p>They go to the AI provider in the settings below. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key, or use the finder above, which sends nothing.</p>
-              <p>Before you see an answer, this page checks it against the directory. If it names a number or street address we do not have, you get the directory's own details instead.</p>
+              <p>They go to an AI provider. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key under "How this assistant works", or use the finder above, which sends nothing.</p>
             </details>
-            <div data-ns-slot="settings"></div>
+            <details id="how-it-works">
+              <summary>How this assistant works</summary>
+              <p>An AI agent answers you. It looks up every office and number in this site's own directory. A second agent helps only with who qualifies for legal aid.</p>
+              <p>Before you see an answer, the page checks its numbers and street addresses against the directory. If one is not there, you get the directory's own details instead.</p>
+              <p>You can ask without touching anything here. If you like, choose another AI, or watch what the agents do.</p>
+              <details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+            </details>
           </div>
           <div id="agent-steps" data-ns-slot="agents"></div>
         </div>

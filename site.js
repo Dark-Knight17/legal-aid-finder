@@ -61,7 +61,7 @@ export class AssistantMount {
       status.classList.toggle("quiet", !needsKey);
       document.querySelector("#agent-app").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "Assistant needs your AI provider key. Add it below, under \"How this assistant works\"."
         : "Assistant ready.";
       if (!needsKey) {
         AssistantMount.greet();
