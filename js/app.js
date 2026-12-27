@@ -82,7 +82,6 @@ export class App {
     document.querySelector("#problems").append(...this.directory.problems.map(({ id, label }) => make("label", {},
       make("input", { type: "radio", name: "problem", value: id }), make("span", { textContent: label }))));
     this.drawCheck();
-    document.querySelector("#checked").textContent = `We compared every address and number with the provider's own official page on ${App.date(this.directory.checkedOn)}. We have not called them all, so call before you travel.`;
     const form = document.querySelector("#find-form");
     form.addEventListener("change", () => {
       this.remember();
