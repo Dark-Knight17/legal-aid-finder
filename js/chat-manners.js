@@ -115,8 +115,14 @@ export class ChatManners {
    * :return: The words, and whether asking again can help.
    */
   static trouble(message) {
+    if (/used all \d+ of its steps/i.test(message)) {
+      return { text: "This question took too many steps. Try a shorter one.", retry: false };
+    }
+    if (/deadline|time limit|timed? ?out/i.test(message)) {
+      return { text: "This question took too long to answer. Try a shorter one, or ask again.", retry: true };
+    }
     if (/allowance/i.test(message)) {
-      return { text: "Today's free AI answers are used up. They start again tomorrow, or you can add your own key in AI model settings.", retry: false };
+      return { text: "Today's free AI answers are used up. They start again tomorrow, or you can add your own key under \"How this assistant works\".", retry: false };
     }
     if (/lot of questions/i.test(message)) {
       return { text: "That was a lot of questions in one minute. Wait a minute, then ask again.", retry: true };
@@ -125,9 +131,12 @@ export class ChatManners {
       return { text: "The free AI is very busy, so it could not answer.", retry: true };
     }
     if (/\b(?:401|403)\b|api key/i.test(message)) {
-      return { text: "The AI provider did not accept the key. Check it in AI model settings.", retry: true };
+      return { text: "The AI provider did not accept the key. Check it under \"How this assistant works\".", retry: true };
     }
-    return { text: "The AI could not be reached, so there is no answer yet. Check your connection.", retry: true };
+    if (/reach|connect|network|fetch|cors|offline/i.test(message)) {
+      return { text: "The AI could not be reached, so there is no answer yet. Check your connection.", retry: true };
+    }
+    return { text: "Something went wrong, so there is no answer yet.", retry: true };
   }
 
   /**
