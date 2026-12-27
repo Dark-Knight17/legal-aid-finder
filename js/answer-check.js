@@ -203,7 +203,7 @@ export class AnswerCheck {
         const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];
         const [line] = helper.national_lines;
         const phones = [...new Set([...(office?.phones || []), ...line.phones])].slice(0, 3).join(" or ");
-        add("p", `${helper.provider}: ${phones}${line.hours ? ` (${line.phones[0]}: ${line.hours.toLowerCase()})` : ""}. ${office ? `${office.address}.` : helper.no_office_note} ${helper.who_can_use_it}`);
+        add("p", `${helper.provider}: ${phones}${line.hours ? ` (${phones === line.phones[0] ? "" : `${line.phones[0]}: `}${line.hours.replace(/^Open/, "open")})` : ""}. ${office ? `${office.address}.` : helper.no_office_note} ${helper.who_can_use_it}`);
       }
       add("p", "Call before you travel. This directory has no private lawyers.");
     } else {
