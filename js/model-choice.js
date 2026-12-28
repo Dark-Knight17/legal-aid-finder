@@ -2,8 +2,10 @@
 // models a key can use as a plain list, and says at once when the provider refuses the key.
 // Legal Aid Finder and Civic Library use the same file.
 
+import { loadTabByokSetup, saveTabByokSetup, selectByokProfile } from "../runtime/byok.js";
+
 /**
- * The list of AI models under the key box.
+ * The list of AI models under the key box, and the way back to this site's free AI.
  */
 export class ModelChoice {
   /**
@@ -42,12 +44,111 @@ export class ModelChoice {
     this.said = Object.assign(document.createElement("p"), { className: "model-said" });
     this.said.setAttribute("role", "status");
     keyLabel.after(this.label, this.said);
+    this.offerFree();
+    this.askBeforeDelete();
+    this.welcomeBack();
     this.list.addEventListener("change", this.choose.bind(this));
     this.key.addEventListener("input", this.later.bind(this, true));
     this.setup?.addEventListener("change", this.later.bind(this, false));
     this.model.addEventListener("input", (event) => event.isTrusted && this.match());
     // A key from an earlier visit: ask only when the settings are opened.
     this.key.closest("details")?.addEventListener("toggle", (event) => event.target.open && !this.asked && this.later(false));
+  }
+
+  /**
+   * What the page remembers in this tab while it reloads on the free AI.
+   */
+  static BACK_ITEM = "back-on-free-ai";
+
+  /**
+   * Go back to this site's free AI: this tab forgets the key, and the page reloads. Saved setups stay.
+   *
+   * :param question: A question to put back in the box after the reload.
+   */
+  static useFree(question = "") {
+    selectByokProfile("");
+    saveTabByokSetup(null);
+    try {
+      sessionStorage.setItem(ModelChoice.BACK_ITEM, JSON.stringify({ question }));
+    } catch {
+      // Without storage the page still goes back, but does not say so.
+    }
+    location.reload();
+  }
+
+  /**
+   * After going back to the free AI, say so, and put the question back in the box to send.
+   */
+  welcomeBack() {
+    let back = null;
+    try {
+      back = JSON.parse(sessionStorage.getItem(ModelChoice.BACK_ITEM));
+      sessionStorage.removeItem(ModelChoice.BACK_ITEM);
+    } catch {
+      return;
+    }
+    const chat = document.querySelector("#ns-msgs");
+    if (!back || !chat) {
+      return;
+    }
+    const said = Object.assign(document.createElement("p"), { className: "slow-note", textContent: `You are back on this site's free AI.${back.question ? " Your question is in the box. Press Send to ask it again." : ""}` });
+    said.setAttribute("role", "status");
+    chat.append(said);
+    if (back.question) {
+      const input = document.querySelector("#ns-input");
+      input.value = back.question;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+
+  /**
+   * While the visitor's own key is in use, show the way back at the top of the settings.
+   */
+  offerFree() {
+    const line = document.querySelector("#ns-in-use");
+    if (!line || !loadTabByokSetup().key) {
+      return;
+    }
+    const back = Object.assign(document.createElement("button"), { type: "button", id: "use-free", textContent: "Use this site's free AI" });
+    back.addEventListener("click", () => ModelChoice.useFree());
+    line.after(back);
+  }
+
+  /**
+   * Ask for a second press before a saved setup is deleted. Deleting the one in use also goes back
+   * to the free AI, because a visitor expects a deleted key to stop working.
+   */
+  askBeforeDelete() {
+    const remove = document.querySelector("#ns-delete-profile");
+    if (!remove) {
+      return;
+    }
+    const words = remove.textContent;
+    let timer;
+    let sure = false;
+    const calm = () => {
+      sure = false;
+      remove.textContent = words;
+    };
+    // On the parent, on the way down, so this runs before the runtime's own handler.
+    remove.parentElement.addEventListener("click", (event) => {
+      if (event.target !== remove) {
+        return;
+      }
+      clearTimeout(timer);
+      if (!sure) {
+        event.stopPropagation();
+        sure = true;
+        remove.textContent = "Press again to delete";
+        timer = setTimeout(calm, 6000);
+        return;
+      }
+      calm();
+      const inUse = loadTabByokSetup().key;
+      const deleted = this.key.value.trim();
+      // After the runtime has deleted it.
+      setTimeout(() => inUse && inUse === deleted && ModelChoice.useFree());
+    }, true);
   }
 
   /**

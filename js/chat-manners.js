@@ -2,6 +2,8 @@
 // it is slow, an answer that opens at its start, and a useful reply when the AI cannot answer.
 // Civic Library uses the same file.
 
+import { ModelChoice } from "./model-choice.js";
+
 /**
  * Watches the chat and tidies each turn.
  */
@@ -94,10 +96,15 @@ export class ChatManners {
     if (!asked.length || !bubble?.matches(".ns-msg.bot") || !bubble.textContent.startsWith("⚠️")) {
       return;
     }
-    const { text, retry } = ChatManners.trouble(bubble.textContent);
+    const { text, retry, provider, said, free } = ChatManners.trouble(bubble.textContent);
     bubble.classList.add("trouble");
     bubble.setAttribute("role", "status");
-    bubble.replaceChildren(Object.assign(document.createElement("p"), { textContent: text }), ...this.fallback(asked));
+    bubble.replaceChildren(Object.assign(document.createElement("p"), { textContent: text }));
+    if (free) {
+      const back = Object.assign(document.createElement("button"), { type: "button", textContent: "Use the free AI" });
+      back.addEventListener("click", () => ModelChoice.useFree(asked[0]));
+      bubble.append(back);
+    }
     if (retry) {
       const again = Object.assign(document.createElement("button"), { type: "button", textContent: "Ask again" });
       again.addEventListener("click", () => {
@@ -106,36 +113,56 @@ export class ChatManners {
       });
       bubble.append(again);
     }
+    if (said) {
+      const more = document.createElement("details");
+      more.append(Object.assign(document.createElement("summary"), { textContent: `What ${provider} said` }), Object.assign(document.createElement("p"), { textContent: said }));
+      bubble.append(more);
+    }
+    bubble.append(...this.fallback(asked));
   }
 
   /**
-   * Say what went wrong with the visitor's own AI provider, with the provider's own reason, because
-   * only that tells a mistyped key from a blocked key or a model the key cannot use.
+   * The providers' everyday names, by host.
+   */
+  static PROVIDERS = {
+    "generativelanguage.googleapis.com": "Google",
+    "api.groq.com": "Groq",
+    "openrouter.ai": "OpenRouter",
+    "api.openai.com": "OpenAI",
+    "api.anthropic.com": "Anthropic",
+    "api.otari.ai": "Otari",
+    "eu.api.otari.ai": "Otari",
+  };
+
+  /**
+   * Say what went wrong with the visitor's own AI provider. The provider's own words come apart from
+   * ours, for whoever wants them.
    *
    * :param message: The runtime's error message.
-   * :return: The words, and whether asking again can help. Null for this site's own free AI.
+   * :return: The words, whether asking again can help, the provider's name and its words, and
+   *   whether to offer this site's free AI. Null for this site's own free AI.
    */
   static ownProviderTrouble(message) {
-    const [, host, status, reason = ""] = message.match(/The AI provider at (\S+) .*?\(HTTP (\d+)\)\.(?:.*It said: "(.*)")?/s) || [];
+    const [, host, status, said = ""] = message.match(/The AI provider at (\S+) .*?\(HTTP (\d+)\)\.(?:.*It said: "(.*)")?/s) || [];
     if (!host || host.endsWith(".workers.dev")) {
       return null;
     }
     const code = Number(status);
-    const said = reason ? ` It said: "${reason}"` : "";
-    const where = "under \"How this assistant works\", in AI model settings";
+    const provider = ChatManners.PROVIDERS[host] || host;
+    const own = (text, retry) => ({ text: `${text} You can use this site's free AI instead. It needs no key.`, retry, provider, said, free: true });
     if (code === 429) {
-      return { text: `Your own AI provider, ${host}, says your key has reached its limit.${said} Wait a minute, or choose another model ${where}.`, retry: true };
+      return own(`Your ${provider} key has reached its limit for now. This is not a fault in your question.`, true);
     }
     if (code >= 500) {
-      return { text: `Your own AI provider, ${host}, is busy or unavailable. Try again in a moment.`, retry: true };
+      return own(`${provider} is busy or not working right now.`, true);
     }
-    if (code === 404 || (/\bmodel\b/i.test(reason) && !/\bkey\b/i.test(reason))) {
-      return { text: `Your own AI provider, ${host}, could not use the chosen model.${said} Choose another model ${where}.`, retry: true };
+    if (code === 404 || (/\bmodel\b/i.test(said) && !/\bkey\b/i.test(said))) {
+      return own(`Your ${provider} key cannot use the model you chose.`, false);
     }
-    if (code === 401 || code === 403 || /\bkey\b/i.test(reason)) {
-      return { text: `Your own AI provider, ${host}, did not accept your key.${said} Check the key ${where}.`, retry: true };
+    if (code === 401 || code === 403 || /\bkey\b/i.test(said)) {
+      return own(`${provider} did not accept your key.`, false);
     }
-    return { text: `Your own AI provider, ${host}, refused the question.${said}`, retry: true };
+    return own(`${provider} refused the question.`, true);
   }
 
   /**
