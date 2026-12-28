@@ -163,7 +163,14 @@
    "what": "A Lagos State office that gives free lawyers in criminal and civil cases, and settles disputes without court.",
    "who": "Lagos residents who are poor, vulnerable or cannot afford a lawyer.",
    "cost": "Free.",
-   "lines": [],
+   "lines": [
+    {
+     "label": "Toll-free call centre",
+     "phones": [
+      "08000027352"
+     ]
+    }
+   ],
    "email": "info@opdlagosstate.org",
    "website": "https://opdlagosstate.org/",
    "sources": [
@@ -183,8 +190,7 @@
     "money": "It handles recovery of debts.",
     "accident": "It handles compensation claims.",
     "other": "It reviews your case and, if it cannot take it, refers you to someone who can."
-   },
-   "line_note": "We called its toll-free lines on 28 December 2026 and they did not connect. Go to one of its offices, or write to info@opdlagosstate.org."
+   }
   },
   {
    "id": "consumer_commission",

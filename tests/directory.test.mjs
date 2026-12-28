@@ -91,14 +91,23 @@ test("a report by email names nobody when the problem is abuse", async () => {
 });
 
 test("a provider whose lines do not connect is never the first to call", () => {
-  for (const { id } of directory.problems) {
-    const { helpers } = directory.findHelp("Lagos", id);
-    assert.ok(Directory.canCall(helpers[0]), id);
-    const defender = helpers.find((h) => h.provider_id === "lagos_public_defender");
-    assert.ok(!defender || (defender === helpers.at(-1) && defender.line_note.includes("did not connect")), id);
+  assert.ok(directory.numbers.has("08000027352"), "the line that was answered is listed");
+  assert.ok(!directory.numbers.has("08000067352"), "the line that did not connect is not");
+  const provider = directory.provider("lagos_public_defender");
+  const { lines } = provider;
+  try {
+    Object.assign(provider, { lines: [], line_note: "Its lines did not connect." });
+    for (const { id } of directory.problems) {
+      const { helpers } = directory.findHelp("Lagos", id);
+      assert.ok(Directory.canCall(helpers[0]), id);
+      const defender = helpers.find((h) => h.provider_id === "lagos_public_defender");
+      assert.ok(!defender || (defender === helpers.at(-1) && defender.line_note), id);
+    }
+    assert.ok(directory.nationalLines()[0].lines.length);
+  } finally {
+    provider.lines = lines;
+    delete provider.line_note;
   }
-  assert.ok(directory.nationalLines()[0].lines.length);
-  assert.ok(!directory.numbers.has("08000067352"));
 });
 
 test("an X account is given only with its proof, and the hacked one is warned about", () => {
