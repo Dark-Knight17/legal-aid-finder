@@ -110,6 +110,19 @@ test("a provider whose lines do not connect is never the first to call", () => {
   }
 });
 
+test("a number that failed when called is given nowhere, and one that was answered is named", () => {
+  for (const phone of directory.calls.failed) {
+    assert.ok(!directory.numbers.has(phone), phone);
+  }
+  for (const phone of directory.calls.answered) {
+    assert.ok(directory.numbers.has(phone), phone);
+  }
+  assert.ok(directory.findHelp("Lagos", "arrest").helpers[0].answered_when_called.includes("0800 002 7352, on 28 December 2026"));
+  for (const { name } of directory.states) {
+    assert.ok(Directory.canCall(directory.findHelp(name).helpers.find((h) => h.provider_id === "human_rights_commission")), name);
+  }
+});
+
 test("an X account is given only with its proof, and the hacked one is warned about", () => {
   for (const { id, x } of directory.providers.filter((p) => p.x)) {
     assert.equal(x.url, `https://x.com/${x.handle}`, id);
@@ -134,8 +147,8 @@ test("every number is a whole Nigerian number", () => {
 });
 
 test("a number the assistant writes is linked only if the directory has it", () => {
-  const parts = PhoneLinks.parts("Call 0805 989 0539, +234 805 989 0539, 6472 or 0805 989 0538. You earn ₦60,000; Section 112.", directory.numbers).filter((p) => p.number);
-  assert.deepEqual(parts.map((p) => [p.number, p.known]), [["08059890539", true], ["08059890539", true], ["6472", true], ["08059890538", false]]);
+  const parts = PhoneLinks.parts("Call 0805 989 0539, +234 805 989 0539, 627 or 0805 989 0538. You earn ₦60,000; Section 112.", directory.numbers).filter((p) => p.number);
+  assert.deepEqual(parts.map((p) => [p.number, p.known]), [["08059890539", true], ["08059890539", true], ["627", true], ["08059890538", false]]);
   const text = "Lines: 0800 006 7352 / 0800 002 7352.";
   assert.equal(PhoneLinks.parts(text, directory.numbers).map((p) => p.text).join(""), text);
 });

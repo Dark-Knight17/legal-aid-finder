@@ -259,14 +259,18 @@ export class App {
     const shown = office || helper.offices[0];
     const place = shown?.name === "State office" ? `${shown.town} office` : shown?.name;
     const lineOf = (phone) => provider.lines.find((line) => line.phones.includes(phone)) || {};
-    const spare = more.find((p) => national.includes(p));
+    // The next number to try: one that someone answered when it was called, or else a national line.
+    const everywhere = [...more, ...helper.offices.flatMap((o) => o.phones.map((p) => p.replace(/ /g, "")))];
+    const spare = everywhere.find((p) => p !== number && this.directory.answered(p)) || more.find((p) => national.includes(p));
+    const spareOffice = national.includes(spare) ? null : helper.offices.find((o) => o.phones.some((p) => p.replace(/ /g, "") === spare));
     return make("article", { className: first ? "helper first" : "helper" },
       first ? make("p", { className: "call-first", textContent: "Call first" }) : null,
       make(first ? "h3" : "h4", { textContent: provider.name }),
       make("p", { textContent: helper.why }),
       number ? App.call(number, place ? `${provider.short}, ${place}` : provider.short) : make("p", { className: "note", textContent: provider.line_note }),
       App.hours(lineOf(number)),
-      spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "", lineOf(spare).hours ? ` (${lineOf(spare).hours})` : "") : null,
+      number && this.directory.answered(number) ? make("p", { className: "spare", textContent: `Someone answered this number when we called it on ${this.directory.calledOn}.` }) : null,
+      spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "", spareOffice ? `, the ${spareOffice.name === "State office" ? `${spareOffice.town} office` : spareOffice.name}` : "", lineOf(spare).hours ? ` (${lineOf(spare).hours})` : "", this.directory.answered(spare) ? ". Someone answered it when we called." : "") : null,
       App.onX(provider),
       shown?.note || helper.no_office_note ? make("p", { className: "note", textContent: shown?.note || helper.no_office_note }) : null,
       shown && make("p", { className: "address" }, make("strong", { textContent: `${place}: ` }), `${shown.address}. `, App.map(provider, shown)),

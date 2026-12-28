@@ -50,6 +50,83 @@
    "label": "Something else, or not sure"
   }
  ],
+ "eligibility": {
+  "minimum_wage": 70000,
+  "minimum_wage_note": "The national minimum wage is ₦70,000 a month, set by the National Minimum Wage (Amendment) Act 2024. It is due for review in 2027.",
+  "minimum_wage_source": "https://placng.org/i/wp-content/uploads/2024/07/National-Minimum-Wage-Amendment-Bill-2024.pdf",
+  "act_source": "https://lawpadi.com/wp-content/uploads/2015/08/Legal-Aid-Act-2011.pdf",
+  "rules": [
+   {
+    "cite": "Legal Aid Act 2011, section 10(1)",
+    "text": "The Council gives legal aid only to a person whose income is not above the national minimum wage."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 10(2)",
+    "text": "Its Board may still help someone who earns more, in exceptional circumstances."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 10(3)",
+    "text": "Its Board may help someone who earns more than ten times the minimum wage if they contribute to the cost."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 11",
+    "text": "The Council looks at income and property, and takes off certain commitments."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 8(6)",
+    "text": "You must also show reasonable grounds for your case."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 19(2)",
+    "text": "From the moment of arrest, the police must tell a person they are entitled to a lawyer and, if they cannot afford one and want one, notify the Council."
+   },
+   {
+    "cite": "Legal Aid Act 2011, section 21",
+    "text": "Give true information. Knowingly making a false statement to get legal aid is an offence."
+   }
+  ],
+  "crimes": [
+   "murder",
+   "manslaughter",
+   "grievous hurt or wounding",
+   "assault causing bodily harm",
+   "common assault",
+   "affray",
+   "stealing",
+   "rape",
+   "armed robbery",
+   "helping, attempting or conspiring to commit any of these"
+  ],
+  "civil_claims": [
+   "accident claims, including employees' compensation",
+   "breach of the fundamental rights in Chapter IV of the Constitution",
+   "claims arising from a crime against someone who qualifies for legal aid"
+  ],
+  "list_source": "Legal Aid Act 2011, Second Schedule"
+ },
+ "calls": {
+  "on": "2026-12-28",
+  "answered": [
+   "08000027352",
+   "08035464273",
+   "07034502926",
+   "08036443090",
+   "08060774766",
+   "08032833051",
+   "08036747115",
+   "08033094558"
+  ],
+  "failed": [
+   "6472",
+   "08006472428",
+   "07059056923",
+   "09039506089",
+   "08025743195",
+   "08147170732",
+   "08000067352",
+   "07030000203"
+  ]
+ },
  "providers": [
   {
    "id": "legal_aid_council",
@@ -153,7 +230,8 @@
     "rights_violation": "This is its main work. You can complain by phone, by email, online or at any office.",
     "violence": "It has a department for the rights of women and children."
    },
-   "x_warning": "Do not use its X account, @NhrcNigeria. The Commission said in September 2026 that it was hacked, and on 28 December 2026 it still showed the hackers' posts."
+   "x_warning": "Do not use its X account, @NhrcNigeria. The Commission said in September 2026 that it was hacked, and on 28 December 2026 it still showed the hackers' posts.",
+   "line_note": "We called its toll-free lines on 28 December 2026 and they did not connect. Call the office in your state, or write to info@nhrc.gov.ng."
   },
   {
    "id": "lagos_public_defender",
@@ -328,59 +406,5 @@
     "how_checked": "Linked from its own website. It has no tick on X, so we read its recent posts on 28 December 2026: they were about its own work."
    }
   }
- ],
- "eligibility": {
-  "minimum_wage": 70000,
-  "minimum_wage_note": "The national minimum wage is ₦70,000 a month, set by the National Minimum Wage (Amendment) Act 2024. It is due for review in 2027.",
-  "minimum_wage_source": "https://placng.org/i/wp-content/uploads/2024/07/National-Minimum-Wage-Amendment-Bill-2024.pdf",
-  "act_source": "https://lawpadi.com/wp-content/uploads/2015/08/Legal-Aid-Act-2011.pdf",
-  "rules": [
-   {
-    "cite": "Legal Aid Act 2011, section 10(1)",
-    "text": "The Council gives legal aid only to a person whose income is not above the national minimum wage."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 10(2)",
-    "text": "Its Board may still help someone who earns more, in exceptional circumstances."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 10(3)",
-    "text": "Its Board may help someone who earns more than ten times the minimum wage if they contribute to the cost."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 11",
-    "text": "The Council looks at income and property, and takes off certain commitments."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 8(6)",
-    "text": "You must also show reasonable grounds for your case."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 19(2)",
-    "text": "From the moment of arrest, the police must tell a person they are entitled to a lawyer and, if they cannot afford one and want one, notify the Council."
-   },
-   {
-    "cite": "Legal Aid Act 2011, section 21",
-    "text": "Give true information. Knowingly making a false statement to get legal aid is an offence."
-   }
-  ],
-  "crimes": [
-   "murder",
-   "manslaughter",
-   "grievous hurt or wounding",
-   "assault causing bodily harm",
-   "common assault",
-   "affray",
-   "stealing",
-   "rape",
-   "armed robbery",
-   "helping, attempting or conspiring to commit any of these"
-  ],
-  "civil_claims": [
-   "accident claims, including employees' compensation",
-   "breach of the fundamental rights in Chapter IV of the Constitution",
-   "claims arising from a crime against someone who qualifies for legal aid"
-  ],
-  "list_source": "Legal Aid Act 2011, Second Schedule"
- }
+ ]
 }

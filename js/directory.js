@@ -65,8 +65,11 @@ export class Directory {
   constructor(directory, providers) {
     this.checkedOn = directory.checked_on;
     this.states = directory.states;
-    this.offices = directory.offices;
-    this.providers = providers.providers;
+    this.calls = providers.calls;
+    // A number that did not connect when it was called is not given to anyone.
+    const working = (item) => ({ ...item, phones: item.phones.filter((phone) => !this.calls.failed.includes(phone)) });
+    this.offices = directory.offices.map(working);
+    this.providers = providers.providers.map((p) => ({ ...p, lines: p.lines.map(working).filter((line) => line.phones.length) }));
     this.problems = providers.problems;
     this.emergency = providers.emergency;
     this.eligibility = providers.eligibility;
@@ -165,6 +168,16 @@ export class Directory {
       office.phones.forEach((phone) => numbers.add(phone));
     }
     return numbers;
+  }
+
+  /**
+   * Whether someone answered a number when it was called.
+   *
+   * :param phone: The number, with or without spaces.
+   * :return: True when someone did.
+   */
+  answered(phone) {
+    return this.calls.answered.includes(phone.replace(/ /g, ""));
   }
 
   /**
@@ -270,6 +283,7 @@ export class Directory {
           }
           return office;
         }),
+        ...Directory.whoAnswered(this, provider, offices),
         ...(provider.line_note ? { line_note: provider.line_note } : {}),
         ...(provider.x ? { x: `@${provider.x.handle}`, x_note: Directory.X_NOTE } : {}),
         ...(provider.x_warning ? { x_warning: provider.x_warning } : {}),
@@ -289,6 +303,28 @@ export class Directory {
       checked_on: this.checkedOn,
       page_link: Directory.link(state, kind?.id || ""),
     };
+  }
+
+  /**
+   * The provider's numbers that someone answered, for a result.
+   *
+   * :param directory: The directory.
+   * :param provider: The provider.
+   * :param offices: Its offices in the result.
+   * :return: {answered_when_called: [...]}, or {} when none was answered.
+   */
+  static whoAnswered(directory, provider, offices) {
+    const phones = [...provider.lines, ...offices].flatMap((item) => item.phones).filter((phone) => directory.answered(phone));
+    return phones.length ? { answered_when_called: [...new Set(phones)].map((phone) => `${Directory.spaced(phone)}, on ${directory.calledOn}`) } : {};
+  }
+
+  /**
+   * The day the numbers were called, such as "28 December 2026".
+   *
+   * :return: The date in words.
+   */
+  get calledOn() {
+    return new Date(`${this.calls.on}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   }
 
   /**
