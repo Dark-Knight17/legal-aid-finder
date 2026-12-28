@@ -331,6 +331,8 @@ main > .wrap { margin-top: 56px; }
 #agent-app :is(.steps, .fold)[aria-expanded="true"]::before { transform: rotate(90deg); }
 #agent-app [data-ns-slot="agents"] { margin: 4px 0 10px; }
 .small-print > details { font-size: 0.95rem; }
+.model-said { margin: 0; }
+#agent-app .model-said:empty { display: none; }
 #how-it-works[open] { padding-bottom: 8px; }
 #how-it-works > details, #how-it-works > .steps { margin-left: 14px !important; }
 .small-print > details > p { margin: 0 0 8px; max-width: 68ch; }

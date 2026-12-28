@@ -148,8 +148,8 @@ export class ChatManners {
     if (/used all \d+ of its steps/i.test(message)) {
       return { text: "This question took too many steps. Try a shorter one.", retry: false };
     }
-    if (/deadline|time limit|timed? ?out/i.test(message)) {
-      return { text: "This question took too long to answer. Try a shorter one, or ask again.", retry: true };
+    if (/did not finish within|deadline|time limit|timed? ?out/i.test(message)) {
+      return { text: "This question took too long, so it was stopped. Ask again. If you use your own AI key, choose a faster model under \"How this assistant works\".", retry: true };
     }
     const own = ChatManners.ownProviderTrouble(message);
     if (own) {
