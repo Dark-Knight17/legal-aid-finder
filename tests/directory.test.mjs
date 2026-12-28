@@ -104,7 +104,7 @@ test("a provider whose lines do not connect is never the first to call", () => {
 test("an X account is given only with its proof, and the hacked one is warned about", () => {
   for (const { id, x } of directory.providers.filter((p) => p.x)) {
     assert.equal(x.url, `https://x.com/${x.handle}`, id);
-    assert.match(x.how_checked, /own website.*tick/, id);
+    assert.match(x.how_checked, /own website.*(?:has X's tick|read its recent posts)/, id);
   }
   const rights = directory.findHelp("Kano", "rights_violation").helpers[0];
   assert.equal(rights.x, undefined);
