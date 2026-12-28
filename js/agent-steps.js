@@ -29,6 +29,12 @@ export class AgentSteps {
         this.toggle();
       }
     });
+    // When the runtime opens the settings, to ask for a key or a model, the row around them opens too.
+    this.how.querySelector("details")?.addEventListener("toggle", (event) => {
+      if (event.target.open) {
+        this.how.open = true;
+      }
+    });
     AgentSteps.fold("#ns-graph h3", "ns-nodes");
     AgentSteps.fold("#ns-log h3", "ns-rows");
     for (const row of rows.querySelectorAll("details")) {

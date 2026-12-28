@@ -109,6 +109,36 @@ export class ChatManners {
   }
 
   /**
+   * Say what went wrong with the visitor's own AI provider, with the provider's own reason, because
+   * only that tells a mistyped key from a blocked key or a model the key cannot use.
+   *
+   * :param message: The runtime's error message.
+   * :return: The words, and whether asking again can help. Null for this site's own free AI.
+   */
+  static ownProviderTrouble(message) {
+    const [, host, status, reason = ""] = message.match(/The AI provider at (\S+) .*?\(HTTP (\d+)\)\.(?:.*It said: "(.*)")?/s) || [];
+    if (!host || host.endsWith(".workers.dev")) {
+      return null;
+    }
+    const code = Number(status);
+    const said = reason ? ` It said: "${reason}"` : "";
+    const where = "under \"How this assistant works\", in AI model settings";
+    if (code === 429) {
+      return { text: `Your own AI provider, ${host}, says your key has reached its limit.${said} Wait a minute, or choose another model ${where}.`, retry: true };
+    }
+    if (code >= 500) {
+      return { text: `Your own AI provider, ${host}, is busy or unavailable. Try again in a moment.`, retry: true };
+    }
+    if (code === 404 || (/\bmodel\b/i.test(reason) && !/\bkey\b/i.test(reason))) {
+      return { text: `Your own AI provider, ${host}, could not use the chosen model.${said} Choose another model ${where}.`, retry: true };
+    }
+    if (code === 401 || code === 403 || /\bkey\b/i.test(reason)) {
+      return { text: `Your own AI provider, ${host}, did not accept your key.${said} Check the key ${where}.`, retry: true };
+    }
+    return { text: `Your own AI provider, ${host}, refused the question.${said}`, retry: true };
+  }
+
+  /**
    * Say in plain words what went wrong.
    *
    * :param message: The runtime's error message.
@@ -120,6 +150,10 @@ export class ChatManners {
     }
     if (/deadline|time limit|timed? ?out/i.test(message)) {
       return { text: "This question took too long to answer. Try a shorter one, or ask again.", retry: true };
+    }
+    const own = ChatManners.ownProviderTrouble(message);
+    if (own) {
+      return own;
     }
     if (/allowance/i.test(message)) {
       return { text: "Today's free AI answers are used up. They start again tomorrow, or you can add your own key under \"How this assistant works\".", retry: false };
