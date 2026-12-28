@@ -152,7 +152,8 @@
     "arrest": "It takes complaints when someone is held unlawfully or mistreated. It investigates; it does not act as your defence lawyer.",
     "rights_violation": "This is its main work. You can complain by phone, by email, online or at any office.",
     "violence": "It has a department for the rights of women and children."
-   }
+   },
+   "x_warning": "Do not use its X account, @NhrcNigeria. The Commission said in September 2026 that it was hacked, and on 28 December 2026 it still showed the hackers' posts."
   },
   {
    "id": "lagos_public_defender",
@@ -162,15 +163,7 @@
    "what": "A Lagos State office that gives free lawyers in criminal and civil cases, and settles disputes without court.",
    "who": "Lagos residents who are poor, vulnerable or cannot afford a lawyer.",
    "cost": "Free.",
-   "lines": [
-    {
-     "label": "Toll-free call centre",
-     "phones": [
-      "08000067352",
-      "08000027352"
-     ]
-    }
-   ],
+   "lines": [],
    "email": "info@opdlagosstate.org",
    "website": "https://opdlagosstate.org/",
    "sources": [
@@ -190,7 +183,8 @@
     "money": "It handles recovery of debts.",
     "accident": "It handles compensation claims.",
     "other": "It reviews your case and, if it cannot take it, refers you to someone who can."
-   }
+   },
+   "line_note": "We called its toll-free lines on 28 December 2026 and they did not connect. Go to one of its offices, or write to info@opdlagosstate.org."
   },
   {
    "id": "consumer_commission",
@@ -224,6 +218,11 @@
    ],
    "helps_with": {
     "consumer": "This is its main work. It asks the company to respond to your complaint, and says most take 1 to 45 days. It does not handle criminal matters."
+   },
+   "x": {
+    "handle": "fccpcnigeria",
+    "url": "https://x.com/fccpcnigeria",
+    "how_checked": "Linked from its own website and has X's tick, checked 28 December 2026."
    }
   },
   {
@@ -272,6 +271,11 @@
    ],
    "helps_with": {
     "violence": "This is its main work. It can arrange a safe place to stay, medical care, counselling and a lawyer, and it takes reports without your name."
+   },
+   "x": {
+    "handle": "Lagosdsva",
+    "url": "https://x.com/Lagosdsva",
+    "how_checked": "Linked from its own website and has X's tick, checked 28 December 2026."
    }
   },
   {
@@ -290,12 +294,6 @@
       "627"
      ],
      "hours": "Open day and night, every day"
-    },
-    {
-     "label": "Headquarters",
-     "phones": [
-      "07030000203"
-     ]
     }
    ],
    "email": "info@naptip.gov.ng",

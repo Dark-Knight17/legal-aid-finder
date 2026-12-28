@@ -202,13 +202,16 @@ export class AnswerCheck {
       for (const helper of found.helpers) {
         const office = helper.offices.find((o) => o.phones.length) || helper.offices[0];
         const [line] = helper.national_lines;
-        const phones = [...new Set([...(office?.phones || []), ...line.phones])].slice(0, 3).join(" or ");
-        add("p", `${helper.provider}: ${phones}${line.hours ? ` (${phones === line.phones[0] ? "" : `${line.phones[0]}: `}${line.hours.replace(/^Open/, "open")})` : ""}. ${office ? `${office.address}.` : helper.no_office_note} ${helper.who_can_use_it}`);
+        if (!Directory.canCall(helper)) {
+          continue;
+        }
+        const phones = [...new Set([...(office?.phones || []), ...(line?.phones || [])])].slice(0, 3).join(" or ");
+        add("p", `${helper.provider}: ${phones}${line?.hours ? ` (${phones === line.phones[0] ? "" : `${line.phones[0]}: `}${line.hours.replace(/^Open/, "open")})` : ""}. ${office ? `${office.address}.` : helper.no_office_note} ${helper.who_can_use_it}`);
       }
       add("p", "Call before you travel. This directory has no private lawyers.");
     } else {
       add("strong", "Lines you can call from any state");
-      for (const provider of this.directory.nationalLines(problem)) {
+      for (const provider of this.directory.nationalLines(problem).filter((p) => p.lines.length)) {
         add("p", `${Directory.nameWithPlace(provider)}: ${provider.lines[0].phones.map(Directory.spaced).join(" or ")}. ${provider.who}`);
       }
       add("p", "Tell me your state for the nearest office, or choose it at the top of the page.");

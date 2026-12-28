@@ -263,11 +263,22 @@ export class Directory {
         cost: provider.cost,
         national_lines: provider.lines.map((line) => ({ ...line, phones: line.phones.map(Directory.spaced) })),
         apply_online: provider.apply_online,
-        offices: sorted.map((o) => Directory.officeResult(o)),
+        offices: sorted.map((o) => {
+          const office = Directory.officeResult(o);
+          if (office.no_number && provider.line_note) {
+            office.no_number = provider.line_note;
+          }
+          return office;
+        }),
+        ...(provider.line_note ? { line_note: provider.line_note } : {}),
+        ...(provider.x ? { x: `@${provider.x.handle}`, x_note: Directory.X_NOTE } : {}),
+        ...(provider.x_warning ? { x_warning: provider.x_warning } : {}),
         ...(offices.length ? {} : { no_office_note: provider.no_office_note }),
         ...(provider.checked_on ? { checked_on: provider.checked_on } : {}),
       });
     }
+    // A provider whose lines do not connect comes last: whoever is called first must be able to answer.
+    helpers.sort((a, b) => Directory.canCall(b) - Directory.canCall(a));
     return {
       ok: true,
       state: state === "FCT" ? "FCT (Abuja)" : state,
@@ -281,13 +292,29 @@ export class Directory {
   }
 
   /**
+   * What to say wherever an X account is given: a post is public, and stays.
+   */
+  static X_NOTE = "Posts on X are public. Do not post names or private details there: ask the agency to message you.";
+
+  /**
+   * Whether one of a helper's numbers can be called.
+   *
+   * :param helper: One helper from find_legal_help.
+   * :return: True when it has a line or an office number.
+   */
+  static canCall(helper) {
+    return helper.national_lines.length > 0 || helper.offices.some((o) => o.phones.length > 0);
+  }
+
+  /**
    * The providers to show before a state is known.
    *
    * :param problem: A problem id, or "" for any problem.
    * :return: The providers that take it, best first. For any problem, all of them.
    */
   nationalLines(problem = "") {
-    return problem ? ORDER[problem].map((id) => this.provider(id)) : this.providers;
+    const all = problem ? ORDER[problem].map((id) => this.provider(id)) : this.providers;
+    return [...all].sort((a, b) => Boolean(b.lines.length) - Boolean(a.lines.length));
   }
 
   /**
@@ -349,11 +376,12 @@ export class Directory {
     if (!provider) {
       return { ok: false, reason: `No provider "${id}". Use one of: ${this.providers.map((p) => p.id).join(", ")}.` };
     }
-    const { helps_with: helps, short, lines, no_office_note: _, ...rest } = provider;
+    const { helps_with: helps, short, lines, no_office_note: _, x, ...rest } = provider;
     return {
       ok: true,
       ...rest,
       lines: lines.map((line) => ({ ...line, phones: line.phones.map(Directory.spaced) })),
+      ...(x ? { x: `@${x.handle}`, x_note: Directory.X_NOTE } : {}),
       helps_with: this.problems.filter((p) => helps[p.id]).map((p) => ({ problem: p.label, how: helps[p.id] })),
       offices: `${this.offices.filter((o) => o.provider === id).length} offices. Use find_legal_help with a state for their addresses and numbers.`,
       checked_on: provider.checked_on || this.checkedOn,
@@ -405,10 +433,10 @@ export class Directory {
       is: "An independent directory of free legal help in Nigeria. It is not run by the government or by any provider it lists.",
       holds: this.providers.map((p) => `${p.name}: ${this.offices.filter((o) => o.provider === p.id).length} offices. ${p.covers}.`),
       checked_on: this.checkedOn,
-      how_checked: "Every address and number was compared with the provider's own official page on that date, or on the date shown with the provider. We have not called every number.",
+      how_checked: "Every address and number was compared with the provider's own official page on that date, or on the date shown with the provider. We have begun calling the numbers, and have not called every one.",
       does_not_hold: ["Private lawyers and their fees", "Charities and non-governmental groups, until their details can be checked", "Court or police station addresses", "Legal advice about a person's own case"],
       emergency: this.emergency.text,
-      national_lines: this.providers.map((p) => `${p.name}: ${p.lines[0].phones.map(Directory.spaced).join(" or ")}`),
+      national_lines: this.providers.map((p) => `${p.name}: ${p.lines[0]?.phones.map(Directory.spaced).join(" or ") || p.line_note}`),
       for_offices: "This result has no office addresses. To name an office, call find_legal_help with the state first.",
       about_the_law: "For what the Constitution says about a right, see Civic Library: https://civic-library.pages.dev/",
     };

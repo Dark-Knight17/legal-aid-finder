@@ -26,7 +26,7 @@ test("every problem finds help everywhere, always with a number to call", () => 
       const found = directory.findHelp(name, problem);
       assert.ok(found.ok && found.helpers.length, `${name} ${problem}`);
       for (const helper of found.helpers) {
-        assert.ok(helper.why && helper.national_lines[0].phones.length, `${name} ${problem} ${helper.provider}`);
+        assert.ok(helper.why && (Directory.canCall(helper) || helper.line_note), `${name} ${problem} ${helper.provider}`);
         for (const office of helper.offices) {
           assert.ok(office.phones.length || office.no_number);
         }
@@ -88,6 +88,27 @@ test("a report by email names nobody when the problem is abuse", async () => {
   const { App } = await import("../js/app.js");
   assert.match(decodeURIComponent(App.reportAddress("a@b.c", "NAPTIP", "Kano", "arrest")), /NAPTIP, Kano/);
   assert.doesNotMatch(decodeURIComponent(App.reportAddress("a@b.c", "NAPTIP", "Kano", "violence")), /NAPTIP|Kano|viol|abuse/i);
+});
+
+test("a provider whose lines do not connect is never the first to call", () => {
+  for (const { id } of directory.problems) {
+    const { helpers } = directory.findHelp("Lagos", id);
+    assert.ok(Directory.canCall(helpers[0]), id);
+    const defender = helpers.find((h) => h.provider_id === "lagos_public_defender");
+    assert.ok(!defender || (defender === helpers.at(-1) && defender.line_note.includes("did not connect")), id);
+  }
+  assert.ok(directory.nationalLines()[0].lines.length);
+  assert.ok(!directory.numbers.has("08000067352"));
+});
+
+test("an X account is given only with its proof, and the hacked one is warned about", () => {
+  for (const { id, x } of directory.providers.filter((p) => p.x)) {
+    assert.equal(x.url, `https://x.com/${x.handle}`, id);
+    assert.match(x.how_checked, /own website.*tick/, id);
+  }
+  const rights = directory.findHelp("Kano", "rights_violation").helpers[0];
+  assert.equal(rights.x, undefined);
+  assert.match(rights.x_warning, /hacked/);
 });
 
 test("income is compared with the Act's limits, without deciding the case", () => {

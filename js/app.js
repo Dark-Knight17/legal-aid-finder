@@ -181,8 +181,8 @@ export class App {
       const lines = this.directory.nationalLines(this.problem).map((p) => make("div", { className: "helper" },
         make("h3", { textContent: Directory.nameWithPlace(p) }),
         make("p", { textContent: this.problem ? p.helps_with[this.problem] : p.what }),
-        App.call(p.lines[0].phones[0], p.short),
-        App.hours(p.lines[0])));
+        ...(p.lines.length ? [App.call(p.lines[0].phones[0], p.short), App.hours(p.lines[0])] : [make("p", { className: "note", textContent: p.line_note })]),
+        App.onX(p)));
       this.results.replaceChildren(
         make("h2", { textContent: heading }),
         make("p", { className: "sub", textContent: "Or choose your state to see the office nearest you." }),
@@ -233,6 +233,18 @@ export class App {
   }
 
   /**
+   * Where to write on X when nobody answers, for an account that the provider's own website links to.
+   *
+   * :param provider: The provider.
+   * :return: The line, or "" when it has no such account.
+   */
+  static onX(provider) {
+    return provider.x
+      ? make("p", { className: "spare" }, "Nobody answers? Write to it on X: ", make("a", { href: provider.x.url, target: "_blank", rel: "noopener noreferrer", textContent: `@${provider.x.handle}` }), `. ${Directory.X_NOTE}`)
+      : "";
+  }
+
+  /**
    * One provider: who it is, the number to call first, and the rest folded away.
    *
    * :param helper: One helper from findHelp().
@@ -252,9 +264,10 @@ export class App {
       first ? make("p", { className: "call-first", textContent: "Call first" }) : null,
       make(first ? "h3" : "h4", { textContent: provider.name }),
       make("p", { textContent: helper.why }),
-      App.call(number, place ? `${provider.short}, ${place}` : provider.short),
+      number ? App.call(number, place ? `${provider.short}, ${place}` : provider.short) : make("p", { className: "note", textContent: provider.line_note }),
       App.hours(lineOf(number)),
       spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "", lineOf(spare).hours ? ` (${lineOf(spare).hours})` : "") : null,
+      App.onX(provider),
       shown?.note || helper.no_office_note ? make("p", { className: "note", textContent: shown?.note || helper.no_office_note }) : null,
       shown && make("p", { className: "address" }, make("strong", { textContent: `${place}: ` }), `${shown.address}. `, App.map(provider, shown)),
       make("p", { className: "terms" }, make("strong", { textContent: "Who can use it: " }), provider.who),
@@ -276,12 +289,13 @@ export class App {
       make("p", {}, `${office.address}. `, App.map(provider, office)),
       office.phones.length
         ? make("p", {}, ...App.joined(office.phones.map((p) => App.phoneLink(p.replace(/ /g, "")))))
-        : make("p", { className: "muted", textContent: "No number listed here. Use the national line." }))));
+        : make("p", { className: "muted", textContent: provider.lines.length ? "No number listed here. Use the national line." : "No working number listed here." }))));
     const lines = provider.lines.map((line) => make("p", {}, make("strong", { textContent: `${line.label}: ` }), ...App.joined(line.phones.map((p) => App.phoneLink(p))), line.hours ? ` (${line.hours})` : ""));
     const link = (href, text) => make("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text });
     return make("details", {},
       make("summary", { textContent: count > 1 ? `${count} offices, all numbers and email` : "All numbers and email" }),
       ...lines,
+      provider.x_warning ? make("p", { textContent: provider.x_warning }) : null,
       make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${email}`, textContent: email })),
       provider.apply_online ? make("p", {}, link(provider.apply_online, provider.id === "legal_aid_council" ? "Apply online" : "Complain online")) : null,
       count > 1 ? list : null,
@@ -385,9 +399,9 @@ export class App {
    * :return: The button and its message.
    */
   shareButton(found) {
-    const text = [`Free legal help in ${App.place(found.state)}`, ...found.helpers.map((h) => {
+    const text = [`Free legal help in ${App.place(found.state)}`, ...found.helpers.filter(Directory.canCall).map((h) => {
       const office = h.offices.find((o) => o.phones.length);
-      return `${h.provider}: ${[...new Set([...(office?.phones || []), h.national_lines[0].phones[0]].map((p) => Directory.spaced(p.replace(/ /g, ""))))].slice(0, 2).join(" or ")}`;
+      return `${h.provider}: ${[...new Set([...(office?.phones || []), h.national_lines[0]?.phones[0]].filter(Boolean).map((p) => Directory.spaced(p.replace(/ /g, ""))))].slice(0, 2).join(" or ")}`;
     }), location.href].join("\n");
     const said = make("span", { className: "said" });
     said.setAttribute("role", "status");
