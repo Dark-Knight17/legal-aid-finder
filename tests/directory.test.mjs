@@ -84,6 +84,12 @@ test("no address the site makes names abuse", () => {
   assert.equal(directory.findHelp("Borno", "arrest").page_link, "#borno/arrest");
 });
 
+test("a report by email names nobody when the problem is abuse", async () => {
+  const { App } = await import("../js/app.js");
+  assert.match(decodeURIComponent(App.reportAddress("a@b.c", "NAPTIP", "Kano", "arrest")), /NAPTIP, Kano/);
+  assert.doesNotMatch(decodeURIComponent(App.reportAddress("a@b.c", "NAPTIP", "Kano", "violence")), /NAPTIP|Kano|viol|abuse/i);
+});
+
 test("income is compared with the Act's limits, without deciding the case", () => {
   assert.match(directory.whoQualifies(70000).income_reading, /within the usual income limit/);
   assert.match(directory.whoQualifies(70001).income_reading, /exceptional circumstances/);

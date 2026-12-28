@@ -216,6 +216,23 @@ export class App {
   }
 
   /**
+   * The email link that reports a wrong number. A sent email stays on the phone, so for abuse it
+   * names nobody.
+   *
+   * :param email: Who reads the reports.
+   * :param provider: The provider's short name.
+   * :param state: The chosen state.
+   * :param problem: The chosen problem's id, or "".
+   * :return: The mailto address.
+   */
+  static reportAddress(email, provider, state, problem) {
+    const quiet = problem === "violence";
+    const subject = quiet ? "Legal Aid Finder: a mistake" : `Legal Aid Finder: ${provider}, ${state}`;
+    const body = quiet ? "What is wrong?\n\n" : "Which number or address is wrong, and what happened when you tried it?\n\n";
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  /**
    * One provider: who it is, the number to call first, and the rest folded away.
    *
    * :param helper: One helper from findHelp().
@@ -268,7 +285,8 @@ export class App {
       make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${email}`, textContent: email })),
       provider.apply_online ? make("p", {}, link(provider.apply_online, provider.id === "legal_aid_council" ? "Apply online" : "Complain online")) : null,
       count > 1 ? list : null,
-      make("p", { className: "muted" }, "Source: ", link(helper.offices[0]?.source || provider.sources[0].url, "the official page"), `, checked ${App.date(provider.checked_on || this.directory.checkedOn)}`));
+      make("p", { className: "muted" }, "Source: ", link(helper.offices[0]?.source || provider.sources[0].url, "the official page"), `, checked ${App.date(provider.checked_on || this.directory.checkedOn)}. `,
+        make("a", { href: App.reportAddress(document.querySelector("#contact-email").textContent, provider.short, this.state.value, this.problem), textContent: "Report a wrong number" })));
   }
 
   /**
