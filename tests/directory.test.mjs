@@ -110,11 +110,27 @@ test("a provider whose lines do not connect is never the first to call", () => {
   }
 });
 
+test("the services for Lagos only are offered in Lagos only, and after the national ones before a state is known", () => {
+  const local = directory.providers.filter((p) => p.covers === "Lagos State only").map((p) => p.id);
+  assert.equal(local.length, 6);
+  for (const { name } of directory.states) {
+    for (const { id } of directory.problems) {
+      const found = directory.findHelp(name, id).helpers.map((h) => h.provider_id);
+      assert.ok(name === "Lagos" || !found.some((x) => local.includes(x)), `${name} ${id}`);
+    }
+  }
+  assert.ok(!local.includes(directory.nationalLines("consumer")[0].id));
+  const ids = (problem) => directory.findHelp("Lagos", problem).helpers.map((h) => h.provider_id);
+  assert.equal(ids("violence")[1], "lagos_mirabel_centre");
+  assert.ok(ids("rights_violation").at(-1) === "lagos_police_complaints" && ids("arrest").at(-1) === "lagos_police_complaints");
+  assert.equal(directory.calledOn("0815 577 0000"), "29 December 2026");
+});
+
 test("a number that failed when called is given nowhere, and one that was answered is named", () => {
   for (const phone of directory.calls.failed) {
     assert.ok(!directory.numbers.has(phone), phone);
   }
-  for (const phone of directory.calls.answered) {
+  for (const phone of Object.keys(directory.calls.answered)) {
     assert.ok(directory.numbers.has(phone), phone);
   }
   assert.ok(directory.findHelp("Lagos", "arrest").helpers[0].answered_when_called.includes("0800 002 7352, on 28 December 2026"));
@@ -215,7 +231,7 @@ test("an error from the AI is told in plain words", async () => {
 test("a bad product or charge goes to the consumer commission, from the state's own office or its zone's", () => {
   for (const { name, zone } of directory.states) {
     const [first] = directory.findHelp(name, "consumer").helpers;
-    assert.equal(first.provider_id, "consumer_commission", name);
+    assert.equal(first.provider_id, name === "Lagos" ? "lagos_consumer_agency" : "consumer_commission", name);
     assert.ok(first.offices.length, name);
     for (const office of directory.officesFor("consumer_commission", name).filter((o) => o.serves)) {
       assert.equal(office.zone, zone, name);

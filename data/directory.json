@@ -2599,6 +2599,36 @@
    "address": "Plot 40, Akwa Ima Estate, Ikot Akpan Abia, Uyo",
    "phones": [],
    "source": "https://naptip.gov.ng/uyo-command/"
+  },
+  {
+   "id": "lagos-justice-alausa",
+   "provider": "lagos_justice_ministry",
+   "state": "Lagos",
+   "town": "Alausa",
+   "name": "Ministry of Justice",
+   "address": "Alausa, Ikeja",
+   "phones": [],
+   "source": "https://lagosstatemoj.org/contact/"
+  },
+  {
+   "id": "lagos-lascopa-ikeja",
+   "provider": "lagos_consumer_agency",
+   "state": "Lagos",
+   "town": "Ikeja",
+   "name": "Head office",
+   "address": "2B Soji Adepegba Close, Off Allen Avenue, Ikeja",
+   "phones": [],
+   "source": "https://lascopa.lagosstate.gov.ng/contact-us-2/"
+  },
+  {
+   "id": "lagos-mirabel-ikeja",
+   "provider": "lagos_mirabel_centre",
+   "state": "Lagos",
+   "town": "Ikeja",
+   "name": "Mirabel Centre",
+   "address": "Lagos State University Teaching Hospital (LASUTH), Ikeja",
+   "phones": [],
+   "source": "https://mirabelcentre.org/"
   }
  ]
 }

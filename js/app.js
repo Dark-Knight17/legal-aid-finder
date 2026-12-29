@@ -269,7 +269,7 @@ export class App {
       make("p", { textContent: helper.why }),
       number ? App.call(number, place ? `${provider.short}, ${place}` : provider.short) : make("p", { className: "note", textContent: provider.line_note }),
       App.hours(lineOf(number)),
-      number && this.directory.answered(number) ? make("p", { className: "spare", textContent: `Someone answered this number when we called it on ${this.directory.calledOn}.` }) : null,
+      number && this.directory.answered(number) ? make("p", { className: "spare", textContent: `Someone answered this number when we called it on ${this.directory.calledOn(number)}.` }) : null,
       spare ? make("p", { className: "spare" }, "No answer? Try ", App.phoneLink(spare), App.isFree(spare) ? ", free to call" : "", spareOffice ? `, the ${spareOffice.name === "State office" ? `${spareOffice.town} office` : spareOffice.name}` : "", lineOf(spare).hours ? ` (${lineOf(spare).hours})` : "", this.directory.answered(spare) ? ". Someone answered it when we called." : "") : null,
       App.onX(provider),
       shown?.note || helper.no_office_note ? make("p", { className: "note", textContent: shown?.note || helper.no_office_note }) : null,
@@ -297,10 +297,10 @@ export class App {
     const lines = provider.lines.map((line) => make("p", {}, make("strong", { textContent: `${line.label}: ` }), ...App.joined(line.phones.map((p) => App.phoneLink(p))), line.hours ? ` (${line.hours})` : ""));
     const link = (href, text) => make("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text });
     return make("details", {},
-      make("summary", { textContent: count > 1 ? `${count} offices, all numbers and email` : "All numbers and email" }),
+      make("summary", { textContent: `${count > 1 ? `${count} offices, all` : "All"} numbers${email ? " and email" : ""}` }),
       ...lines,
       provider.x_warning ? make("p", { textContent: provider.x_warning }) : null,
-      make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${email}`, textContent: email })),
+      email ? make("p", {}, make("strong", { textContent: "Email: " }), make("a", { href: `mailto:${email}`, textContent: email })) : null,
       provider.apply_online ? make("p", {}, link(provider.apply_online, provider.id === "legal_aid_council" ? "Apply online" : "Complain online")) : null,
       count > 1 ? list : null,
       make("p", { className: "muted" }, "Source: ", link(helper.offices[0]?.source || provider.sources[0].url, "the official page"), `, checked ${App.date(provider.checked_on || this.directory.checkedOn)}. `,

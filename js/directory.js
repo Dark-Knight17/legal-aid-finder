@@ -10,17 +10,17 @@
  * keep office hours. The two Lagos bodies appear only for Lagos, and a provider that does not take the problem is left out.
  */
 const ORDER = {
-  arrest: ["lagos_public_defender", "legal_aid_council", "human_rights_commission"],
+  arrest: ["lagos_public_defender", "legal_aid_council", "human_rights_commission", "lagos_police_complaints"],
   criminal_charge: ["lagos_public_defender", "legal_aid_council"],
-  rights_violation: ["human_rights_commission", "legal_aid_council", "lagos_public_defender"],
-  violence: ["lagos_violence_agency", "naptip", "lagos_public_defender", "human_rights_commission", "legal_aid_council"],
-  family: ["lagos_public_defender", "legal_aid_council"],
-  work: ["lagos_public_defender", "legal_aid_council"],
+  rights_violation: ["human_rights_commission", "legal_aid_council", "lagos_public_defender", "lagos_police_complaints"],
+  violence: ["lagos_violence_agency", "lagos_mirabel_centre", "naptip", "lagos_public_defender", "human_rights_commission", "legal_aid_council"],
+  family: ["lagos_public_defender", "legal_aid_council", "lagos_justice_ministry"],
+  work: ["lagos_public_defender", "legal_aid_council", "lagos_justice_ministry"],
   housing: ["lagos_public_defender", "legal_aid_council"],
   accident: ["legal_aid_council", "lagos_public_defender"],
-  money: ["lagos_public_defender", "legal_aid_council"],
-  consumer: ["consumer_commission", "legal_aid_council"],
-  other: ["legal_aid_council", "lagos_public_defender"],
+  money: ["lagos_public_defender", "legal_aid_council", "lagos_justice_ministry"],
+  consumer: ["lagos_consumer_agency", "consumer_commission", "legal_aid_council"],
+  other: ["legal_aid_council", "lagos_public_defender", "lagos_justice_ministry"],
 };
 
 /**
@@ -177,7 +177,7 @@ export class Directory {
    * :return: True when someone did.
    */
   answered(phone) {
-    return this.calls.answered.includes(phone.replace(/ /g, ""));
+    return phone.replace(/ /g, "") in this.calls.answered;
   }
 
   /**
@@ -262,7 +262,8 @@ export class Directory {
     for (const id of ids) {
       const provider = this.provider(id);
       const offices = this.officesFor(id, state);
-      if ((!offices.length && !provider.no_office_note) || (kind && !provider.helps_with[kind.id])) {
+      const elsewhere = provider.covers === "Lagos State only" && state !== "Lagos";
+      if (elsewhere || (!offices.length && !provider.no_office_note) || (kind && !provider.helps_with[kind.id])) {
         continue;
       }
       // The office in the town the person named comes first.
@@ -315,16 +316,17 @@ export class Directory {
    */
   static whoAnswered(directory, provider, offices) {
     const phones = [...provider.lines, ...offices].flatMap((item) => item.phones).filter((phone) => directory.answered(phone));
-    return phones.length ? { answered_when_called: [...new Set(phones)].map((phone) => `${Directory.spaced(phone)}, on ${directory.calledOn}`) } : {};
+    return phones.length ? { answered_when_called: [...new Set(phones)].map((phone) => `${Directory.spaced(phone)}, on ${directory.calledOn(phone)}`) } : {};
   }
 
   /**
-   * The day the numbers were called, such as "28 December 2026".
+   * The day someone answered a number, such as "28 December 2026".
    *
+   * :param phone: The number, with or without spaces.
    * :return: The date in words.
    */
-  get calledOn() {
-    return new Date(`${this.calls.on}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  calledOn(phone) {
+    return new Date(`${this.calls.answered[phone.replace(/ /g, "")]}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   }
 
   /**
@@ -350,7 +352,9 @@ export class Directory {
    */
   nationalLines(problem = "") {
     const all = problem ? ORDER[problem].map((id) => this.provider(id)) : this.providers;
-    return [...all].sort((a, b) => Boolean(b.lines.length) - Boolean(a.lines.length));
+    // For abuse, a line that answers day and night leads, wherever it is. Otherwise a service for one state comes last.
+    const last = (p) => (p.lines.length ? 0 : 2) + (p.covers === "Lagos State only" && problem !== "violence" ? 1 : 0);
+    return [...all].sort((a, b) => last(a) - last(b));
   }
 
   /**

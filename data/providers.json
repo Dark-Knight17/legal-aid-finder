@@ -105,17 +105,21 @@
   "list_source": "Legal Aid Act 2011, Second Schedule"
  },
  "calls": {
-  "on": "2026-12-28",
-  "answered": [
-   "08000027352",
-   "08035464273",
-   "07034502926",
-   "08036443090",
-   "08060774766",
-   "08032833051",
-   "08036747115",
-   "08033094558"
-  ],
+  "answered": {
+   "08000027352": "2026-12-28",
+   "08035464273": "2026-12-28",
+   "07034502926": "2026-12-28",
+   "08036443090": "2026-12-28",
+   "08060774766": "2026-12-28",
+   "08032833051": "2026-12-28",
+   "08036747115": "2026-12-28",
+   "08033094558": "2026-12-28",
+   "08146671562": "2026-12-29",
+   "09111111150": "2026-12-29",
+   "08124993895": "2026-12-29",
+   "09153894878": "2026-12-29",
+   "08155770000": "2026-12-29"
+  },
   "failed": [
    "6472",
    "08006472428",
@@ -404,6 +408,154 @@
     "handle": "naptipnigeria",
     "url": "https://x.com/naptipnigeria",
     "how_checked": "Linked from its own website. It has no tick on X, so we read its recent posts on 28 December 2026: they were about its own work."
+   }
+  },
+  {
+   "id": "lagos_justice_ministry",
+   "name": "Lagos State Ministry of Justice, Free Legal Line",
+   "short": "Lagos Free Legal Line",
+   "covers": "Lagos State only",
+   "what": "The state's Public Advice Centre gives free legal advice on people's rights, and says where to take a problem.",
+   "who": "Anyone living in Lagos State.",
+   "cost": "Free.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Free Legal Line",
+     "phones": [
+      "08146671562"
+     ],
+     "hours": "Monday to Friday, 9 am to 5 pm"
+    }
+   ],
+   "email": "info@lagosstatemoj.org",
+   "website": "https://lagosstatemoj.org/contact/",
+   "sources": [
+    {
+     "label": "Ministry contact page",
+     "url": "https://lagosstatemoj.org/contact/"
+    },
+    {
+     "label": "Public Advice Centre",
+     "url": "https://lagosstatemoj.org/pac/"
+    }
+   ],
+   "helps_with": {
+    "family": "It gives free advice on marriage, family, children and inheritance.",
+    "work": "It gives free advice on problems between workers and employers, and on work benefits.",
+    "money": "It gives free advice on recovering a debt.",
+    "other": "It gives free legal advice, and tells you which office can take your problem."
+   }
+  },
+  {
+   "id": "lagos_police_complaints",
+   "name": "Lagos State Police Command, Complaint Response Unit",
+   "short": "Lagos police complaints",
+   "covers": "Lagos State only",
+   "what": "The part of the Lagos police that takes complaints about police officers. The police say it is open day and night.",
+   "who": "Anyone with a complaint about a police officer in Lagos.",
+   "cost": "Its page does not mention a fee.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Complaint line",
+     "phones": [
+      "09111111150"
+     ]
+    },
+    {
+     "label": "WhatsApp",
+     "phones": [
+      "09111111151"
+     ],
+     "hours": "WhatsApp messages"
+    }
+   ],
+   "website": "https://npf.gov.ng/lagos/news/details/72",
+   "no_office_note": "Its page gives no address. Call, or send a WhatsApp message.",
+   "sources": [
+    {
+     "label": "Lagos police page with the unit's numbers",
+     "url": "https://npf.gov.ng/lagos/news/details/72"
+    },
+    {
+     "label": "The Lagos police on the unit, in ThisDay, 13 January 2026",
+     "url": "https://www.thisdaylive.com/2026/01/13/lagos-police-activate-complaint-units-urge-public-to-report-unprofessional-conduct"
+    }
+   ],
+   "helps_with": {
+    "arrest": "It takes complaints about officers, such as unlawful detention or being asked for money. It is part of the police, and does not give you a lawyer.",
+    "rights_violation": "It takes complaints about officers, such as harassment, extortion or unlawful detention. It is part of the police. If you would rather speak to someone outside the police, call the others here."
+   }
+  },
+  {
+   "id": "lagos_consumer_agency",
+   "name": "Lagos State Consumer Protection Agency",
+   "short": "Lagos consumer agency (LASCOPA)",
+   "covers": "Lagos State only",
+   "what": "The Lagos State agency that settles complaints about goods and services.",
+   "who": "Anyone who bought goods or paid for a service in Lagos.",
+   "cost": "Its page does not say. Ask when you call.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Complaint lines",
+     "phones": [
+      "08124993895",
+      "09153894878"
+     ],
+     "hours": "Weekdays"
+    }
+   ],
+   "website": "https://lascopa.lagosstate.gov.ng/contact-us-2/",
+   "sources": [
+    {
+     "label": "Agency contact page",
+     "url": "https://lascopa.lagosstate.gov.ng/contact-us-2/"
+    },
+    {
+     "label": "The agency's lines and offices, in Legit.ng, 26 November 2026",
+     "url": "https://www.legit.ng/business-economy/industry/1743408-lagos-releases-phone-numbers-emails-report-tailors-mechanics-plumbers-poor-services/"
+    }
+   ],
+   "helps_with": {
+    "consumer": "This is its main work. It helps you and the seller reach a settlement. It also takes complaints about tailors, mechanics, plumbers and others who take money and do not finish the job."
+   },
+   "email": "lascopa@lagosstate.gov.ng"
+  },
+  {
+   "id": "lagos_mirabel_centre",
+   "name": "Mirabel Centre",
+   "short": "Mirabel Centre, Lagos",
+   "covers": "Lagos State only",
+   "what": "A charity's centre, inside the state teaching hospital in Ikeja, for people who have been raped or sexually assaulted.",
+   "who": "Anyone who has been raped or sexually assaulted, recently or long ago: man, woman or child.",
+   "cost": "Free.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Helpline",
+     "phones": [
+      "08155770000"
+     ]
+    },
+    {
+     "label": "Other lines",
+     "phones": [
+      "08187243468",
+      "07013491769"
+     ]
+    }
+   ],
+   "website": "https://mirabelcentre.org/",
+   "sources": [
+    {
+     "label": "Centre home page",
+     "url": "https://mirabelcentre.org/"
+    }
+   ],
+   "helps_with": {
+    "violence": "For rape and sexual assault only. It gives free medical care and counselling, and helps with reporting to the police."
    }
   }
  ]

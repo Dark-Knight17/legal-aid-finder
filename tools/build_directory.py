@@ -306,6 +306,21 @@ def violence_offices():
     } for state, town, name, address, page in NAPTIP_OFFICES]
 
 
+def lagos_services():
+    """Give the offices of the Lagos services added after they answered a call on 29 December 2026.
+
+    :return: The offices, from their own pages, except the police unit's, whose page gives no address.
+    """
+    rows = [
+        ("justice-alausa", "lagos_justice_ministry", "Alausa", "Ministry of Justice", "Alausa, Ikeja", "https://lagosstatemoj.org/contact/"),
+        ("lascopa-ikeja", "lagos_consumer_agency", "Ikeja", "Head office", "2B Soji Adepegba Close, Off Allen Avenue, Ikeja", "https://lascopa.lagosstate.gov.ng/contact-us-2/"),
+        ("mirabel-ikeja", "lagos_mirabel_centre", "Ikeja", "Mirabel Centre", "Lagos State University Teaching Hospital (LASUTH), Ikeja", "https://mirabelcentre.org/"),
+    ]
+    return [{
+        "id": f"lagos-{key}", "provider": provider, "state": "Lagos", "town": town, "name": name, "address": address, "phones": [], "source": source,
+    } for key, provider, town, name, address, source in rows]
+
+
 def consumer_offices(raw):
     """Build the Consumer Protection Commission's offices and check them against its page.
 
@@ -399,7 +414,7 @@ def main(raw, target, constitution):
     listed = {p for line in base["providers"][0]["lines"] for p in line["phones"]}
     if call_centre != listed:
         raise SystemExit(f"Council call centre: page has {sorted(call_centre)}, providers.json has {sorted(listed)}")
-    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw) + violence_offices()
+    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw) + violence_offices() + lagos_services()
     for state in CAPITALS:
         for provider in ("legal_aid_council", "human_rights_commission"):
             if not any(o["state"] == state and o["provider"] == provider for o in offices):
