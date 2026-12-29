@@ -21,13 +21,19 @@ export class AnswerCheck {
   /**
    * Words that show a complaint about something bought, which another provider handles.
    */
-  static CONSUMER = /\b(?:refund\w*|fake (?:product|phone|goods|drugs?)|faulty|defective|overcharg\w*|warranty|sold me|bad (?:product|service)|seller|shop(?:keeper)?)\b/i;
+  static CONSUMER = /\b(?:refund\w*|fake (?:product|phone|goods|drugs?)|faulty|defective|overcharg\w*|warranty|sold me|bad (?:product|service)|seller|vendor|shop(?:keeper)?|loan ?apps?|lending app)\b/i;
 
   /**
    * Words that show abuse at home or sexual violence, which other providers handle. Someone beaten
    * by the police is not meant here.
    */
   static VIOLENCE = /\b(?:domestic (?:violence|abuse)|rap(?:e|ed|ing|ist)|molest\w*|defil\w*|incest|sexual(?:ly)? \w+|child abuse|dsva|naptip|abusive (?:\w+ )?(?:husband|wife|partner|relationship|home|marriage)|(?:husband|wife|spouse|partner|boyfriend|girlfriend|fianc[eé]e?|ex|father|mother|step-?(?:father|mother)|uncle|aunt|brother|sister|in-?laws?|oga|madam) (?:(?!(?:was|were|got|been|being) (?!\w+ing\b))[\w']+ ){0,4}(?:beat\w*|slap\w*|hit\w*|kick\w*|punch\w*|chok\w*|strangl\w*|abus\w+|threat\w*|hurts|attack\w*|burn\w*|kill\w*|rape\w*|touch\w*)|(?:beat\w*|slap\w*|hit|kicked|punched|choked|abused|threatened|hurt|attacked) (?:[\w']+ ){0,3}by (?:[\w']+ ){0,2}(?:husband|wife|spouse|partner|boyfriend|girlfriend|ex|father|mother|uncle|relatives?|in-?laws?))\b/i;
+
+  /**
+   * A sentence, or words in brackets, that say someone answered a number when it was called.
+   */
+  static CLAIM = /\s*\((?!no one|nobody)[^()]*\banswered\b[^()]*\)|(?:(?<=[.!?:;]\s)|(?<=\n)|^)(?!no one|nobody)[^.!?\n()]*\b(?:someone|was|were|been|it) (?:\w+ )?answered\b[^.!?\n()]*(?:[.!?]|$)/gim;
+  static DAY = /\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/;
 
   /**
    * Common words that are also the names of small places, so they are not read as places.
@@ -113,6 +119,9 @@ export class AnswerCheck {
     // With no message from the visitor above it, this is only the greeting.
     const text = answer.map((x) => x.innerText).join("\n");
     // The runtime's own error messages start with a warning sign. ChatManners replaces those.
+    if (node && !text.startsWith("⚠️")) {
+      this.fixClaims(answer);
+    }
     if (!node || !answer.length || text.startsWith("⚠️") || !(this.isCut(this.finishReason, text) || this.isUnsafe(text, this.lookedUp))) {
       return;
     }
@@ -128,6 +137,47 @@ export class AnswerCheck {
     const last = this.engine.history?.at(-1);
     if (last?.role === "assistant") {
       last.content = replacement.innerText;
+    }
+  }
+
+  /**
+   * Take out each claim that someone answered a number, unless our own calls bear it out, and put
+   * the right day on one that is true. The model has made such claims up.
+   *
+   * :param text: The text to correct.
+   * :param before: The answer's text above it, where the number may stand.
+   * :param directory: The loaded Directory.
+   * :return: The corrected text.
+   */
+  static trueClaims(text, before, directory) {
+    return text.replace(AnswerCheck.CLAIM, (claim, ...rest) => {
+      const above = before + text.slice(0, rest.at(-2));
+      const [phone] = claim.match(PhoneLinks.PATTERN) || [...above.matchAll(PhoneLinks.PATTERN)].map((m) => m[0]).slice(-1);
+      if (!phone || !directory.answered(phone.replace(/\D/g, ""))) {
+        return "";
+      }
+      return claim.replace(AnswerCheck.DAY, directory.calledOn(phone.replace(/\D/g, "")));
+    }).replace(/(\S) {2,}/g, "$1 ");
+  }
+
+  /**
+   * Correct such claims in an answer on the page.
+   *
+   * :param answer: The answer's elements.
+   */
+  fixClaims(answer) {
+    let before = "";
+    for (const part of answer) {
+      const blocks = [...part.querySelectorAll("p, li")].filter((x) => !x.querySelector("p, li"));
+      for (const block of blocks.length ? blocks : [part]) {
+        const text = block.textContent;
+        const right = AnswerCheck.trueClaims(text, before, this.directory);
+        if (right !== text) {
+          block.textContent = right.trim();
+          block.hidden = !right.trim();
+        }
+        before += `${text}\n`;
+      }
     }
   }
 

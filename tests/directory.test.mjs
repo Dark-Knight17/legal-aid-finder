@@ -249,3 +249,16 @@ test("a bad product or charge goes to the consumer commission, from the state's 
   assert.deepEqual(offices("Yobe"), [["Bauchi", true]]);
   assert.ok(!directory.findHelp("Lagos", "arrest").helpers.some((h) => h.provider_id === "consumer_commission"));
 });
+
+test("nobody is said to have answered a number that was never answered, as seen on the live site", () => {
+  const fix = (text, before = "") => AnswerCheck.trueClaims(text, before, directory).trim();
+  assert.equal(fix("Call 0803 453 7752. Office address: 2nd Floor, Benin City. Someone answered this number on 18 December 2026. This help is mainly for people who cannot afford a lawyer."),
+    "Call 0803 453 7752. Office address: 2nd Floor, Benin City. This help is mainly for people who cannot afford a lawyer.");
+  assert.equal(fix("You can also try 0703 191 5990 or 0903 043 6616. Someone answered the Kaduna State office number on 23 December 2026.", "Call the office at 0803 466 4326.\n"), "You can also try 0703 191 5990 or 0903 043 6616.");
+  assert.equal(fix("Call 0805 989 0539 (someone answered on 28 December 2026)."), "Call 0805 989 0539.");
+  const kept = "Call 0803 309 4558 (someone answered this number on 28 December 2026).";
+  assert.equal(fix(kept), kept);
+  assert.equal(fix("Someone answered this number on 3 December 2026.", "FIDA Lagos: 0805 702 7545\n"), "Someone answered this number on 29 December 2026.");
+  assert.equal(fix("If nobody answers, go to the office."), "If nobody answers, go to the office.");
+  assert.equal(AnswerCheck.problemOf(["a loan app is telling all my contacts that I am a thief"]), "consumer");
+});
