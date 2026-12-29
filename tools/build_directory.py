@@ -315,10 +315,44 @@ def lagos_services():
         ("justice-alausa", "lagos_justice_ministry", "Alausa", "Ministry of Justice", "Alausa, Ikeja", "https://lagosstatemoj.org/contact/"),
         ("lascopa-ikeja", "lagos_consumer_agency", "Ikeja", "Head office", "2B Soji Adepegba Close, Off Allen Avenue, Ikeja", "https://lascopa.lagosstate.gov.ng/contact-us-2/"),
         ("mirabel-ikeja", "lagos_mirabel_centre", "Ikeja", "Mirabel Centre", "Lagos State University Teaching Hospital (LASUTH), Ikeja", "https://mirabelcentre.org/"),
+        ("fida-yaba", "lagos_women_lawyers", "Yaba", "Secretariat", "14/16 Makoko Road, Off Herbert Macaulay Way, Yaba", "https://fida.org.ng/lagos/"),
     ]
     return [{
         "id": f"lagos-{key}", "provider": provider, "state": "Lagos", "town": town, "name": name, "address": address, "phones": [], "source": source,
     } for key, provider, town, name, address, source in rows]
+
+
+def mediation_offices():
+    """Give the Citizens' Mediation Bureau's offices, as its page listed them on 29 December 2026.
+
+    Numbers that did not connect when called that day are left out. The first office answered.
+
+    :return: The offices.
+    """
+    rows = [
+        ("Lagos Island", "16 King George V Road, Onikan, Lagos Island", "08161623237"),
+        ("Oshodi", "Oshodi-Isolo Local Government, beside the Marriage Registry, 22 Oyetayo Street, Oshodi", "07083504679"),
+        ("Ikorodu", "32 Agbele Road, Igbogbo, Ikorodu", "07086547507"),
+        ("Ojo", "Ojo Local Government Council, Ojo", "09021443221"),
+        ("Amukoko", "1 Mosafejo Street, opposite the taxi park, Amukoko", "08148850426 07013888405"),
+        ("Agege", "Agege Local Government Council, opposite Total Filling Station (Maternity Health Centre), Agege", "08186094280 08053770301"),
+        ("Badagry", "Badagry Town Hall, Zoglo Way, by Topo Garage, Badagry", "08124619485"),
+        ("Bariga", "10 Akinsola Street, Off Oloja Street, Bariga", "09044848946"),
+        ("Iba", "Iba Local Council Development Area, Iba", "08026556503"),
+        ("Ibeju-Lekki", "Ibeju-Lekki Local Government, Igando-Oloja, Lagos/Epe Expressway", "08101539034"),
+        ("Ikosi-Ejirin", "Primary Health Centre, Agbowa-Ikosi Itokin Road, Ikosi-Ejirin", "08151220930"),
+        ("Ojokoro", "Ojokoro Local Council Development Area, Ojokoro", "09063745013"),
+        ("Yaba", "201 Herbert Macaulay Road, opposite the police station, Adekunle, Yaba", "07044196250"),
+        ("Alausa", "7 LJ Dosunmu Street, opposite Beehive School, Central Business District, Alausa, Ikeja", ""),
+        ("Alimosho", "Alimosho Local Government Council, Alimosho", ""),
+        ("Epe", "Epe Local Government Secretariat, opposite NEPA, Epe", ""),
+        ("Ikotun", "Igando/Ikotun Local Council Development Area, Ikotun", ""),
+    ]
+    return [{
+        "id": f"cmb-{town.lower().replace(' ', '-')}", "provider": "lagos_mediation_bureau", "state": "Lagos", "town": town,
+        "name": "Head office" if town == "Alausa" else f"{town} office", "address": address, "phones": phones.split(),
+        "source": "https://lagosstatemoj.org/cmc/",
+    } for town, address, phones in rows]
 
 
 def consumer_offices(raw):
@@ -414,7 +448,7 @@ def main(raw, target, constitution):
     listed = {p for line in base["providers"][0]["lines"] for p in line["phones"]}
     if call_centre != listed:
         raise SystemExit(f"Council call centre: page has {sorted(call_centre)}, providers.json has {sorted(listed)}")
-    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw) + violence_offices() + lagos_services()
+    offices = council_offices(raw) + commission_offices(raw) + bureau_offices() + consumer_offices(raw) + violence_offices() + lagos_services() + mediation_offices()
     for state in CAPITALS:
         for provider in ("legal_aid_council", "human_rights_commission"):
             if not any(o["state"] == state and o["provider"] == provider for o in offices):

@@ -293,7 +293,7 @@ export class App {
       make("p", {}, `${office.address}. `, App.map(provider, office)),
       office.phones.length
         ? make("p", {}, ...App.joined(office.phones.map((p) => App.phoneLink(p.replace(/ /g, "")))))
-        : make("p", { className: "muted", textContent: provider.lines.length ? "No number listed here. Use the national line." : "No working number listed here." }))));
+        : make("p", { className: "muted", textContent: provider.lines.length ? `No working number listed here. ${provider.covers === "Lagos State only" ? "Call the number at the top." : "Use the national line."}` : "No working number listed here." }))));
     const lines = provider.lines.map((line) => make("p", {}, make("strong", { textContent: `${line.label}: ` }), ...App.joined(line.phones.map((p) => App.phoneLink(p))), line.hours ? ` (${line.hours})` : ""));
     const link = (href, text) => make("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text });
     return make("details", {},

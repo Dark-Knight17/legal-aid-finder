@@ -112,7 +112,7 @@ test("a provider whose lines do not connect is never the first to call", () => {
 
 test("the services for Lagos only are offered in Lagos only, and after the national ones before a state is known", () => {
   const local = directory.providers.filter((p) => p.covers === "Lagos State only").map((p) => p.id);
-  assert.equal(local.length, 6);
+  assert.equal(local.length, 8);
   for (const { name } of directory.states) {
     for (const { id } of directory.problems) {
       const found = directory.findHelp(name, id).helpers.map((h) => h.provider_id);
@@ -124,6 +124,12 @@ test("the services for Lagos only are offered in Lagos only, and after the natio
   assert.equal(ids("violence")[1], "lagos_mirabel_centre");
   assert.ok(ids("rights_violation").at(-1) === "lagos_police_complaints" && ids("arrest").at(-1) === "lagos_police_complaints");
   assert.equal(directory.calledOn("0815 577 0000"), "29 December 2026");
+  for (const problem of ["housing", "work", "money", "family"]) {
+    assert.ok(ids(problem).includes("lagos_mediation_bureau"), problem);
+  }
+  assert.ok(!ids("violence").includes("lagos_mediation_bureau"), "nobody is sent to settle with an abuser");
+  assert.ok(ids("violence").indexOf("lagos_women_lawyers") > ids("violence").indexOf("naptip"), "the day and night lines come first");
+  assert.equal(directory.findHelp("Oshodi", "housing").helpers.find((h) => h.provider_id === "lagos_mediation_bureau").offices[0].name, "Oshodi office");
 });
 
 test("a number that failed when called is given nowhere, and one that was answered is named", () => {

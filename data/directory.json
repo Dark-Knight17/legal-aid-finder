@@ -2629,6 +2629,214 @@
    "address": "Lagos State University Teaching Hospital (LASUTH), Ikeja",
    "phones": [],
    "source": "https://mirabelcentre.org/"
+  },
+  {
+   "id": "lagos-fida-yaba",
+   "provider": "lagos_women_lawyers",
+   "state": "Lagos",
+   "town": "Yaba",
+   "name": "Secretariat",
+   "address": "14/16 Makoko Road, Off Herbert Macaulay Way, Yaba",
+   "phones": [],
+   "source": "https://fida.org.ng/lagos/"
+  },
+  {
+   "id": "cmb-lagos-island",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Lagos Island",
+   "name": "Lagos Island office",
+   "address": "16 King George V Road, Onikan, Lagos Island",
+   "phones": [
+    "08161623237"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-oshodi",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Oshodi",
+   "name": "Oshodi office",
+   "address": "Oshodi-Isolo Local Government, beside the Marriage Registry, 22 Oyetayo Street, Oshodi",
+   "phones": [
+    "07083504679"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ikorodu",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ikorodu",
+   "name": "Ikorodu office",
+   "address": "32 Agbele Road, Igbogbo, Ikorodu",
+   "phones": [
+    "07086547507"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ojo",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ojo",
+   "name": "Ojo office",
+   "address": "Ojo Local Government Council, Ojo",
+   "phones": [
+    "09021443221"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-amukoko",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Amukoko",
+   "name": "Amukoko office",
+   "address": "1 Mosafejo Street, opposite the taxi park, Amukoko",
+   "phones": [
+    "08148850426",
+    "07013888405"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-agege",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Agege",
+   "name": "Agege office",
+   "address": "Agege Local Government Council, opposite Total Filling Station (Maternity Health Centre), Agege",
+   "phones": [
+    "08186094280",
+    "08053770301"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-badagry",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Badagry",
+   "name": "Badagry office",
+   "address": "Badagry Town Hall, Zoglo Way, by Topo Garage, Badagry",
+   "phones": [
+    "08124619485"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-bariga",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Bariga",
+   "name": "Bariga office",
+   "address": "10 Akinsola Street, Off Oloja Street, Bariga",
+   "phones": [
+    "09044848946"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-iba",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Iba",
+   "name": "Iba office",
+   "address": "Iba Local Council Development Area, Iba",
+   "phones": [
+    "08026556503"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ibeju-lekki",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ibeju-Lekki",
+   "name": "Ibeju-Lekki office",
+   "address": "Ibeju-Lekki Local Government, Igando-Oloja, Lagos/Epe Expressway",
+   "phones": [
+    "08101539034"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ikosi-ejirin",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ikosi-Ejirin",
+   "name": "Ikosi-Ejirin office",
+   "address": "Primary Health Centre, Agbowa-Ikosi Itokin Road, Ikosi-Ejirin",
+   "phones": [
+    "08151220930"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ojokoro",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ojokoro",
+   "name": "Ojokoro office",
+   "address": "Ojokoro Local Council Development Area, Ojokoro",
+   "phones": [
+    "09063745013"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-yaba",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Yaba",
+   "name": "Yaba office",
+   "address": "201 Herbert Macaulay Road, opposite the police station, Adekunle, Yaba",
+   "phones": [
+    "07044196250"
+   ],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-alausa",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Alausa",
+   "name": "Head office",
+   "address": "7 LJ Dosunmu Street, opposite Beehive School, Central Business District, Alausa, Ikeja",
+   "phones": [],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-alimosho",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Alimosho",
+   "name": "Alimosho office",
+   "address": "Alimosho Local Government Council, Alimosho",
+   "phones": [],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-epe",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Epe",
+   "name": "Epe office",
+   "address": "Epe Local Government Secretariat, opposite NEPA, Epe",
+   "phones": [],
+   "source": "https://lagosstatemoj.org/cmc/"
+  },
+  {
+   "id": "cmb-ikotun",
+   "provider": "lagos_mediation_bureau",
+   "state": "Lagos",
+   "town": "Ikotun",
+   "name": "Ikotun office",
+   "address": "Igando/Ikotun Local Council Development Area, Ikotun",
+   "phones": [],
+   "source": "https://lagosstatemoj.org/cmc/"
   }
  ]
 }

@@ -11,7 +11,7 @@ import { Directory } from "./js/directory.js";
  */
 const PROBLEMS = ["arrest", "criminal_charge", "rights_violation", "violence", "family", "work", "housing", "accident", "money", "consumer", "other"];
 const PROVIDERS = ["legal_aid_council", "human_rights_commission", "lagos_public_defender", "consumer_commission", "lagos_violence_agency", "naptip",
-  "lagos_justice_ministry", "lagos_police_complaints", "lagos_consumer_agency", "lagos_mirabel_centre"];
+  "lagos_justice_ministry", "lagos_police_complaints", "lagos_consumer_agency", "lagos_mirabel_centre", "lagos_mediation_bureau", "lagos_women_lawyers"];
 
 /**
  * Describes the directory's operations as actions the agents can call.

@@ -118,7 +118,13 @@
    "09111111150": "2026-12-29",
    "08124993895": "2026-12-29",
    "09153894878": "2026-12-29",
-   "08155770000": "2026-12-29"
+   "08155770000": "2026-12-29",
+   "08057027545": "2026-12-29",
+   "08148850426": "2026-12-29",
+   "07086547507": "2026-12-29",
+   "08161623237": "2026-12-29",
+   "09021443221": "2026-12-29",
+   "07083504679": "2026-12-29"
   },
   "failed": [
    "6472",
@@ -128,7 +134,12 @@
    "08025743195",
    "08147170732",
    "08000067352",
-   "07030000203"
+   "07030000203",
+   "08118161620",
+   "09095122147",
+   "08179772537",
+   "08182203224",
+   "08033520939"
   ]
  },
  "providers": [
@@ -556,6 +567,79 @@
    ],
    "helps_with": {
     "violence": "For rape and sexual assault only. It gives free medical care and counselling, and helps with reporting to the police."
+   }
+  },
+  {
+   "id": "lagos_mediation_bureau",
+   "name": "Lagos State Citizens' Mediation Bureau",
+   "short": "Lagos mediation bureau",
+   "covers": "Lagos State only",
+   "what": "A Lagos State office that helps two sides settle a dispute without going to court. It is open Monday to Friday, 8 am to 4 pm, except public holidays.",
+   "who": "Anyone living in Lagos State.",
+   "cost": "Free.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Lagos Island office",
+     "phones": [
+      "08161623237"
+     ],
+     "hours": "Monday to Friday, 8 am to 4 pm"
+    }
+   ],
+   "email": "cmcikeja01@gmail.com",
+   "website": "https://lagosstatemoj.org/cmc/",
+   "sources": [
+    {
+     "label": "Bureau page, with its offices",
+     "url": "https://lagosstatemoj.org/cmc/"
+    }
+   ],
+   "helps_with": {
+    "housing": "It invites you and the landlord or tenant to settle the matter. What you both sign can be enforced.",
+    "work": "It invites you and your employer to settle, on pay and on injury at work.",
+    "money": "It invites the person who owes you, or whom you owe, to settle the matter.",
+    "family": "It helps families settle marriage, custody, inheritance and land disputes. If someone is hurting you, choose abuse instead.",
+    "other": "It helps settle disputes over land, business, rent, work, money and family, without court."
+   }
+  },
+  {
+   "id": "lagos_women_lawyers",
+   "name": "International Federation of Women Lawyers (FIDA), Lagos Branch",
+   "short": "Women lawyers (FIDA Lagos)",
+   "covers": "Lagos State only",
+   "what": "A charity of women lawyers that gives free legal help to women and children.",
+   "who": "Women and children, above all those who cannot pay for a lawyer.",
+   "cost": "Free. The branch has said it takes no money for its lawyers' work.",
+   "checked_on": "2026-12-29",
+   "lines": [
+    {
+     "label": "Office line",
+     "phones": [
+      "08057027545"
+     ]
+    }
+   ],
+   "email": "fida-lagos@yahoo.com",
+   "website": "https://fida.org.ng/lagos/",
+   "sources": [
+    {
+     "label": "The state agency's list of helpers, with this number",
+     "url": "https://lagosdsva.org/service-directory-of-sgbv-providers/"
+    },
+    {
+     "label": "Branch page, with its address",
+     "url": "https://fida.org.ng/lagos/"
+    },
+    {
+     "label": "The branch's chairperson on its free help, in The Niche",
+     "url": "https://thenicheng.com/?p=9597"
+    }
+   ],
+   "helps_with": {
+    "violence": "Its lawyers help women and children who were abused, in court or by settling the matter.",
+    "family": "Its lawyers help women and children with their rights in the family, in court or by settling the matter.",
+    "other": "It gives free legal help to women and children."
    }
   }
  ]
