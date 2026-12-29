@@ -13,7 +13,7 @@ const ORDER = {
   arrest: ["lagos_public_defender", "legal_aid_council", "human_rights_commission", "lagos_police_complaints"],
   criminal_charge: ["lagos_public_defender", "legal_aid_council"],
   rights_violation: ["human_rights_commission", "legal_aid_council", "lagos_public_defender", "lagos_police_complaints"],
-  violence: ["lagos_violence_agency", "lagos_mirabel_centre", "naptip", "lagos_public_defender", "lagos_women_lawyers", "human_rights_commission", "legal_aid_council"],
+  violence: ["lagos_violence_agency", "lagos_mirabel_centre", "lagos_women_lawyers", "naptip", "lagos_public_defender", "human_rights_commission", "legal_aid_council"],
   family: ["lagos_public_defender", "lagos_women_lawyers", "lagos_mediation_bureau", "legal_aid_council", "lagos_justice_ministry"],
   work: ["lagos_public_defender", "lagos_mediation_bureau", "legal_aid_council", "lagos_justice_ministry"],
   housing: ["lagos_public_defender", "lagos_mediation_bureau", "legal_aid_council"],

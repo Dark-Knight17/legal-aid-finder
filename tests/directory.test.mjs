@@ -128,7 +128,7 @@ test("the services for Lagos only are offered in Lagos only, and after the natio
     assert.ok(ids(problem).includes("lagos_mediation_bureau"), problem);
   }
   assert.ok(!ids("violence").includes("lagos_mediation_bureau"), "nobody is sent to settle with an abuser");
-  assert.ok(ids("violence").indexOf("lagos_women_lawyers") > ids("violence").indexOf("naptip"), "the day and night lines come first");
+  assert.deepEqual(ids("violence").slice(0, 3), ["lagos_violence_agency", "lagos_mirabel_centre", "lagos_women_lawyers"]);
   assert.equal(directory.findHelp("Oshodi", "housing").helpers.find((h) => h.provider_id === "lagos_mediation_bureau").offices[0].name, "Oshodi office");
 });
 
